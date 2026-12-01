@@ -2,6 +2,7 @@ import type { Language } from '../../i18n'
 import type { ComparisonCohort, ComparisonMetric } from './comparisonData'
 import { economicsText } from './economicsText'
 import { comparisonText } from './comparisonText'
+import { formatQuantity } from '../../utils/formatQuantity'
 
 export function comparisonSummary(cohort: ComparisonCohort, language: Language, startYear: number, endYear: number) {
   const t = economicsText[language]
@@ -17,7 +18,7 @@ export function comparisonSummary(cohort: ComparisonCohort, language: Language, 
     if (Math.abs(delta) < .000001) return language === 'vi' ? `${name} tương đương` : `${name} is similar`
     const direction = language === 'vi' ? delta > 0 ? 'cao hơn' : 'thấp hơn' : delta > 0 ? 'higher' : 'lower'
     const unit = metric === 'yield' ? t.yieldUnit : metric === 'labor' ? t.laborUnit : t.moneyUnit
-    const amount = bau[metric] === 0 ? `${number(Math.abs(delta), ['income', 'cost', 'straw'].includes(metric))} ${unit}` : `${percent.format(Math.abs(delta) / Math.abs(bau[metric]!) * 100)}%`
+    const amount = bau[metric] === 0 ? formatQuantity(number(Math.abs(delta), ['income', 'cost', 'straw'].includes(metric)), unit) : `${percent.format(Math.abs(delta) / Math.abs(bau[metric]!) * 100)}%`
     return language === 'vi' ? `${name} ${direction} ${amount}` : `${name} is ${amount} ${direction}`
   }
   if (Object.values(one).every((value) => value === null) || Object.values(bau).every((value) => value === null)) return comparisonText[language].noData
@@ -28,8 +29,8 @@ export function comparisonSummary(cohort: ComparisonCohort, language: Language, 
   const income = one.income === null || bau.income === null
     ? language === 'vi' ? 'thu nhập ròng: chưa đủ dữ liệu đối chiếu.' : 'net income: insufficient comparison data.'
     : language === 'vi'
-      ? `thu nhập ròng bình quân: ${number(one.income, true)} so với ${number(bau.income, true)} ${t.moneyUnit} (${describe('income')})`
-      : `average net income: ${number(one.income, true)} compared with ${number(bau.income, true)} ${t.moneyUnit} (${describe('income')})`
+      ? `thu nhập ròng bình quân: ${number(one.income, true)} so với ${formatQuantity(number(bau.income, true), t.moneyUnit)} (${describe('income')})`
+      : `average net income: ${number(one.income, true)} compared with ${formatQuantity(number(bau.income, true), t.moneyUnit)} (${describe('income')})`
   const details = (['cost', 'straw', 'yield', 'labor'] as const).map(describe)
   const comparisons = language === 'vi'
     ? `Các chỉ số khác: ${details.join('; ')}.`

@@ -32,6 +32,7 @@
 .comparison-swatch { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 2px; background: var(--scenario-bau); }
 .comparison-swatch.oneMha { background: var(--scenario-one-mha); }
 .comparison-values dd { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 6px; margin: 7px 0 0; font-variant-numeric: tabular-nums; }
+.comparison-values dd.comparison-values-value--percent { column-gap: 0; }
 .comparison-values dd > strong { color: var(--forest); font-size: calc(20px + 1px); font-weight: 600; }
 .comparison-values dd > span { color: var(--muted); font-size: var(--text-small); }
 .comparison-no-data { padding: 40px 24px; color: var(--muted); font-size: var(--text-body); }

@@ -5,6 +5,7 @@ import { bau3Text } from '../economics/bau3Text'
 import { resourceMetrics } from './resourceTypes'
 import type { ResourceData, ResourceMetric, ResourcePoint, ResourceSeries } from './resourceTypes'
 import { resourceText } from './resourceText'
+import { formatQuantity } from '../../utils/formatQuantity'
 
 export const resourceUnit = (metric: ResourceMetric, language: Language) => resourceText[language][`${metric}Unit`]
 export const resourceNumber = (value: number, language: Language) => new Intl.NumberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)
@@ -43,7 +44,7 @@ export function resourceFamilyInsight(data: ResourceData, family: Bau3Family, me
   const t = resourceText[language], names = bau3Text[language], vi = language === 'vi'
   const series = data.series.filter((item) => item.family === family), stats = resourceStats(series, metric, data.startYear, data.endYear)
   if (stats.mean === null) return t.noData
-  const amount = (value: number) => `${resourceNumber(value, language)} ${resourceUnit(metric, language)}`
+  const amount = (value: number) => formatQuantity(resourceNumber(value, language), resourceUnit(metric, language))
   const ends = series.flatMap((item) => { const value = item.points.find((point) => point.year === data.endYear)?.values[metric]; return value === null || value === undefined ? [] : [{ condition: item.condition, value }] }).sort((a, b) => a.value - b.value)
   const low = ends[0], high = ends.at(-1)
   const trend = vi ? `Trong ${data.startYear}–${data.endYear}, ${t[metric].toLocaleLowerCase(language)} của ${t[family]} bình quân là ${amount(stats.mean)}; đến ${data.endYear}, mức này ${changeText(stats.change, language)} so với ${data.startYear}.` : `From ${data.startYear} to ${data.endYear}, average ${t[metric].toLocaleLowerCase(language)} under ${t[family]} was ${amount(stats.mean)}; by ${data.endYear}, it ${changeText(stats.change, language)} compared with ${data.startYear}.`
@@ -59,7 +60,7 @@ export function resourceComparisonInsight(data: ResourceData, selected: Resource
   const name = family ? t[family] : t.bau
   const relative = a === 0 ? null : (b - a) / Math.abs(a) * 100
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 1 })
-  const comparison = relative === null ? vi ? `chênh lệch ${resourceNumber(b - a, language)} ${resourceUnit(metric, language)}` : `a difference of ${resourceNumber(b - a, language)} ${resourceUnit(metric, language)}` : Math.abs(relative) < .000001 ? vi ? 'tương đương nhau' : 'similar use' : vi ? `${b < a ? 'thấp hơn' : 'cao hơn'} ${number.format(Math.abs(relative))}%` : `${number.format(Math.abs(relative))}% ${b < a ? 'lower' : 'higher'} use`
+  const comparison = relative === null ? vi ? `chênh lệch ${formatQuantity(resourceNumber(b - a, language), resourceUnit(metric, language))}` : `a difference of ${formatQuantity(resourceNumber(b - a, language), resourceUnit(metric, language))}` : Math.abs(relative) < .000001 ? vi ? 'tương đương nhau' : 'similar use' : vi ? `${b < a ? 'thấp hơn' : 'cao hơn'} ${number.format(Math.abs(relative))}%` : `${number.format(Math.abs(relative))}% ${b < a ? 'lower' : 'higher'} use`
   const differences = bau3Conditions.flatMap((condition) => {
     const left = baseline.filter((item) => item.condition === condition).flatMap((item) => item.points)
     const right = one.filter((item) => item.condition === condition).flatMap((item) => item.points)
@@ -72,8 +73,8 @@ export function resourceComparisonInsight(data: ResourceData, selected: Resource
   const directions = vi ? [lower ? `ít hơn ở ${lower}/${differences.length} nhóm điều kiện` : '', higher ? `nhiều hơn ở ${higher}/${differences.length} nhóm điều kiện` : '', equal ? `tương đương ở ${equal}/${differences.length} nhóm điều kiện` : ''] : [lower ? `lower in ${lower}/${differences.length} combinations` : '', higher ? `higher in ${higher}/${differences.length} combinations` : '', equal ? `similar in ${equal}/${differences.length} combinations` : '']
   const conditions = differences.length ? vi ? ` Xét theo từng nhóm điều kiện thời tiết–tài nguyên có cùng năm quan sát, mức sử dụng của 1Mha ${directions.filter(Boolean).join(', ')}.` : ` Across weather–resource combinations with matching observation years, 1Mha use is ${directions.filter(Boolean).join(', ')}.` : ''
   const comparisonSummary = vi
-    ? `Trong giai đoạn ${data.startYear}–${data.endYear}, mức ${t[metric].toLocaleLowerCase(language)} bình quân của ${name} là ${resourceNumber(a, language)} ${resourceUnit(metric, language)}, còn 1Mha là ${resourceNumber(b, language)} ${resourceUnit(metric, language)}; 1Mha sử dụng ${comparison}.`
-    : `From ${data.startYear} to ${data.endYear}, average ${t[metric].toLocaleLowerCase(language)} was ${resourceNumber(a, language)} ${resourceUnit(metric, language)} under ${name} and ${resourceNumber(b, language)} ${resourceUnit(metric, language)} under 1Mha; 1Mha had ${comparison}.`
+    ? `Trong giai đoạn ${data.startYear}–${data.endYear}, mức ${t[metric].toLocaleLowerCase(language)} bình quân của ${name} là ${formatQuantity(resourceNumber(a, language), resourceUnit(metric, language))}, còn 1Mha là ${formatQuantity(resourceNumber(b, language), resourceUnit(metric, language))}; 1Mha sử dụng ${comparison}.`
+    : `From ${data.startYear} to ${data.endYear}, average ${t[metric].toLocaleLowerCase(language)} was ${formatQuantity(resourceNumber(a, language), resourceUnit(metric, language))} under ${name} and ${formatQuantity(resourceNumber(b, language), resourceUnit(metric, language))} under 1Mha; 1Mha had ${comparison}.`
   return `${comparisonSummary}${conditions}`
 }
 export function resourceSummary(data: ResourceData, selected: ResourceSeries[], language: Language, family?: Bau3Family, compare = false) {
@@ -82,7 +83,7 @@ export function resourceSummary(data: ResourceData, selected: ResourceSeries[], 
   const parts = resourceMetrics.map((metric) => {
     const stats = resourceStats(selected.filter((series) => !family || series.family === family), metric, data.startYear, data.endYear)
     if (stats.mean === null) return `${t[metric]}: ${t.noData}`
-    return `${t[metric].toLocaleLowerCase(language)} ${resourceNumber(stats.mean, language)} ${resourceUnit(metric, language)}${compare ? '' : ` (${changeText(stats.change, language)})`}`
+    return `${t[metric].toLocaleLowerCase(language)} ${formatQuantity(resourceNumber(stats.mean, language), resourceUnit(metric, language))}${compare ? '' : ` (${changeText(stats.change, language)})`}`
   })
   if (compare) {
     const name = family ? t[family] : t.bau
@@ -94,11 +95,11 @@ export function resourceSummary(data: ResourceData, selected: ResourceSeries[], 
       if (a === null || b === null) return []
       const relative = a === 0 ? null : (b - a) / Math.abs(a) * 100
       const direction = relative === null
-        ? vi ? `chênh lệch ${resourceNumber(b - a, language)} ${resourceUnit(metric, language)}` : `a difference of ${resourceNumber(b - a, language)} ${resourceUnit(metric, language)}`
+        ? vi ? `chênh lệch ${formatQuantity(resourceNumber(b - a, language), resourceUnit(metric, language))}` : `a difference of ${formatQuantity(resourceNumber(b - a, language), resourceUnit(metric, language))}`
         : Math.abs(relative) < .000001
           ? vi ? 'tương đương' : 'similar'
           : vi ? `${b < a ? '1Mha thấp hơn' : '1Mha cao hơn'} ${new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(Math.abs(relative))}%` : `1Mha ${b < a ? 'lower' : 'higher'} by ${new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(Math.abs(relative))}%`
-      return [`${t[metric].toLocaleLowerCase(language)}: ${resourceNumber(a, language)} / ${resourceNumber(b, language)} ${resourceUnit(metric, language)} (${direction})`]
+      return [`${t[metric].toLocaleLowerCase(language)}: ${resourceNumber(a, language)} / ${formatQuantity(resourceNumber(b, language), resourceUnit(metric, language))} (${direction})`]
     })
     const period = vi ? `Giai đoạn ${data.startYear}–${data.endYear}, so sánh ${name} với 1Mha` : `From ${data.startYear} to ${data.endYear}, comparing ${name} with 1Mha`
     const summary = `${period}: ${comparisons.join('; ')}.`

@@ -2,6 +2,7 @@ import { SCENARIO_COLORS } from '../../components/chartStyles'
 import type { Language } from '../../i18n'
 import type { AnnualSeries, ChartPoint, Currency, Metric } from './futureTypes'
 import { futureText } from './futureText'
+import { formatQuantity } from '../../utils/formatQuantity'
 
 export const SERIES_COLORS = { first: SCENARIO_COLORS.oneMha, second: SCENARIO_COLORS.bau } as const
 
@@ -46,7 +47,7 @@ export function analyzeChart(points: ChartPoint[], metric: Metric, currency: Cur
   if (firstMean === null || secondMean === null) return null
   const difference = firstMean - secondMean
   const unit = metricUnit(metric, currency, language)
-  const format = (value: number) => `${formatValue(value, metric, currency, language)} ${unit}`
+  const format = (value: number) => formatQuantity(formatValue(value, metric, currency, language), unit)
   const percent = new Intl.NumberFormat(language, { maximumFractionDigits: 1, signDisplay: 'always' })
   const relativeDifference = secondMean > 0 ? difference / secondMean * 100 : null
   const statistic = relativeDifference !== null ? `${percent.format(relativeDifference)}%` : `${difference > 0 ? '+' : ''}${format(difference)}`

@@ -104,7 +104,7 @@ export default function ChartInfo({
                 !Number.isFinite(Number(entry.value))
                   ? '-'
                   : format(Number(entry.value))}
-                {unit && <small className="chart-info-unit">{unit}</small>}
+                {unit && <small className={`chart-info-unit${unit === '%' ? ' chart-info-unit--percent' : ''}`}>{unit}</small>}
               </dd>
             </div>
           )

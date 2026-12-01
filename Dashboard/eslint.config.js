@@ -78,6 +78,46 @@ const noSourceComments = {
   },
 }
 
+const requireQuantityFormatting = {
+  meta: {
+    type: 'problem',
+    docs: { description: 'attach percentage signs to their numeric values while preserving named-unit spacing' },
+    schema: [],
+    messages: {
+      formatQuantity: 'Use formatQuantity(value, unit); it attaches % to the value and keeps spaces for units such as “điểm %”.',
+    },
+  },
+  create(context) {
+    const unitName = (node) => {
+      if (node?.type === 'Identifier') return node.name
+      if (node?.type === 'MemberExpression') return node.computed ? node.property.value : node.property.name
+      if (node?.type === 'CallExpression') return unitName(node.callee)
+      return ''
+    }
+    const isUnitExpression = (node) => /unit$/i.test(unitName(node))
+    return {
+      TemplateLiteral(node) {
+        const hasSpacedUnit = node.expressions.some((expression, index) =>
+          /^\s+$/.test(node.quasis[index].value.raw) && isUnitExpression(expression),
+        )
+        const hasSpacedPercent = node.expressions.some((_, index) =>
+          /^\s+%/.test(node.quasis[index + 1]?.value.raw ?? ''),
+        )
+        if (hasSpacedUnit || hasSpacedPercent) context.report({ node, messageId: 'formatQuantity' })
+      },
+      JSXText(node) {
+        if (!/^\s+%/.test(node.value)) return
+        const siblings = node.parent.children
+        const index = siblings.indexOf(node)
+        const previous = siblings[index - 1]
+        if (previous?.type === 'JSXElement' || previous?.type === 'JSXExpressionContainer') {
+          context.report({ node, messageId: 'formatQuantity' })
+        }
+      },
+    }
+  },
+}
+
 const noPerChartTooltipLabelDeduplication = {
   meta: {
     type: 'problem',
@@ -336,6 +376,7 @@ const starFarmPlugin = {
     'no-global-plot-popup-context': noGlobalPlotPopupContext,
     'no-scenario-name-in-seasonal-pie-tooltip': noScenarioNameInSeasonalPieTooltip,
     'no-source-comments': noSourceComments,
+    'require-quantity-formatting': requireQuantityFormatting,
     'no-per-chart-tooltip-label-deduplication': noPerChartTooltipLabelDeduplication,
     'require-abbreviation-popup-right-and-below-cursor': requireAbbreviationPopupRightAndBelowCursor,
     'require-filtered-seasonal-chart-data': requireFilteredSeasonalChartData,
@@ -355,6 +396,10 @@ export default defineConfig([
       'star-farm/no-source-comments': 'error',
       'star-farm/no-per-chart-tooltip-label-deduplication': 'error',
     },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: { 'star-farm/require-quantity-formatting': 'error' },
   },
   {
     files: ['**/*.{ts,tsx}'],

@@ -77,7 +77,7 @@ export default function SeasonalOverview({ data, metrics, language, mode, year, 
       </table></div></div>
       <section className="economic-cards" aria-label={t.table}>{entries.map((entry) => <article className="economic-card" key={`${entry.base.family}-${entry.base.condition}-${yearLabel(entry.base.year)}-${entry.period}`}>
         <header><h3>{t[entry.base.family]}</h3><p>{yearLabel(entry.base.year)} · {t[entry.period]}</p></header><dl className="economic-card-facets"><div><dt>{labels.climate}</dt><dd>{labels[entry.base.climate]}</dd></div><div><dt>{labels.resource}</dt><dd>{labels[entry.base.resource]}</dd></div><div><dt>{labels.awd}</dt><dd>{labels[(entry.row ?? entry.base).awd]}</dd></div></dl>
-        {entry.notGrown ? <p className="seasonal-not-grown">{t.notGrown}</p> : <dl className="economic-card-values">{metrics.map((metric) => <div key={metric}><dt>{seasonalLabel(metric, language)}</dt><dd><strong>{formatted(entry.row, metric)}</strong><span>{seasonalUnit(metric, language)}</span></dd></div>)}</dl>}
+        {entry.notGrown ? <p className="seasonal-not-grown">{t.notGrown}</p> : <dl className="economic-card-values">{metrics.map((metric) => <div key={metric}><dt>{seasonalLabel(metric, language)}</dt><dd className={seasonalUnit(metric, language) === '%' ? 'economic-card-value--percent' : undefined}><strong>{formatted(entry.row, metric)}</strong><span>{seasonalUnit(metric, language)}</span></dd></div>)}</dl>}
       </article>)}</section>
     </>}
   </div>

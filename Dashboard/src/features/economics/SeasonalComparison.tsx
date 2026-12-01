@@ -24,6 +24,7 @@ import SeasonalTrendInsight from './SeasonalTrendInsight'
 import { averageSeasonalYears } from './seasonalYearAverage'
 import { lineAxisScale } from '../../utils/lineAxisScale'
 import { ZERO_BAR_VALUE, displayChartValue } from '../../utils/chartMissingValue'
+import { formatQuantity } from '../../utils/formatQuantity'
 import '../../styles/seasonal-comparison.css'
 
 type SelectedPeriod = CropPeriod | 'all'
@@ -153,7 +154,7 @@ function SeasonalMetricCard({ language, metric, points, mode, families, startYea
       </ComposedChart>
     </ResponsiveContainer>}</div> : <p className="seasonal-empty">{visible.every((family) => isNotGrown(family, current)) ? t.notGrown : t.noData}</p>}
     {modelLegend}
-    <p className="sr-only" aria-live="polite">{mode === 'trend' ? `${t.year} ` : ''}{label(current.key)} · {visible.map((family) => `${t[family]}: ${value(current, family) === null ? isNotGrown(family, current) ? t.notGrown : t.noData : `${format(value(current, family)!)} ${unit}`}`).join('; ')}</p>
+    <p className="sr-only" aria-live="polite">{mode === 'trend' ? `${t.year} ` : ''}{label(current.key)} · {visible.map((family) => `${t[family]}: ${value(current, family) === null ? isNotGrown(family, current) ? t.notGrown : t.noData : formatQuantity(format(value(current, family)!), unit)}`).join('; ')}</p>
     <aside className="seasonal-insight" aria-label={`${t.insight} · ${title}`}><h4>{t.insight}</h4>
       {mode === 'year' ? <SeasonalYearInsight language={language} metric={metric} models={visible.map((family) => ({ family, crops: points.filter((point) => !isNotGrown(family, point)).map((point) => ({ label: label(point.key), value: value(point, family) })) }))} format={format} unit={unit} /> : <SeasonalTrendInsight language={language} metric={metric} startYear={startYear} endYear={endYear} models={plotted.map((family) => ({ family, values: points.map((point) => ({ year: Number(point.key), value: value(point, family) })) }))} />}
     </aside>

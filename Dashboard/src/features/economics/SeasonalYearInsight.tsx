@@ -3,6 +3,7 @@ import type { SeasonalFamily, SeasonalMetric } from './seasonalData'
 import { seasonalText } from './seasonalText'
 import { additiveSeasonalMetric, annualSeasonalValue } from './seasonalComposition'
 import { seasonalChange } from './seasonalFormatting'
+import { formatQuantity } from '../../utils/formatQuantity'
 
 export default function SeasonalYearInsight({ language, metric, models, format, unit }: {
   language: Language
@@ -22,12 +23,12 @@ export default function SeasonalYearInsight({ language, metric, models, format, 
   const gapUnit = ['roi', 'margin', 'awd'].includes(metric) ? vi ? 'điểm %' : 'pp' : unit
   return <div className="seasonal-crop-insights">
     <section className="seasonal-annual-summary"><h5>{annualLabel}</h5>
-      {summaries.map((model) => <p key={model.family}>{t[model.family]}: <strong>{model.annual === null ? t.noData : `${format(model.annual)} ${unit}`}</strong>.</p>)}
+      {summaries.map((model) => <p key={model.family}>{t[model.family]}: <strong>{model.annual === null ? t.noData : formatQuantity(format(model.annual), unit)}</strong>.</p>)}
       {comparison && <p>{t[second.family]} {Math.abs(comparison.delta) < .000001 ? vi ? 'bằng' : 'equals' : comparison.delta > 0 ? vi ? 'cao hơn' : 'is higher than' : vi ? 'thấp hơn' : 'is lower than'} {t[first.family]}{Math.abs(comparison.delta) < .000001 ? '' : <>: <strong className={`scenario-change ${comparison.tone}`}>{format(Math.abs(comparison.delta))} {gapUnit}</strong></>}.</p>}
     </section>
     {summaries.map((model) => <section className="seasonal-crop-detail" key={model.family}>
       <h5>{t[model.family]}</h5>
-      <ul>{model.crops.map((crop) => <li key={crop.label}><strong>{crop.label}:</strong> {crop.value === null ? t.noData : `${format(crop.value)} ${unit}`}</li>)}</ul>
+      <ul>{model.crops.map((crop) => <li key={crop.label}><strong>{crop.label}:</strong> {crop.value === null ? t.noData : formatQuantity(format(crop.value), unit)}</li>)}</ul>
     </section>)}
   </div>
 }

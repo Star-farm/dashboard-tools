@@ -5,6 +5,7 @@ import { bau3Text } from '../economics/bau3Text'
 import { environmentMetrics } from './environmentTypes'
 import type { EnvironmentData, EnvironmentMetric, EnvironmentPoint, EnvironmentSeries } from './environmentTypes'
 import { environmentText } from './environmentText'
+import { formatQuantity } from '../../utils/formatQuantity'
 
 export const environmentUnit = (metric: EnvironmentMetric, language: Language) => environmentText[language][`${metric}Unit`]
 export const environmentNumber = (value: number, language: Language) => new Intl.NumberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)
@@ -52,7 +53,7 @@ export function environmentFamilyInsight(data: EnvironmentData, family: Bau3Fami
   const t = environmentText[language], names = bau3Text[language], vi = language === 'vi'
   const series = data.series.filter((item) => item.family === family), stats = environmentStats(series, metric, data.startYear, data.endYear)
   if (stats.mean === null) return t.noData
-  const amount = (value: number) => `${environmentNumber(value, language)} ${environmentUnit(metric, language)}`
+  const amount = (value: number) => formatQuantity(environmentNumber(value, language), environmentUnit(metric, language))
   const ends = series.flatMap((item) => { const value = item.points.find((point) => point.year === data.endYear)?.values[metric]; return value === null || value === undefined ? [] : [{ condition: item.condition, value }] }).sort((a, b) => a.value - b.value)
   const low = ends[0], high = ends.at(-1)
   const trend = vi ? `Trong ${data.startYear}–${data.endYear}, ${t[metric].toLocaleLowerCase(language)} của ${t[family]} bình quân là ${amount(stats.mean)}; đến ${data.endYear}, mức này ${changeText(stats.change, language)} so với ${data.startYear}.` : `From ${data.startYear} to ${data.endYear}, average ${t[metric].toLocaleLowerCase(language)} under ${t[family]} was ${amount(stats.mean)}; by ${data.endYear}, it ${changeText(stats.change, language)} compared with ${data.startYear}.`
@@ -68,7 +69,7 @@ export function environmentComparisonInsight(data: EnvironmentData, selected: En
   const name = family ? t[family] : t.bau
   const relative = a === 0 ? null : (b - a) / Math.abs(a) * 100
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 1 })
-  const comparison = relative === null ? vi ? `chênh lệch ${environmentNumber(b - a, language)} ${environmentUnit(metric, language)}` : `a difference of ${environmentNumber(b - a, language)} ${environmentUnit(metric, language)}` : Math.abs(relative) < .000001 ? vi ? 'tương đương' : 'similar levels' : vi ? `${b < a ? 'thấp hơn' : 'cao hơn'} ${number.format(Math.abs(relative))}%` : `${number.format(Math.abs(relative))}% ${b < a ? 'lower' : 'higher'} levels`
+  const comparison = relative === null ? vi ? `chênh lệch ${formatQuantity(environmentNumber(b - a, language), environmentUnit(metric, language))}` : `a difference of ${formatQuantity(environmentNumber(b - a, language), environmentUnit(metric, language))}` : Math.abs(relative) < .000001 ? vi ? 'tương đương' : 'similar levels' : vi ? `${b < a ? 'thấp hơn' : 'cao hơn'} ${number.format(Math.abs(relative))}%` : `${number.format(Math.abs(relative))}% ${b < a ? 'lower' : 'higher'} levels`
   const differences = bau3Conditions.flatMap((condition) => {
     const left = baseline.filter((item) => item.condition === condition).flatMap((item) => item.points)
     const right = one.filter((item) => item.condition === condition).flatMap((item) => item.points)
@@ -81,8 +82,8 @@ export function environmentComparisonInsight(data: EnvironmentData, selected: En
   const directions = vi ? [lower ? `thấp hơn ở ${lower}/${differences.length} nhóm điều kiện` : '', higher ? `cao hơn ở ${higher}/${differences.length} nhóm điều kiện` : '', equal ? `tương đương ở ${equal}/${differences.length} nhóm điều kiện` : ''] : [lower ? `lower in ${lower}/${differences.length} combinations` : '', higher ? `higher in ${higher}/${differences.length} combinations` : '', equal ? `similar in ${equal}/${differences.length} combinations` : '']
   const conditions = differences.length ? vi ? ` Xét theo từng nhóm điều kiện thời tiết–tài nguyên có cùng năm quan sát, chỉ số của 1Mha ${directions.filter(Boolean).join(', ')}.` : ` Across weather–resource combinations with matching observation years, the indicator under 1Mha is ${directions.filter(Boolean).join(', ')}.` : ''
   const comparisonSummary = vi
-    ? `Trong giai đoạn ${data.startYear}–${data.endYear}, ${t[metric].toLocaleLowerCase(language)} bình quân là ${environmentNumber(a, language)} ${environmentUnit(metric, language)} ở ${name} và ${environmentNumber(b, language)} ${environmentUnit(metric, language)} ở 1Mha; 1Mha có mức ${comparison}.`
-    : `From ${data.startYear} to ${data.endYear}, average ${t[metric].toLocaleLowerCase(language)} was ${environmentNumber(a, language)} ${environmentUnit(metric, language)} under ${name} and ${environmentNumber(b, language)} ${environmentUnit(metric, language)} under 1Mha; 1Mha had ${comparison}.`
+    ? `Trong giai đoạn ${data.startYear}–${data.endYear}, ${t[metric].toLocaleLowerCase(language)} bình quân là ${formatQuantity(environmentNumber(a, language), environmentUnit(metric, language))} ở ${name} và ${formatQuantity(environmentNumber(b, language), environmentUnit(metric, language))} ở 1Mha; 1Mha có mức ${comparison}.`
+    : `From ${data.startYear} to ${data.endYear}, average ${t[metric].toLocaleLowerCase(language)} was ${formatQuantity(environmentNumber(a, language), environmentUnit(metric, language))} under ${name} and ${formatQuantity(environmentNumber(b, language), environmentUnit(metric, language))} under 1Mha; 1Mha had ${comparison}.`
   return `${comparisonSummary}${conditions}`
 }
 export function environmentSummary(data: EnvironmentData, selected: EnvironmentSeries[], language: Language, family?: Bau3Family, compare = false) {
@@ -91,7 +92,7 @@ export function environmentSummary(data: EnvironmentData, selected: EnvironmentS
   const parts = environmentMetrics.map((metric) => {
     const stats = environmentStats(selected.filter((series) => !family || series.family === family), metric, data.startYear, data.endYear)
     if (stats.mean === null) return `${t[metric]}: ${t.noData}`
-    return `${t[metric].toLocaleLowerCase(language)} ${environmentNumber(stats.mean, language)} ${environmentUnit(metric, language)}${compare ? '' : ` (${changeText(stats.change, language)})`}`
+    return `${t[metric].toLocaleLowerCase(language)} ${formatQuantity(environmentNumber(stats.mean, language), environmentUnit(metric, language))}${compare ? '' : ` (${changeText(stats.change, language)})`}`
   })
   const awd = environmentAwdStats(selected.filter((series) => !family || series.family === family), data.startYear, data.endYear)
   const rate = (value: number | null) => value === null ? t.noData : `${environmentNumber(value, language)}%`
@@ -106,11 +107,11 @@ export function environmentSummary(data: EnvironmentData, selected: EnvironmentS
       if (a === null || b === null) return []
       const relative = a === 0 ? null : (b - a) / Math.abs(a) * 100
       const relation = relative === null
-        ? vi ? `chênh lệch ${environmentNumber(b - a, language)} ${environmentUnit(metric, language)}` : `a difference of ${environmentNumber(b - a, language)} ${environmentUnit(metric, language)}`
+        ? vi ? `chênh lệch ${formatQuantity(environmentNumber(b - a, language), environmentUnit(metric, language))}` : `a difference of ${formatQuantity(environmentNumber(b - a, language), environmentUnit(metric, language))}`
         : Math.abs(relative) < .000001
           ? vi ? 'tương đương' : 'similar'
           : vi ? `1Mha ${b < a ? 'thấp hơn' : 'cao hơn'} ${number.format(Math.abs(relative))}%` : `1Mha is ${number.format(Math.abs(relative))}% ${b < a ? 'lower' : 'higher'}`
-      return [`${t[metric].toLocaleLowerCase(language)}: ${environmentNumber(a, language)} / ${environmentNumber(b, language)} ${environmentUnit(metric, language)} (${relation})`]
+      return [`${t[metric].toLocaleLowerCase(language)}: ${environmentNumber(a, language)} / ${formatQuantity(environmentNumber(b, language), environmentUnit(metric, language))} (${relation})`]
     })
     const baseRate = environmentAwdStats(baseline, data.startYear, data.endYear).mean
     const oneRate = environmentAwdStats(one, data.startYear, data.endYear).mean

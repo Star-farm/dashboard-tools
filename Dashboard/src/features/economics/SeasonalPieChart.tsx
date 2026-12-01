@@ -4,6 +4,7 @@ import type { Language } from '../../i18n'
 import type { CropPeriod } from './seasonalData'
 import { seasonalComposition } from './seasonalComposition'
 import ScenarioAbbreviations from '../../components/ScenarioAbbreviations'
+import { formatQuantity } from '../../utils/formatQuantity'
 
 const cropColors: Record<CropPeriod, string> = { early: '#267e91', middle: '#ba861f', late: '#8859a5' }
 export interface SeasonalSlice { period: CropPeriod; label: string; value: number | null; status?: string; notGrown?: boolean }
@@ -73,7 +74,7 @@ export default function SeasonalPieChart({ language, name, color, slices, unit, 
   }
   const mobileNumber = mobileFormat ?? ((value: number) => new Intl.NumberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value))
   const dataLabel = (slice: typeof cultivated[number]) => percent(slice)?.replace(/\s?%$/, '') ?? ''
-  const description = (slice: typeof cultivated[number]) => `${slice.label}: ${format(slice.value)} ${unit}${percent(slice) ? ` · ${percent(slice)}` : ''}`
+  const description = (slice: typeof cultivated[number]) => `${slice.label}: ${formatQuantity(format(slice.value), unit)}${percent(slice) ? ` · ${percent(slice)}` : ''}`
   const negative = normalizedSlices.some((slice) => slice.value !== null && slice.value < 0)
   const positive = normalizedSlices.filter((slice) => slice.value !== null && slice.value > 0)
   const drawable = shares !== null && !negative && positive.length > 0
@@ -132,7 +133,7 @@ export default function SeasonalPieChart({ language, name, color, slices, unit, 
         </PieChart>
       </ResponsiveContainer>
     </div>
-    {active && <div ref={tooltipRef} className={`chart-info seasonal-pie-tooltip${hoverPointer && hovered && pointer ? ' seasonal-pie-tooltip--pointer' : ''}`} style={hoverPointer && hovered && pointer ? { left: tooltipPosition?.left ?? pointer.x + 14, top: tooltipPosition?.top ?? pointer.y + 14 } : undefined} role="status"><p className="chart-info-title"><span className="seasonal-pie-tooltip-name"><ScenarioAbbreviations text={active.label} language={language} /></span></p><dl><div><dt><span className="chart-info-swatch" style={{ backgroundColor: cropColors[active.period] }} aria-hidden="true" /><span>{active.value === null ? active.status : <><span className="seasonal-pie-tooltip-desktop-value">{format(active.value)}</span><span className="seasonal-pie-tooltip-mobile-value">{mobileNumber(active.value)}</span> <span className="seasonal-pie-tooltip-unit">{unit}</span></>}{tooltipPercent(active) && <><span className="seasonal-pie-tooltip-desktop-percent"> · {tooltipPercent(active)}</span><span className="seasonal-pie-tooltip-mobile-percent"> · {tooltipPercent(active)}</span></>}</span></dt></div></dl></div>}
+    {active && <div ref={tooltipRef} className={`chart-info seasonal-pie-tooltip${hoverPointer && hovered && pointer ? ' seasonal-pie-tooltip--pointer' : ''}`} style={hoverPointer && hovered && pointer ? { left: tooltipPosition?.left ?? pointer.x + 14, top: tooltipPosition?.top ?? pointer.y + 14 } : undefined} role="status"><p className="chart-info-title"><span className="seasonal-pie-tooltip-name"><ScenarioAbbreviations text={active.label} language={language} /></span></p><dl><div><dt><span className="chart-info-swatch" style={{ backgroundColor: cropColors[active.period] }} aria-hidden="true" /><span>{active.value === null ? active.status : <><span className="seasonal-pie-tooltip-desktop-value">{format(active.value)}</span><span className="seasonal-pie-tooltip-mobile-value">{mobileNumber(active.value)}</span>{unit === '%' ? '' : ' '}<span className="seasonal-pie-tooltip-unit">{unit}</span></>}{tooltipPercent(active) && <><span className="seasonal-pie-tooltip-desktop-percent"> · {tooltipPercent(active)}</span><span className="seasonal-pie-tooltip-mobile-percent"> · {tooltipPercent(active)}</span></>}</span></dt></div></dl></div>}
 
     {showLegend && <div
       className="seasonal-model-legend seasonal-pie-shared-legend"

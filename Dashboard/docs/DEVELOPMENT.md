@@ -20,7 +20,7 @@ No environment file, key, backend, or remote service is required. Vite normally 
 5. Add/update Vietnamese and English copy, accessible labels, keyboard behavior, responsive styles, and behavior tests.
 6. Update documentation when routes, data contracts, architecture, or workflows change.
 
-There is no `src/shared/` directory today. Add shared modules only for stable behavior with multiple consumers and a clear owner. Do not move feature-only logic to generic helpers for brevity.
+No `src/shared/` directory exists. Add a shared module only when multiple consumers need stable behavior and ownership is clear. Keep feature-only logic in its feature.
 
 ## Charts and analysis
 

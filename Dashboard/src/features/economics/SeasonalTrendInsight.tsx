@@ -3,6 +3,7 @@ import EmphasizedNumbers from '../../components/EmphasizedNumbers'
 import type { SeasonalFamily, SeasonalMetric } from './seasonalData'
 import { seasonalChange, seasonalUnit } from './seasonalFormatting'
 import { seasonalText } from './seasonalText'
+import { formatQuantity } from '../../utils/formatQuantity'
 
 export default function SeasonalTrendInsight({ language, metric, models, startYear, endYear }: {
   language: Language
@@ -59,11 +60,11 @@ export default function SeasonalTrendInsight({ language, metric, models, startYe
       const oneMean = mean(oneValues), bauMean = mean(bauValues), difference = oneMean - bauMean
       const amount = metric === 'margin' ? `${number.format(Math.abs(difference))} ${language === 'vi' ? 'điểm %' : 'pp'}` : `${number.format(Math.abs(bauMean === 0 ? difference : difference / Math.abs(bauMean) * 100))}%`
       const relation = Math.abs(difference) < 0.000001 ? (language === 'vi' ? 'tương đương' : 'similar') : difference > 0 ? (language === 'vi' ? 'cao hơn' : 'higher') : (language === 'vi' ? 'thấp hơn' : 'lower')
-      const range = (points: typeof oneValues) => `${number.format(Math.min(...points.map((point) => point.value!)))}–${number.format(Math.max(...points.map((point) => point.value!)))} ${seasonalUnit(metric, language)}`
+      const range = (points: typeof oneValues) => formatQuantity(`${number.format(Math.min(...points.map((point) => point.value!)))}–${number.format(Math.max(...points.map((point) => point.value!)))}`, seasonalUnit(metric, language))
       const change = (points: typeof oneValues) => seasonalChange(points[0]!.value!, points.at(-1)!.value!, metric, language).text
       const text = language === 'vi'
-        ? `Trong giai đoạn ${startYear}–${endYear}, ${t.oneMha} đạt bình quân ${number.format(oneMean)} ${seasonalUnit(metric, language)}, ${relation} ${amount} so với ${t[bau.family]} (${number.format(bauMean)} ${seasonalUnit(metric, language)}). Giá trị của 1Mha dao động ${range(oneValues)} và ${change(oneValues)}; ${t[bau.family]} dao động ${range(bauValues)} và ${change(bauValues)}.`
-        : `From ${startYear} to ${endYear}, ${t.oneMha} averaged ${number.format(oneMean)} ${seasonalUnit(metric, language)}, ${relation} by ${amount} compared with ${t[bau.family]} (${number.format(bauMean)} ${seasonalUnit(metric, language)}). Values under 1Mha ranged from ${range(oneValues)} and ${change(oneValues)}; ${t[bau.family]} ranged from ${range(bauValues)} and ${change(bauValues)}.`
+        ? `Trong giai đoạn ${startYear}–${endYear}, ${t.oneMha} đạt bình quân ${formatQuantity(number.format(oneMean), seasonalUnit(metric, language))}, ${relation} ${amount} so với ${t[bau.family]} (${formatQuantity(number.format(bauMean), seasonalUnit(metric, language))}). Giá trị của 1Mha dao động ${range(oneValues)} và ${change(oneValues)}; ${t[bau.family]} dao động ${range(bauValues)} và ${change(bauValues)}.`
+        : `From ${startYear} to ${endYear}, ${t.oneMha} averaged ${formatQuantity(number.format(oneMean), seasonalUnit(metric, language))}, ${relation} by ${amount} compared with ${t[bau.family]} (${formatQuantity(number.format(bauMean), seasonalUnit(metric, language))}). Values under 1Mha ranged from ${range(oneValues)} and ${change(oneValues)}; ${t[bau.family]} ranged from ${range(bauValues)} and ${change(bauValues)}.`
       return <p><EmphasizedNumbers text={text} /></p>
     }
   }
@@ -76,7 +77,7 @@ export default function SeasonalTrendInsight({ language, metric, models, startYe
         : null
       if (!values.length) return null
       const start = values[0]!, end = values.at(-1)!
-      const range = `${number.format(Math.min(...values.map((point) => point.value!)))}–${number.format(Math.max(...values.map((point) => point.value!)))} ${seasonalUnit(metric, language)}`
+      const range = formatQuantity(`${number.format(Math.min(...values.map((point) => point.value!)))}–${number.format(Math.max(...values.map((point) => point.value!)))}`, seasonalUnit(metric, language))
       return { label: t[model.family], change: change?.text, range, start: start.value!, end: end.value! }
     }).filter((summary): summary is NonNullable<typeof summary> => summary !== null)
 

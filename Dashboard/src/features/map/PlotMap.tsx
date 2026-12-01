@@ -11,6 +11,7 @@ import { soilUnknownColor } from './soilTypes'
 import type { SoilLayer } from './soilTypes'
 import PlotMapPopup from './PlotMapPopup'
 import MapBasemap, { MapGeographicLabels } from './MapBasemap'
+import { formatQuantity } from '../../utils/formatQuantity'
 
 const ThematicOverlay = memo(function ThematicOverlay({ paths, outlines }: { paths: ReactNode; outlines: ReactNode }) {
   return <g pointerEvents="none" aria-hidden="true">{paths}{outlines}</g>
@@ -392,9 +393,9 @@ fill={
             )} ha | ${
               values[plot.id] == null
                 ? t.noData
-                : `${metricNumber.format(
+                : formatQuantity(metricNumber.format(
                     values[plot.id]!
-                  )} ${unit}`
+                  ), unit)
             }`}
           </title>
         </path>
@@ -950,9 +951,9 @@ fill={
         {hover !== null
           ? `${plotLabel} ${hover}${
               !thematic && values[hover] != null
-                ? ` · ${metricNumber.format(
+                ? ` · ${formatQuantity(metricNumber.format(
                     values[hover]!
-                  )} ${unit}`
+                  ), unit)}`
                 : ''
             }`
           : 'WGS 84'}

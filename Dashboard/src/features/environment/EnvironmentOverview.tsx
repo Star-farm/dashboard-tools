@@ -90,7 +90,7 @@ export default function EnvironmentOverview({ data, language }: { data: Pick<Env
           <dl className="economic-card-facets">{economicFacets.slice(2).map(({ key }) => <div key={key}><dt>{t[key]}</dt><dd className={key === 'awd' ? `economic-awd ${row.awd}` : undefined}>{t[row[key]]}</dd></div>)}</dl>
           <dl className="economic-card-values">{environmentMetrics.map((metric) => {
             const comparison = row.historical ? null : metricComparison(row, metric)
-            return <div key={metric}><dt>{text[metric]}</dt><dd><strong>{value(row, metric)}</strong><span>{environmentUnit(metric, language)}</span>{comparison && <small className={`economic-comparison-change${comparison.tone ? ` ${comparison.tone}` : ''}`} title={t.changeFromBaseline} aria-label={`${t.changeFromBaseline}: ${comparison.change}`}>({comparison.change})</small>}</dd></div>
+            return <div key={metric}><dt>{text[metric]}</dt><dd className={environmentUnit(metric, language) === '%' ? 'economic-card-value--percent' : undefined}><strong>{value(row, metric)}</strong><span>{environmentUnit(metric, language)}</span>{comparison && <small className={`economic-comparison-change${comparison.tone ? ` ${comparison.tone}` : ''}`} title={t.changeFromBaseline} aria-label={`${t.changeFromBaseline}: ${comparison.change}`}>({comparison.change})</small>}</dd></div>
           })}</dl>
         </article>)}
       </section>

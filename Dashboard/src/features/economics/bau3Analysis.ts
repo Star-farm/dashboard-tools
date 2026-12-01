@@ -2,6 +2,7 @@ import type { Language } from '../../i18n'
 import { bau3Conditions } from './bau3Types'
 import type { Bau3Condition, Bau3Currency, Bau3Data, Bau3Family, Bau3Metric } from './bau3Types'
 import { bau3Text } from './bau3Text'
+import { formatQuantity } from '../../utils/formatQuantity'
 
 export function selectBau3Points(data: Bau3Data, family: Bau3Family, metric: Bau3Metric, currency: Bau3Currency) {
   const series = new Map(bau3Conditions.map((condition) => [condition, new Map((data.series.find((item) => item.family === family && item.condition === condition)?.[currency] ?? []).map((point) => [point.year, point[metric]]))]))
@@ -73,15 +74,15 @@ export function analyzeBau3(data: Bau3Data, metric: Bau3Metric, language: Langua
   const range = minimum === maximum ? minimum : `${minimum}–${maximum}`
   const changeUnit = relative ? '%' : metric === 'margin' ? language === 'vi' ? 'điểm %' : 'pp' : bau3Unit(metric, language)
   const metricName = metric === 'yield' ? language === 'vi' ? 'năng suất' : 'yield' : t[metric].toLocaleLowerCase(language)
-  const change = `${range}${relative ? '%' : ` ${changeUnit}`}`
+  const change = formatQuantity(range, relative ? '%' : changeUnit)
   const comparison = language === 'vi'
     ? `Trong ${period}, ${metricName} bình quân của 1Mha ${direction} thời tiết–tài nguyên so với ${baseline}; mức chênh lệch ${change}.`
     : `Over ${period}, average ${metricName} under 1Mha is ${direction} compared with ${baseline}, with a difference of ${change}.`
   const focus = stats.find((stat) => stat.condition === 'severeShortage') ?? stats[0]
   const unit = bau3Unit(metric, language)
   const last = language === 'vi'
-    ? `Ở nhóm điều kiện “${t[focus.condition]}”, năm ${focus.last.year}, ${baseline} đạt ${formatBau3Value(focus.last.bau, metric, language)} ${unit}, còn 1Mha đạt ${formatBau3Value(focus.last.one, metric, language)} ${unit}.`
-    : `For “${t[focus.condition]}” in ${focus.last.year}, ${baseline} reaches ${formatBau3Value(focus.last.bau, metric, language)} ${unit}, versus ${formatBau3Value(focus.last.one, metric, language)} ${unit} for 1Mha.`
+    ? `Ở nhóm điều kiện “${t[focus.condition]}”, năm ${focus.last.year}, ${baseline} đạt ${formatQuantity(formatBau3Value(focus.last.bau, metric, language), unit)}, còn 1Mha đạt ${formatQuantity(formatBau3Value(focus.last.one, metric, language), unit)}.`
+    : `For “${t[focus.condition]}” in ${focus.last.year}, ${baseline} reaches ${formatQuantity(formatBau3Value(focus.last.bau, metric, language), unit)}, versus ${formatQuantity(formatBau3Value(focus.last.one, metric, language), unit)} for 1Mha.`
   const startBau = stats.reduce((sum, stat) => sum + stat.first.bau, 0) / count
   const endBau = stats.reduce((sum, stat) => sum + stat.last.bau, 0) / count
   const startOne = stats.reduce((sum, stat) => sum + stat.first.one, 0) / count
@@ -91,8 +92,8 @@ export function analyzeBau3(data: Bau3Data, metric: Bau3Metric, language: Langua
     const amount = change === null ? '' : metric === 'margin' ? `${number.format(Math.abs(change))} ${language === 'vi' ? 'điểm %' : 'pp'}` : `${number.format(Math.abs(change))}%`
     const movement = end > start ? language === 'vi' ? 'tăng' : 'increased' : end < start ? language === 'vi' ? 'giảm' : 'decreased' : language === 'vi' ? 'gần như không đổi' : 'was nearly unchanged'
     return language === 'vi'
-      ? `${label} ${movement}${amount ? ` ${amount}` : ''} (từ ${formatBau3Value(start, metric, language)} đến ${formatBau3Value(end, metric, language)} ${unit})`
-      : `${label} ${movement}${amount ? ` ${amount}` : ''} (from ${formatBau3Value(start, metric, language)} to ${formatBau3Value(end, metric, language)} ${unit})`
+      ? `${label} ${movement}${amount ? ` ${amount}` : ''} (từ ${formatBau3Value(start, metric, language)} đến ${formatQuantity(formatBau3Value(end, metric, language), unit)})`
+      : `${label} ${movement}${amount ? ` ${amount}` : ''} (from ${formatBau3Value(start, metric, language)} to ${formatQuantity(formatBau3Value(end, metric, language), unit)})`
   }
   const trendSummary = language === 'vi'
     ? `Từ ${period.split('–')[0]} đến ${period.split('–')[1]}, ${trend('1Mha', startOne, endOne)}; ${trend(baseline, startBau, endBau)}.`

@@ -18,6 +18,7 @@ import { useChartSelection } from './chartSelectionContext'
 import ScenarioAbbreviations from './ScenarioAbbreviations'
 import ChartSeriesLegend from './ChartSeriesLegend'
 import { displayChartValue, valueForChart } from '../utils/chartMissingValue'
+import { formatQuantity } from '../utils/formatQuantity'
 
 type ConditionPoint = { year: number } & Record<Bau3Condition, number | null>
 interface Props {
@@ -103,7 +104,7 @@ export default function ScenarioComparisonChart({ language, title, baselineLabel
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-      {visible.length * visibleModels.length === 1 && <p className="sr-only" aria-live="polite">{t.year} {selectedYear} · {t[visible[0]]} · {visibleModels[0] === 'bau' ? baselineLabel : '1Mha'}: {display((visibleModels[0] === 'bau' ? baselineYears : oneMhaYears).get(selectedYear)?.[visible[0]])} {unit}</p>}
+      {visible.length * visibleModels.length === 1 && <p className="sr-only" aria-live="polite">{t.year} {selectedYear} · {t[visible[0]]} · {visibleModels[0] === 'bau' ? baselineLabel : '1Mha'}: {formatQuantity(display((visibleModels[0] === 'bau' ? baselineYears : oneMhaYears).get(selectedYear)?.[visible[0]]), unit)}</p>}
     </> : <p className="bau3-no-data">{t.noData}</p>}
     {hasData && <section className="scenario-encoding-legend" aria-label={vi ? 'Chú giải biểu đồ' : 'Chart legend'}>
       <p className="chart-legend-caption">{vi ? 'Chú giải:' : 'Legend:'}</p>

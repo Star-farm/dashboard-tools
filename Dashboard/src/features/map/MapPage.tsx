@@ -174,7 +174,7 @@ export default function MapPage({ language }: { language: Language }) {
 /> : <div className="map-canvas-skeleton" />}
             {loading && !hasError && <div className="map-loading-overlay" role="status">{t.loading}</div>}
           </div>
-          <div className="map-legend" aria-label={`${t.legendTitle} ${t[metric]} (${unit})`}><div className="map-legend-title"><strong>{t.legendTitle} {t[metric]}</strong><span>{unit}</span></div>
+          <div className="map-legend" aria-label={`${t.legendTitle} ${t[metric]} (${unit})`}><div className="map-legend-title"><strong>{t.legendTitle}</strong><span><strong>{t[metric]}</strong> ({unit})</span></div>
             <div className="map-legend-steps">{colors.map((color, index) => <div key={color}><span style={{ background: color }} /><small title={breaks.length ? `${formatLegendValue(breaks[index])} – ${formatLegendValue(breaks[index + 1])}` : undefined}>{breaks.length ? `${formatLegendValue(breaks[index])} – ${formatLegendValue(breaks[index + 1])}` : '-'}</small></div>)}</div>
             <p>{t.legendNote}</p>
           </div>

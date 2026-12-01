@@ -111,7 +111,7 @@ export default function EconomicOverviewPage({ language }: { language: Language 
             <dl className="economic-card-facets">{economicFacets.slice(2).map(({ key }) => <div key={key}><dt>{t[key]}</dt><dd className={key === 'awd' ? `economic-awd ${row.awd}` : undefined}>{t[row[key]]}</dd></div>)}</dl>
             <dl className="economic-card-values">{economicMetrics.map((metric) => {
               const comparison = row.historical ? null : metricComparison(row, metric)
-              return <div className={metric === 'income' ? 'economic-card-income' : undefined} key={metric}><dt>{t[metric]}</dt><dd><strong>{value(row, metric)}</strong><span>{unit(metric)}</span>{comparison && <small className={`economic-comparison-change${comparison.tone ? ` ${comparison.tone}` : ''}`} title={t.changeFromBaseline} aria-label={`${t.changeFromBaseline}: ${comparison.change}`}>({comparison.change})</small>}</dd></div>
+              return <div className={metric === 'income' ? 'economic-card-income' : undefined} key={metric}><dt>{t[metric]}</dt><dd className={unit(metric) === '%' ? 'economic-card-value--percent' : undefined}><strong>{value(row, metric)}</strong><span>{unit(metric)}</span>{comparison && <small className={`economic-comparison-change${comparison.tone ? ` ${comparison.tone}` : ''}`} title={t.changeFromBaseline} aria-label={`${t.changeFromBaseline}: ${comparison.change}`}>({comparison.change})</small>}</dd></div>
             })}</dl>
           </article>)}
         </section>

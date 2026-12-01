@@ -122,6 +122,7 @@
 .economic-card-values > .economic-card-income { grid-column: 1 / -1; background: #f1f5e8; }
 .economic-card-values dt { font-size: var(--text-small); font-weight: 600; line-height: 1.5; }
 .economic-card-values dd { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 6px; margin: 7px 0 0; font-variant-numeric: tabular-nums; }
+.economic-card-values dd.economic-card-value--percent { column-gap: 0; }
 .economic-card-values strong { font-size: calc(clamp(18px, 5vw, 22px) + 1px); font-weight: 600; color: var(--forest); }
 .economic-card-values dd > span { font-size: var(--text-small); color: var(--muted); }
 .economic-card-values .economic-comparison-change { flex: 0 0 100%; font-size: var(--text-small); color: var(--muted); text-align: left; }

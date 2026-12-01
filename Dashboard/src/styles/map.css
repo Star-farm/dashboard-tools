@@ -54,9 +54,10 @@
 .map-basemap-credit a { color: #344b37; text-decoration: none; }
 .map-basemap-credit a:hover { text-decoration: underline; }
 .map-legend { padding: 18px 24px 0; }
-.map-legend-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: var(--text-small); }
+.map-legend-title { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 10px; font-size: var(--text-small); }
 .map-legend-title strong { font-weight: 600; }
 .map-legend-title > span { color: var(--muted); }
+.map-legend-title > span > strong { color: var(--forest); }
 .map-legend-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 .map-legend-steps > div > span { display: block; height: 11px; }
 .map-legend-steps small { display: block; margin-top: 6px; color: var(--muted); font-size: calc(11px + 1px); font-variant-numeric: tabular-nums; line-height: 1.5; }

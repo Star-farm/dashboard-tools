@@ -3,6 +3,7 @@ import { bau3Conditions, bau3Metrics } from './bau3Types'
 import type { Bau3Currency, Bau3Data, Bau3Family, Bau3Metric, Bau3Point } from './bau3Types'
 import { bau3Text } from './bau3Text'
 import { bau3Unit, formatBau3Value } from './bau3Analysis'
+import { formatQuantity } from '../../utils/formatQuantity'
 
 function weightedMean(points: Bau3Point[], metric: Bau3Metric): number | null {
   const valid = points.filter((point) => point.count > 0 && point[metric] !== null && Number.isFinite(point[metric]))
@@ -48,7 +49,7 @@ export function analyzeBauFarming(data: Bau3Data, metric: Bau3Metric, language: 
   const t = bau3Text[language]
   const vi = language === 'vi'
   const unit = bau3Unit(metric, language)
-  const value = (amount: number) => `${formatBau3Value(amount, metric, language)} ${unit}`
+  const value = (amount: number) => formatQuantity(formatBau3Value(amount, metric, language), unit)
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 1 })
   const average = vi
     ? `${t[metric]} bình quân giai đoạn ${data.startYear}–${data.endYear}: ${value(stats.mean)}.`
@@ -61,7 +62,7 @@ export function analyzeBauFarming(data: Bau3Data, metric: Bau3Metric, language: 
     : [lower ? `decreases in ${lower}/${stats.conditions.length} combinations` : '', higher ? `increases in ${higher}/${stats.conditions.length} combinations` : '', equal ? `is unchanged in ${equal}/${stats.conditions.length} combinations` : '']
   const changes = stats.conditions.flatMap((condition) => condition.change === null ? [] : [condition.change])
   const changeUnit = metric === 'margin' ? vi ? 'điểm %' : 'pp' : '%'
-  const range = changes.length ? `${number.format(Math.min(...changes))} ${changeUnit} ${vi ? 'đến' : 'to'} ${number.format(Math.max(...changes))} ${changeUnit}` : null
+  const range = changes.length ? `${formatQuantity(number.format(Math.min(...changes)), changeUnit)} ${vi ? 'đến' : 'to'} ${formatQuantity(number.format(Math.max(...changes)), changeUnit)}` : null
   const trend = stats.conditions.length ? vi
     ? `So với ${data.startYear}, đến ${data.endYear}, chỉ số ${directions.filter(Boolean).join(', ')}${range ? ` (mức thay đổi: ${range})` : ''}.`
     : `By ${data.endYear}, compared with ${data.startYear}, the indicator ${directions.filter(Boolean).join(', ')}${range ? ` (change: ${range})` : ''}.` : ''
@@ -77,7 +78,7 @@ export function bauFarmingSummary(data: Bau3Data, language: Language, family: Ba
   const vi = language === 'vi'
   const stats = Object.fromEntries(bau3Metrics.map((metric) => [metric, bauFarmingStats(data, metric, vi ? 'VND' : 'USD', family)])) as Record<Bau3Metric, BauFarmingStats>
   if (bau3Metrics.some((metric) => stats[metric].mean === null)) return bau3Text[language].noData
-  const value = (metric: Bau3Metric) => `${formatBau3Value(stats[metric].mean!, metric, language)} ${bau3Unit(metric, language)}`
+  const value = (metric: Bau3Metric) => formatQuantity(formatBau3Value(stats[metric].mean!, metric, language), bau3Unit(metric, language))
   const model = vi
     ? { bau3s: 'canh tác như thường lệ 3 vụ', bau2s: 'canh tác như thường lệ 2 vụ', bauss: 'canh tác như thường lệ bền vững', oneMha: 'mô hình 1Mha' }[family]
     : { bau3s: 'business as usual with three seasons', bau2s: 'business as usual with two seasons', bauss: 'sustainable business-as-usual farming', oneMha: 'the 1Mha system' }[family]

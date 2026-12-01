@@ -13,6 +13,7 @@ import Bau3LineChart from './Bau3LineChart'
 import '../../styles/scenarios.css'
 import '../../styles/bau3-comparison.css'
 import '../../styles/bau-farming.css'
+import { formatQuantity } from '../../utils/formatQuantity'
 
 const metrics: Bau3Metric[] = ['income', 'cost', 'yield', 'margin', 'labor']
 
@@ -39,8 +40,8 @@ export default function FarmingPage({ language, data, family }: { language: Lang
           const change = stats.change
           return <div className="scenario-kpi" key={metric}>
             <dt>{labels[metric]}</dt>
-            <dd className="scenario-kpi-value"><strong>{stats.mean === null ? '-' : formatBau3Value(stats.mean, metric, language)}</strong><span>{bau3Unit(metric, language)}</span></dd>
-            <dd className="scenario-kpi-change">{change === null ? <span>{t.unavailable}</span> : <><span className={`scenario-change ${farmingTone(stats)}`}><span aria-hidden="true">{Math.abs(change) < .000001 ? '−' : change > 0 ? '↑' : '↓'}</span> {number.format(Math.abs(change))} {metric === 'margin' ? t.points : '%'}</span><span>{t.change}</span></>}</dd>
+            <dd className={`scenario-kpi-value${bau3Unit(metric, language) === '%' ? ' scenario-kpi-value--percent' : ''}`}><strong>{stats.mean === null ? '-' : formatBau3Value(stats.mean, metric, language)}</strong><span>{bau3Unit(metric, language)}</span></dd>
+            <dd className="scenario-kpi-change">{change === null ? <span>{t.unavailable}</span> : <><span className={`scenario-change ${farmingTone(stats)}`}><span aria-hidden="true">{Math.abs(change) < .000001 ? '−' : change > 0 ? '↑' : '↓'}</span> {formatQuantity(number.format(Math.abs(change)), metric === 'margin' ? t.points : '%')}</span><span>{t.change}</span></>}</dd>
           </div>
         })}</dl>
         <p className="farming-method">{t.method}</p>

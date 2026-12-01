@@ -1,6 +1,6 @@
 # GAMA CSV Merge Tool User Guide
 
-This desktop application merges multiple CSV files exported from GAMA into one consistent dataset for Google Sheets, BigQuery, or Looker Studio.
+This desktop application merges multiple CSV files exported from GAMA into English and Vietnamese datasets matching the STAR FARM Dashboard templates.
 
 ## Features
 
@@ -9,11 +9,12 @@ The application automatically:
 - merges all rows from the selected CSV files;
 - creates `datetime` from `year`, `month`, and `day`, then removes those three source columns;
 - renames `id_sim` to `id`;
-- converts numeric `AWD Adoption` values to `With AWD` or `Without AWD`;
-- derives `Scenario Group`, `Season Type`, `Climate Type`, `Resource Scenario`, and `Scenario Name` from each filename;
-- sets `Currency Ratio` to the fixed value `26300` for every row;
+- converts numeric `AWD Adoption` values to English or Vietnamese labels;
+- derives scenario metadata and `Scenario Code` from each filename;
+- sets `Currency Ratio` to `25874` and converts Vietnamese money values to VND;
 - creates missing template columns with blank values and warns the user;
-- retains columns outside the standard template at the end of the output;
+- preserves large `seed` values as text in the English file and omits `seed` from the Vietnamese file;
+- exports only the columns in each Dashboard template;
 - exports CSV using UTF-8 with BOM for compatibility with Excel and Google Sheets.
 
 ## Requirements
@@ -81,14 +82,14 @@ After the application window opens:
 2. Select one or more CSV files to merge.
 3. Select **Merge and enrich**.
 4. Review the data preview and any missing-column warning. The preview displays at most 1,000 rows, but the exported file contains the complete dataset.
-5. Select **Export CSV**.
-6. Choose the output filename and location.
+5. Choose English or Vietnamese in the preview selector if you want to inspect that output.
+6. Select **Export 2 CSVs** and choose an output folder. The app creates `STAR_FARM CSV - Master file.csv` and `STAR_FARM CSV - Dữ liệu tổng.csv` in that folder.
 
 The **Clear** button removes the selected-file list and the current merged result.
 
 ## Output Template
 
-The output file always contains the following 29 standard columns in this exact order:
+The English output contains the Dashboard's 30 columns in this exact order:
 
 ```text
 id
@@ -120,7 +121,10 @@ Season Type
 Climate Type
 Resource Scenario
 Scenario Name
+Scenario Code
 ```
+
+The Vietnamese output uses the same order and localized labels, omits `seed`, and converts `Net Income`, `Production Cost`, and `Straw Value` from USD to VND using `Currency Ratio`.
 
 If a source file does not contain a template column:
 
@@ -136,15 +140,7 @@ From the `Data Studio guide\App` directory, run:
 python -m unittest discover -s tests -v
 ```
 
-The current tests cover:
-
-- merging multiple files;
-- date and `AWD Adoption` conversion;
-- generating scenario metadata from filenames;
-- the fixed `26300` currency ratio;
-- the order of the 29 template columns;
-- creating blank columns and reporting missing source columns;
-- retaining additional columns outside the template.
+The checked-in tests describe the previous single-output contract and need updating before they can verify the bilingual export behavior.
 
 ## Directory Structure
 

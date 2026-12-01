@@ -182,7 +182,7 @@ Create a second Cloud Scheduler job to invoke this function periodically, for ex
 
 ## Required Step 1. Merge and Enrich GAMA CSV Files
 
-Before uploading GAMA data to Google Sheets or BigQuery, use the desktop merge tool to create one consistent, Looker Studio-ready CSV file.
+Before uploading GAMA data to Google Sheets or BigQuery, use the desktop merge tool to create English and Vietnamese CSV files that match the Dashboard templates.
 
 Application files:
 
@@ -196,11 +196,13 @@ The app automatically:
 - combines all selected CSV rows;
 - converts `year`, `month`, and `day` into `datetime`;
 - renames `id_sim` to `id`;
-- converts numeric `AWD Adoption` values to `With AWD` or `Without AWD`;
-- derives `Scenario Group`, `Season Type`, `Climate Type`, `Resource Scenario`, and `Scenario Name` from each source filename;
-- sets the fixed `Currency Ratio` to `26300` for every output row;
+- converts numeric `AWD Adoption` values to localized English and Vietnamese labels;
+- derives scenario metadata and `Scenario Code` from each source filename;
+- sets `Currency Ratio` to the Dashboard rate of `25874`; converts the Vietnamese money columns from USD to VND using that rate;
 - creates missing template columns with blank values and shows a warning listing them;
-- orders all 29 dashboard columns exactly as shown below while preserving any additional columns at the end.
+- exports the exact Dashboard column sets (30 English columns, including `seed`; 29 Vietnamese columns, without `seed`), omitting unrelated GAMA columns.
+
+The two output filenames are `STAR_FARM CSV - Master file.csv` (English) and `STAR_FARM CSV - Dữ liệu tổng.csv` (Vietnamese). The English output retains `seed` values as text to avoid rounding large simulation seeds.
 
 ```text
 id, datetime, seed, Fertilizer Usage, Pesticide Usage, Water Usage,
@@ -209,7 +211,7 @@ Salinity Stress, Biodiversity, Resilient Varieties, Water Reliability,
 Emission Intensity, AWD Adoption, Methane Emissions, Labor Intensity,
 Profit Margin, Currency Ratio, Net Income, Production Cost, Straw Value,
 Avg Yield, Scenario Group, Season Type, Climate Type, Resource Scenario,
-Scenario Name
+Scenario Name, Scenario Code
 ```
 
 Use filenames in this form so the scenario fields can be detected correctly:
@@ -234,11 +236,11 @@ python main.py
 In the application:
 
 1. Select **Add CSV files** and choose one or more input files.
-2. Select **Merge and enrich** to process the data and preview up to 1,000 rows.
+2. Select **Merge and enrich** to process the data and preview up to 1,000 rows. Choose English or Vietnamese in the preview selector.
 3. Review any missing-column warning. Missing template columns are created with blank values, and the warning identifies which columns were absent from each source file.
-4. Select **Export CSV** and choose the output location. The file is written as UTF-8 with BOM for compatibility with spreadsheet tools.
+4. Select **Export 2 CSVs** and choose an output folder. Both files are written as UTF-8 with BOM for compatibility with spreadsheet tools.
 
-The exported file is the input used in **Required Step 2** below. Columns not included in the standard template are retained after the 29 standard columns so that source data is not discarded.
+Import the file for the language you need in **Required Step 2** below. The Vietnamese file omits `seed`, matching the Dashboard's aggregate-data template.
 
 To run the processor tests:
 

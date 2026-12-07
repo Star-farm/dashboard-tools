@@ -9,6 +9,8 @@ import { exploreBranches as branches } from './exploreNavigation'
 import type { ExploreBranch as Branch } from './exploreNavigation'
 import { resourceDestination } from '../features/resources/resourceRoutes'
 import { environmentDestination } from '../features/environment/environmentRoutes'
+import { modelSeasonsMapText } from '../features/map/modelSeasonsMapText'
+import type { ModelSeasonsScenario } from '../features/map/modelSeasonsMapData'
 import '../styles/topic-navigation.css'
 
 function leafDestination(topic: Topic, branch: Branch, index: number): { href: string; page: Page } | undefined {
@@ -42,12 +44,12 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
   onTopicOpen?: () => void
 }) {
   const t = translations[language]
-  const [openTopic, setOpenTopic] = useState<Topic | 'map' | null>(null)
+  const [openTopic, setOpenTopic] = useState<Topic | 'map' | 'scenario1Data' | null>(null)
   const [openBranch, setOpenBranch] = useState<Branch | null>(null)
   const navigationRef = useRef<HTMLElement>(null)
   const focusTimer = useRef<number | undefined>(undefined)
 
-  function open(topic: Topic | 'map') {
+  function open(topic: Topic | 'map' | 'scenario1Data') {
     setOpenTopic(topic)
     setOpenBranch(null)
     onTopicOpen?.()
@@ -215,22 +217,53 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
   const mapPages = [
     { href: '#map', page: 'map', label: language === 'vi' ? 'Bản đồ vùng canh tác' : 'Farming area map' },
     { href: '#soil-map', page: 'soilMap', label: language === 'vi' ? 'Bản đồ đất và ngập' : 'Soil and flooding map' },
+    ...([
+      { scenario: 'scenario-1', page: 'modelScenario1Map', href: '#map-scenario-1' },
+      { scenario: 'scenario-2', page: 'modelScenario2Map', href: '#map-scenario-2' },
+      { scenario: 'scenario-3', page: 'modelScenario3Map', href: '#map-scenario-3' },
+      { scenario: 'scenario-4', page: 'modelScenario4Map', href: '#map-scenario-4' },
+    ] as const).map(({ scenario, page, href }) => ({ href, page, label: modelSeasonsMapText.menuScenario(scenario as ModelSeasonsScenario, language) })),
   ]
-  const mapCurrent = ['map', 'soilMap'].includes(page)
+  const mapCurrent = ['map', 'soilMap', 'modelScenario1Map', 'modelScenario2Map', 'modelScenario3Map', 'modelScenario4Map'].includes(page)
   function renderMapPanel() {
     return <div className="topic-dropdown topic-dropdown-map" id="topic-map-panel"><ul className="topic-panel" aria-label={mapLabel}>
       {mapPages.map((destination) => <li key={destination.href}><a className="topic-menu-button topic-leaf" href={destination.href} aria-current={page === destination.page ? 'page' : undefined} onClick={navigate}>{destination.label}</a></li>)}
     </ul></div>
   }
 
+  function renderScenario1DataPanel() {
+    return <div className="topic-dropdown topic-dropdown-scenario1-data" id="topic-scenario1Data-panel"><ul className="topic-panel" aria-label={t.navScenario1Data}>
+      <li className="topic-branch" onMouseEnter={mobile ? undefined : () => setOpenBranch('overview')}>
+        <div className="topic-branch-row"><button className="topic-menu-button topic-branch-link topic-branch-toggle" type="button" id="topic-scenario1Data-overview-trigger" data-branch="overview" title={`${language === 'vi' ? 'Mở menu con' : 'Open submenu'}: ${t.menuOverview}`} aria-expanded={openBranch === 'overview'} aria-controls="topic-scenario1Data-overview-panel" onClick={() => setOpenBranch(mobile && openBranch === 'overview' ? null : 'overview')}>
+          {t.menuOverview}<span className={`topic-chevron ${mobile ? 'down' : 'right'}`} aria-hidden="true">{mobile ? null : '>'}</span>
+        </button></div>
+        {openBranch === 'overview' && <div className="topic-flyout" id="topic-scenario1Data-overview-panel"><ul className="topic-panel" aria-label={`${t.navScenario1Data} · ${t.menuOverview}`}>
+          <li><a className="topic-menu-button topic-leaf" href="#scenario-1-data-overview" aria-current={page === 'scenario1Information' || page === 'scenario1Data' ? 'page' : undefined} onClick={navigate}>{t.menuInformation}</a></li>
+          <li><a className="topic-menu-button topic-leaf" href="#scenario-1-data-comparison" aria-current={page === 'scenario1Comparison' ? 'page' : undefined} onClick={navigate}>{t.menuComparisonTable}</a></li>
+        </ul></div>}
+      </li>
+    </ul></div>
+  }
+
   const activeTopic = topics.find((topic) => topic.id === openTopic)
   const currentTopic: Topic | undefined = page.startsWith('environment') ? 'sustainability' : page.startsWith('resource') ? 'resources' : ['economics', 'economicComparison', 'bau3Comparison', 'bau2Comparison', 'baussComparison', 'bau3Farming', 'bau2Farming', 'baussFarming', 'oneMhaFarming'].includes(page) ? 'economics' : undefined
+  const scenario1DataCurrent = ['scenario1Data', 'scenario1Information', 'scenario1Comparison'].includes(page)
 
   return (
     <nav className={`top-navigation${mobile ? ' mobile-navigation' : ''}`} aria-label={t.mainNavigation} ref={navigationRef} onKeyDown={handleKeys} onMouseLeave={mobile ? undefined : close}>
       <ul className="topic-list" onScroll={mobile ? undefined : close}>
         <li className="header-page-item" onMouseEnter={mobile ? undefined : close}><a href="#home" aria-current={page === 'home' ? 'page' : undefined} onFocus={close} onClick={navigate}>{t.navHome}</a></li>
         <li className="header-page-item" onMouseEnter={mobile ? undefined : close}><a href="#future" aria-current={page === 'future' ? 'page' : undefined} onFocus={close} onClick={navigate}>{t.navFuture}</a></li>
+        <li className="topic-item" onMouseEnter={mobile ? undefined : () => open('scenario1Data')}>
+          <div className="topic-control" data-current={scenario1DataCurrent} onKeyDown={(event) => {
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+              event.preventDefault(); event.stopPropagation(); open('scenario1Data'); focusFirst('topic-scenario1Data-panel', event.key === 'ArrowUp')
+            }
+          }}>
+            <button className="topic-trigger topic-link" id="topic-scenario1Data-trigger" type="button" aria-current={scenario1DataCurrent ? 'location' : undefined} aria-expanded={openTopic === 'scenario1Data'} aria-controls="topic-scenario1Data-panel" onClick={() => mobile && openTopic === 'scenario1Data' ? close() : open('scenario1Data')}>{t.navScenario1Data}<span className="topic-chevron down" aria-hidden="true" /></button>
+          </div>
+          {mobile && openTopic === 'scenario1Data' && renderScenario1DataPanel()}
+        </li>
         <li className="topic-item" onMouseEnter={mobile ? undefined : () => open('map')}>
           <div className="topic-control" data-current={mapCurrent} onKeyDown={(event) => {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -262,6 +295,7 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
       </ul>
       {!mobile && activeTopic && renderPanel(activeTopic)}
       {!mobile && openTopic === 'map' && renderMapPanel()}
+      {!mobile && openTopic === 'scenario1Data' && renderScenario1DataPanel()}
     </nav>
   )
 }

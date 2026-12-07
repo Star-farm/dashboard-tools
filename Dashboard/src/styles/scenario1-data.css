@@ -1,0 +1,26 @@
+.scenario1-loading { min-height: 180px; display: grid; place-items: center; margin: 0; color: var(--muted); }
+.scenario1-data-note { margin: 0; padding: 14px 24px; background: #f5ecd8; color: #79532f; font-size: var(--text-small); line-height: 1.7; }
+.scenario1-filters { padding-block: 24px; }
+.scenario1-overview-region { overflow-x: auto; }
+.scenario1-overview-table { min-width: 1400px; }
+.scenario1-overview-table .scenario1-setup-column { width: 245px; }
+.scenario1-overview-table thead .economic-column-groups th { text-align: center; }
+.scenario1-overview-table thead tr:last-child th { min-width: 100px; text-align: right; }
+.scenario1-overview-table thead tr:last-child th:first-child { text-align: left; }
+.scenario1-comparison-card > header { order: 1; }
+.scenario1-comparison-card > .comparison-plot { order: 2; }
+.scenario1-comparison-legend { order: 3; display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 0 24px 12px; color: var(--forest); font-size: var(--text-small); line-height: 1.5; }
+.scenario1-comparison-legend span { display: inline-flex; align-items: flex-start; gap: 7px; min-width: 0; }
+.scenario1-comparison-legend i, .scenario1-comparison-values dt i { display: inline-block; flex: 0 0 9px; width: 9px; height: 9px; margin-top: 5px; border-radius: 2px; }
+.scenario1-comparison-card > .scenario1-chart-insight { order: 4; margin: 0 24px 18px; padding: 16px 18px; border: 1px solid #d0dccb; border-radius: 8px; background: #f4f5ec; color: var(--forest); }
+.scenario1-chart-insight h3 { margin: 0 0 6px; font-size: var(--text-body); }
+.scenario1-chart-insight p { margin: 0; line-height: 1.7; }
+.scenario1-comparison-card > .scenario1-comparison-values { order: 5; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.scenario1-comparison-values dt { align-items: flex-start; overflow-wrap: anywhere; }
+.scenario1-comparison-values dd > small { flex: 0 0 100%; color: var(--muted); font-size: var(--text-small); line-height: 1.5; }
+@media (max-width: 767px) {
+  .scenario1-data-note { padding: 12px 18px; }
+  .scenario1-comparison-legend { padding-inline: 17px; }
+  .scenario1-comparison-card > .scenario1-chart-insight { margin-inline: 14px; }
+  .scenario1-comparison-card > .scenario1-comparison-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

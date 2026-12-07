@@ -22,6 +22,9 @@ import { ChartSelectionProvider } from '../components/ChartSelection'
 const FuturePage = lazy(() => import('../features/future/FuturePage'))
 const MapPage = lazy(() => import('../features/map/MapPage'))
 const SoilMapPage = lazy(() => import('../features/map/SoilMapPage'))
+const ModelSeasonsMapPage = lazy(() => import('../features/map/ModelSeasonsMapPage'))
+const Scenario1DataPage = lazy(() => import('../features/map/Scenario1DataPage'))
+const Scenario1ComparisonPage = lazy(() => import('../features/map/Scenario1ComparisonPage'))
 const ScenarioDetailsPage = lazy(() => import('../features/scenarios/ScenarioDetailsPage'))
 const EconomicOverviewPage = lazy(() => import('../features/economics/EconomicOverviewPage'))
 const EconomicComparisonPage = lazy(() => import('../features/economics/EconomicComparisonPage'))
@@ -46,6 +49,13 @@ export default function App() {
     home: <HomePage language={language} />,
     map: <MapPage language={language} />,
     soilMap: <SoilMapPage language={language} />,
+    modelScenario1Map: <ModelSeasonsMapPage language={language} scenarioId="scenario-1" />,
+    modelScenario2Map: <ModelSeasonsMapPage language={language} scenarioId="scenario-2" />,
+    modelScenario3Map: <ModelSeasonsMapPage language={language} scenarioId="scenario-3" />,
+    modelScenario4Map: <ModelSeasonsMapPage language={language} scenarioId="scenario-4" />,
+    scenario1Data: <Scenario1DataPage language={language} />,
+    scenario1Information: <Scenario1DataPage language={language} />,
+    scenario1Comparison: <Scenario1ComparisonPage language={language} />,
     notFound: <NotFoundPage language={language} />,
     glossary: <Glossary language={language} />,
     future: <FuturePage language={language} />,
@@ -62,6 +72,13 @@ export default function App() {
   }
   const loadingText = isEnvironmentPage(page) ? environmentText[language].loading : isResourcePage(page) ? resourceText[language].loading : {
     soilMap: language === 'vi' ? 'Đang tải bản đồ đất và ngập…' : 'Loading soil and flooding map…',
+    modelScenario1Map: language === 'vi' ? 'Đang tải bản đồ mô hình mùa vụ…' : 'Loading model seasons map…',
+    modelScenario2Map: language === 'vi' ? 'Đang tải bản đồ mô hình mùa vụ…' : 'Loading model seasons map…',
+    modelScenario3Map: language === 'vi' ? 'Đang tải bản đồ mô hình mùa vụ…' : 'Loading model seasons map…',
+    modelScenario4Map: language === 'vi' ? 'Đang tải bản đồ mô hình mùa vụ…' : 'Loading model seasons map…',
+    scenario1Data: language === 'vi' ? 'Đang tải dữ liệu Scenario 1…' : 'Loading Scenario 1 data…',
+    scenario1Information: language === 'vi' ? 'Đang tải bảng thông tin Scenario 1…' : 'Loading Scenario 1 information…',
+    scenario1Comparison: language === 'vi' ? 'Đang tải bảng so sánh Scenario 1…' : 'Loading Scenario 1 comparison…',
     home: '', glossary: '', notFound: '', map: language === 'vi' ? 'Đang tải bản đồ…' : 'Loading map…', future: t.futureLoading, scenario: t.scenarioLoading,
     economics: t.economicsLoading, economicComparison: t.economicComparisonLoading,
     bau3Comparison: t.bau3ComparisonLoading, bau2Comparison: t.bau2ComparisonLoading,

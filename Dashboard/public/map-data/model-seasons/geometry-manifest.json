@@ -1,0 +1,42 @@
+{
+  "repository": "Star-farm/Star-farm-models",
+  "sourceTreeSha": "4fe2d126e042e3a8de6fdf1aff28ce431c35ad3c",
+  "provinces": {
+    "an-giang": {
+      "plotCount": 2768,
+      "csvPlotColumns": 2768,
+      "crs": "EPSG:32648",
+      "sourceHashes": {
+        "plot_shapefile.shp": "3ddb274d55abef2a0e0478abfa8928bac6326be39bcf2995d80711c0748d92a5",
+        "plot_shapefile.shx": "53a52f62380aa50214ba29ae9e6533c434181ce6d471dbf8a1ece8bfc42bc8a4",
+        "plot_shapefile.dbf": "59d5786afe32dd03effd81142d309e4e9d5ce0a4167f3045161f41a2f6512eff",
+        "plot_shapefile.prj": "0b01908ca89bdcb3c268eaefd583760d2fdaff4b169e5a7215f9ffbbc2504fe6"
+      },
+      "geometryFile": "geometry/an-giang.json"
+    },
+    "dong-thap": {
+      "plotCount": 992,
+      "csvPlotColumns": 992,
+      "crs": "EPSG:32648",
+      "sourceHashes": {
+        "plot_shapefile.shp": "084ff19ea95f67543bdf907496644269fa92debd08e3b1ac21a6b8b288188645",
+        "plot_shapefile.shx": "8611da4ecbbe6c0ed9b389e8ad722b80eb2b4a048e2ad11c609c7e3e45d0f7f2",
+        "plot_shapefile.dbf": "26c1fa83084c34b1a492791971eaab2d3ebdc1920691a2e67052d7597300c155",
+        "plot_shapefile.prj": "0b01908ca89bdcb3c268eaefd583760d2fdaff4b169e5a7215f9ffbbc2504fe6"
+      },
+      "geometryFile": "geometry/dong-thap.json"
+    },
+    "vinh-long": {
+      "plotCount": 567,
+      "csvPlotColumns": 567,
+      "crs": "EPSG:32648",
+      "sourceHashes": {
+        "plot_shapefile.shp": "f1f43043974eeecb5e57c42bced9827f1b203d4d2fed1af8a7fb277208dddd17",
+        "plot_shapefile.shx": "3d5b64d2c794089f7aaca85d5e48ec4f79278a08d103cf5ea3b33233a62dbe19",
+        "plot_shapefile.dbf": "55798410afbb5ef0274d6e13a4c16c8772685c436f25d848d26dad0c811516ef",
+        "plot_shapefile.prj": "0b01908ca89bdcb3c268eaefd583760d2fdaff4b169e5a7215f9ffbbc2504fe6"
+      },
+      "geometryFile": "geometry/vinh-long.json"
+    }
+  }
+}

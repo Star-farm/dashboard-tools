@@ -17,7 +17,7 @@ export interface MapScenario {
 }
 export interface MapManifest { plotCount: number; yearStart: number; yearEnd: number; scenarios: MapScenario[]; aggregates?: Record<string, string> }
 export interface PlotShape { id: number; record: number; areaHa: number; path: string; center: [number, number] }
-export interface MapGeometry {
+export interface PlotGeometry {
   width: number
   height: number
   metersPerUnit: number
@@ -25,6 +25,8 @@ export interface MapGeometry {
   bounds: number[]
   sourceSha256: string
   plots: PlotShape[]
+}
+export interface MapGeometry extends PlotGeometry {
   raster: { columns: number; rows: number; values: number[]; x: number; y: number; cellWidth: number; cellHeight: number; resolutionMeters: number[] }
 }
 export interface AdminBoundaryFeature {

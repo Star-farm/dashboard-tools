@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import type { Language } from '../../i18n'
 import { colorFor, mapColors  } from './mapData'
 import { mapText } from './mapText'
-import type { AdminBoundaryData, MapGeometry, MapMetric } from './mapTypes'
+import type { AdminBoundaryData, PlotGeometry, MapMetric } from './mapTypes'
 import { DEFAULT_MAP_ZOOM, MAX_MAP_ZOOM, MIN_MAP_ZOOM, zoomViewport } from './mapViewport'
 import { soilText } from './soilText'
 import { soilUnknownColor } from './soilTypes'
@@ -67,6 +67,8 @@ type ProjectedAdminFeature = {
 export default function PlotMap({
   geometry,
   adminBoundaries,
+  provinceValues,
+  mapLabelText,
   values,
   metric,
   breaks,
@@ -78,8 +80,10 @@ export default function PlotMap({
   onSelectionChange,
   rasterFile,
 }: {
-  geometry: MapGeometry
+  geometry: PlotGeometry
   adminBoundaries?: AdminBoundaryData
+  provinceValues?: Readonly<Record<string, number | null>>
+  mapLabelText?: string
   values: (number | null)[]
   metric: MapMetric
   breaks: number[]
@@ -94,7 +98,7 @@ export default function PlotMap({
   const t = mapText[language]
   const st = soilText[language]
   const plotLabel = thematic ? st.plot : t.plot
-  const mapLabel = thematic ? st.map : t.mapLabel
+  const mapLabel = mapLabelText ?? (thematic ? st.map : t.mapLabel)
   const helpId = thematic ? undefined : 'map-interaction-help'
 
   const svgRef = useRef<SVGSVGElement>(null)
@@ -560,6 +564,20 @@ fill={
     </g>
     return { provinces, wards, boundaries }
   }, [validAdminBoundaries, geometry])
+  const provinceSummaryPaths = useMemo(() => {
+    if (!provinceValues || !adminBoundaryGeometry) return null
+    return <g pointerEvents="none" aria-hidden="true" className="province-summary-layer">
+      {adminBoundaryGeometry.provinces.map(({ feature, path }) => {
+        const value = provinceValues[feature.properties.provinceCode]
+        const fill = value == null
+          ? '#dce1d8'
+          : metric === 'income'
+            ? incomePlotColor(value, breaks, colors)
+            : colorFor(value, breaks)
+        return <path key={`province-summary-${feature.properties.provinceCode}`} d={path} fill={fill} fillOpacity={0.78} fillRule="evenodd" stroke="#526b55" strokeWidth={1.6} vectorEffect="non-scaling-stroke"><title>{feature.properties.provinceName}</title></path>
+      })}
+    </g>
+  }, [provinceValues, adminBoundaryGeometry, metric, breaks, colors])
   const adminPaths = useMemo(() => {
     if (!adminBoundaryGeometry) return null
     const { provinces, wards } = adminBoundaryGeometry
@@ -881,6 +899,7 @@ fill={
       >
         <MapBasemap bounds={geometry.bounds} metersPerUnit={geometry.metersPerUnit} />
         {adminPaths?.boundaries}
+        {provinceSummaryPaths}
         <g>{paths}</g>
         {thematic && <ThematicOverlay paths={rasterFile ? !rasterFailed && <image href={`${import.meta.env.BASE_URL}map-data/${rasterFile}`} x={0} y={0} width={geometry.width} height={geometry.height} preserveAspectRatio="none" onError={() => setFailedRaster(rasterFile)} /> : thematicPaths} outlines={thematicOutlines} />}
         <MapGeographicLabels bounds={geometry.bounds} metersPerUnit={geometry.metersPerUnit} language={language} labelSize={Math.max(2.4, width * 0.012)} />

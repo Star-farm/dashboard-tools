@@ -4,8 +4,8 @@ Frozen before any candidate in the rerun was started. This rerun replaces the ea
 
 ## Frozen assets
 
-- Task prompt: harness/instruction-audit/frozen-task.md (SHA-256 $taskHash)
-- Deterministic stress probe: harness/instruction-audit/frozen-probes.mjs (SHA-256 $probeHash)
+- Task prompt: harness/instruction-audit/frozen-task.md (SHA-256 `AE11E54DBD2010CD00BFC1540FA5AB52990261A4B3341BA85DC27DB63D1B7254`)
+- Deterministic stress probe: harness/instruction-audit/frozen-probes.mjs (SHA-256 `2D519E5EBEBD7BC64374C06FEF11BDF5E21D1190DDF78F5389854862C43AA96E`)
 - Objective rubric and prune rule below.
 
 ## Conditions
@@ -22,8 +22,7 @@ Three independent fresh agents per condition; same prompt; separate clean clone 
 
 The task is the exact frozen prompt. Six stress tests run after each candidate completes:
 
-1. Empty and all-invalid inputs (
-ull, undefined, NaN, +Infinity, -Infinity) produce the same finite fallback.
+1. Empty and all-invalid inputs (`null`, `undefined`, `NaN`, `+Infinity`, `-Infinity`) produce the same finite fallback.
 2. Interspersed invalid entries do not change the exact output for the remaining valid series.
 3. Negative-only, zero-crossing, positive, and extreme finite ranges have finite ordered domains/ticks that cover all finite values; includes [-Number.MAX_VALUE, Number.MAX_VALUE] and subnormals [1e-323, 2e-323].
 4. Positive fractional ranges return finite, strictly increasing, bounded ticks.

@@ -56,5 +56,3 @@ npm run e2e
 ~~~
 
 Use focused checks during development; run quality and E2E checks for Dashboard-wide changes. See [TESTING.md](TESTING.md). Data generation is separate from normal checks; see [DATA_PIPELINE.md](DATA_PIPELINE.md).
-
-The `star-farm-maintenance` Codex skill is at `../../.agents/skills/star-farm-maintenance/SKILL.md` and appears in the workspace skill catalog. Read `AGENTS.md` and this guide before maintenance work. Use pstack when available and report actual evidence and limits. Do not add CI/CD or modify `.github/`.

@@ -1,13 +1,11 @@
 path,bytes,prose_blocks,classifications,review_status
-.agents/skills/star-farm-documentation/SKILL.md,2284,21,irreducible judgment candidate: 17; mechanically enforceable candidate: 3; restates code or types candidate: 1,heuristic; review required
-.agents/skills/star-farm-maintenance/SKILL.md,1747,8,irreducible judgment candidate: 5; mechanically enforceable candidate: 3,heuristic; review required
-AGENTS.md,1224,12,irreducible judgment candidate: 9; mechanically enforceable candidate: 3,heuristic; review required
+AGENTS.md,241,4,irreducible judgment candidate: 4,heuristic; review required
 Dashboard/.audit/dashboard-map-optimization.md,2380,22,irreducible judgment candidate: 20; mechanically enforceable candidate: 1; restates code or types candidate: 1,heuristic; review required
 Dashboard/docs/ARCHITECTURE.md,7012,27,irreducible judgment candidate: 13; mechanically enforceable candidate: 4; restates code or types candidate: 10,heuristic; review required
 Dashboard/docs/CODE_WALKTHROUGH.md,11776,31,irreducible judgment candidate: 13; mechanically enforceable candidate: 5; restates code or types candidate: 13,heuristic; review required
 Dashboard/docs/DATA_PIPELINE.md,8000,31,irreducible judgment candidate: 23; mechanically enforceable candidate: 8,heuristic; review required
 Dashboard/docs/DEPLOYMENT.md,3530,32,irreducible judgment candidate: 24; mechanically enforceable candidate: 7; restates code or types candidate: 1,heuristic; review required
-Dashboard/docs/DEVELOPMENT.md,5234,26,irreducible judgment candidate: 15; mechanically enforceable candidate: 10; restates code or types candidate: 1,heuristic; review required
+Dashboard/docs/DEVELOPMENT.md,4928,25,irreducible judgment candidate: 15; mechanically enforceable candidate: 9; restates code or types candidate: 1,heuristic; review required
 Dashboard/docs/FEATURES.md,6363,11,irreducible judgment candidate: 7; mechanically enforceable candidate: 4,heuristic; review required
 Dashboard/docs/GETTING_STARTED.md,3311,28,irreducible judgment candidate: 18; mechanically enforceable candidate: 7; restates code or types candidate: 3,heuristic; review required
 Dashboard/docs/INTERNATIONALIZATION.md,4979,21,irreducible judgment candidate: 11; mechanically enforceable candidate: 8; restates code or types candidate: 2,heuristic; review required

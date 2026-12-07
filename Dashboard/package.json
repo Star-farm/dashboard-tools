@@ -15,7 +15,7 @@
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "test": "vitest",
-    "test:run": "vitest run --maxWorkers=2",
+    "test:run": "vitest run --maxWorkers=2 && node --test ../tools/audit-agent-text.test.mjs && node ../tools/audit-agent-text.mjs --verify",
     "test:coverage": "vitest --run --coverage",
     "e2e": "node scripts/run-e2e.mjs",
     "quality:check": "npm run format:check && npm run lint && npm run typecheck && npm run test:run && npm run build",

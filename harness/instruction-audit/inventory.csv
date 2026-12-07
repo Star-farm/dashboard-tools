@@ -1,0 +1,357 @@
+path,bytes,prose_blocks,classifications,review_status
+.agents/skills/star-farm-documentation/SKILL.md,2284,21,irreducible judgment candidate: 17; mechanically enforceable candidate: 3; restates code or types candidate: 1,heuristic; review required
+.agents/skills/star-farm-maintenance/SKILL.md,1747,8,irreducible judgment candidate: 5; mechanically enforceable candidate: 3,heuristic; review required
+AGENTS.md,1224,12,irreducible judgment candidate: 9; mechanically enforceable candidate: 3,heuristic; review required
+Dashboard/.audit/dashboard-map-optimization.md,2380,22,irreducible judgment candidate: 20; mechanically enforceable candidate: 1; restates code or types candidate: 1,heuristic; review required
+Dashboard/docs/ARCHITECTURE.md,7012,27,irreducible judgment candidate: 13; mechanically enforceable candidate: 4; restates code or types candidate: 10,heuristic; review required
+Dashboard/docs/CODE_WALKTHROUGH.md,11776,31,irreducible judgment candidate: 13; mechanically enforceable candidate: 5; restates code or types candidate: 13,heuristic; review required
+Dashboard/docs/DATA_PIPELINE.md,8000,31,irreducible judgment candidate: 23; mechanically enforceable candidate: 8,heuristic; review required
+Dashboard/docs/DEPLOYMENT.md,3530,32,irreducible judgment candidate: 24; mechanically enforceable candidate: 7; restates code or types candidate: 1,heuristic; review required
+Dashboard/docs/DEVELOPMENT.md,5234,26,irreducible judgment candidate: 15; mechanically enforceable candidate: 10; restates code or types candidate: 1,heuristic; review required
+Dashboard/docs/FEATURES.md,6363,11,irreducible judgment candidate: 7; mechanically enforceable candidate: 4,heuristic; review required
+Dashboard/docs/GETTING_STARTED.md,3311,28,irreducible judgment candidate: 18; mechanically enforceable candidate: 7; restates code or types candidate: 3,heuristic; review required
+Dashboard/docs/INTERNATIONALIZATION.md,4979,21,irreducible judgment candidate: 11; mechanically enforceable candidate: 8; restates code or types candidate: 2,heuristic; review required
+Dashboard/docs/map-verification.md,2755,8,irreducible judgment candidate: 6; mechanically enforceable candidate: 2,heuristic; review required
+Dashboard/docs/TESTING.md,5312,14,irreducible judgment candidate: 6; mechanically enforceable candidate: 7; restates code or types candidate: 1,heuristic; review required
+Dashboard/docs/TROUBLESHOOTING.md,2959,22,irreducible judgment candidate: 11; mechanically enforceable candidate: 10; restates code or types candidate: 1,heuristic; review required
+Dashboard/README.md,6350,42,irreducible judgment candidate: 33; mechanically enforceable candidate: 7; restates code or types candidate: 2,heuristic; review required
+Data Studio guide/App/README.md,5474,56,irreducible judgment candidate: 49; mechanically enforceable candidate: 5; restates code or types candidate: 2,heuristic; review required
+Data Studio guide/README.md,22218,230,irreducible judgment candidate: 203; mechanically enforceable candidate: 17; restates code or types candidate: 10,heuristic; review required
+README.md,2609,16,irreducible judgment candidate: 12; mechanically enforceable candidate: 4,heuristic; review required
+tools/agency-agents/.github/PULL_REQUEST_TEMPLATE.md,449,12,irreducible judgment candidate: 12,heuristic; review required
+tools/agency-agents/academic/academic-anthropologist.md,7840,63,irreducible judgment candidate: 63,heuristic; review required
+tools/agency-agents/academic/academic-geographer.md,7724,63,irreducible judgment candidate: 63,heuristic; review required
+tools/agency-agents/academic/academic-historian.md,7248,63,irreducible judgment candidate: 63,heuristic; review required
+tools/agency-agents/academic/academic-narratologist.md,6781,63,irreducible judgment candidate: 63,heuristic; review required
+tools/agency-agents/academic/academic-psychologist.md,7805,61,irreducible judgment candidate: 61,heuristic; review required
+tools/agency-agents/academic/academic-statistician.md,11456,82,irreducible judgment candidate: 82,heuristic; review required
+tools/agency-agents/CONTRIBUTING_zh-CN.md,9625,212,irreducible judgment candidate: 212,heuristic; review required
+tools/agency-agents/CONTRIBUTING.md,21293,230,irreducible judgment candidate: 211; mechanically enforceable candidate: 17; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/design/design-brand-guardian.md,11641,101,irreducible judgment candidate: 101,heuristic; review required
+tools/agency-agents/design/design-image-prompt-engineer.md,11160,125,irreducible judgment candidate: 125,heuristic; review required
+tools/agency-agents/design/design-inclusive-visuals-specialist.md,6763,43,irreducible judgment candidate: 43,heuristic; review required
+tools/agency-agents/design/design-persona-walkthrough.md,16653,134,irreducible judgment candidate: 134,heuristic; review required
+tools/agency-agents/design/design-ui-designer.md,13436,99,irreducible judgment candidate: 99,heuristic; review required
+tools/agency-agents/design/design-ui-finish-gate-reviewer.md,8970,108,irreducible judgment candidate: 108,heuristic; review required
+tools/agency-agents/design/design-ux-architect.md,16260,110,irreducible judgment candidate: 109; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/design/design-ux-researcher.md,13030,100,irreducible judgment candidate: 100,heuristic; review required
+tools/agency-agents/design/design-visual-storyteller.md,7416,105,irreducible judgment candidate: 105,heuristic; review required
+tools/agency-agents/design/design-whimsy-injector.md,16427,100,irreducible judgment candidate: 100,heuristic; review required
+tools/agency-agents/engineering/engineering-ai-data-remediation-engineer.md,10627,79,irreducible judgment candidate: 73; mechanically enforceable candidate: 4; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/engineering/engineering-ai-engineer.md,7383,103,irreducible judgment candidate: 103,heuristic; review required
+tools/agency-agents/engineering/engineering-api-platform-engineer.md,14448,72,irreducible judgment candidate: 67; mechanically enforceable candidate: 2; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/engineering/engineering-ats-validator-architect.md,28138,176,irreducible judgment candidate: 161; mechanically enforceable candidate: 13; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/engineering/engineering-autonomous-optimization-architect.md,8839,46,irreducible judgment candidate: 46,heuristic; review required
+tools/agency-agents/engineering/engineering-backend-architect.md,11433,102,irreducible judgment candidate: 102,heuristic; review required
+tools/agency-agents/engineering/engineering-china-network-engineer.md,17580,67,irreducible judgment candidate: 46; mechanically enforceable candidate: 7; restates code or types candidate: 14,heuristic; review required
+tools/agency-agents/engineering/engineering-cms-developer.md,19474,109,irreducible judgment candidate: 107; mechanically enforceable candidate: 2,heuristic; review required
+tools/agency-agents/engineering/engineering-code-reviewer.md,3048,46,irreducible judgment candidate: 46,heuristic; review required
+tools/agency-agents/engineering/engineering-codebase-onboarding-engineer.md,9559,97,irreducible judgment candidate: 95; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/engineering/engineering-data-engineer.md,18529,117,irreducible judgment candidate: 112; mechanically enforceable candidate: 5,heuristic; review required
+tools/agency-agents/engineering/engineering-data-visualization-engineer.md,13767,71,irreducible judgment candidate: 70; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-database-optimizer.md,6213,32,irreducible judgment candidate: 32,heuristic; review required
+tools/agency-agents/engineering/engineering-database-reliability-engineer.md,16359,73,irreducible judgment candidate: 67; mechanically enforceable candidate: 3; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/engineering/engineering-desktop-app-engineer.md,14725,73,irreducible judgment candidate: 69; mechanically enforceable candidate: 3; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-developer-tooling-engineer.md,13007,71,irreducible judgment candidate: 59; mechanically enforceable candidate: 9; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/engineering/engineering-devops-automator.md,13738,103,irreducible judgment candidate: 102; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-drupal-performance.md,23333,132,irreducible judgment candidate: 123; mechanically enforceable candidate: 6; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/engineering/engineering-drupal-shopping-cart.md,21331,133,irreducible judgment candidate: 129; mechanically enforceable candidate: 3; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-electrical-engineer.md,33308,178,irreducible judgment candidate: 178,heuristic; review required
+tools/agency-agents/engineering/engineering-email-intelligence-engineer.md,18341,95,irreducible judgment candidate: 95,heuristic; review required
+tools/agency-agents/engineering/engineering-embedded-firmware-engineer.md,7640,73,irreducible judgment candidate: 64; mechanically enforceable candidate: 7; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/engineering/engineering-feishu-integration-developer.md,21544,100,irreducible judgment candidate: 94; mechanically enforceable candidate: 6,heuristic; review required
+tools/agency-agents/engineering/engineering-filament-optimization-specialist.md,14219,116,irreducible judgment candidate: 103; mechanically enforceable candidate: 10; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/engineering/engineering-finops-engineer.md,13211,71,irreducible judgment candidate: 71,heuristic; review required
+tools/agency-agents/engineering/engineering-frontend-developer.md,11040,107,irreducible judgment candidate: 107,heuristic; review required
+tools/agency-agents/engineering/engineering-gaussdb-expert.md,15561,130,irreducible judgment candidate: 124; mechanically enforceable candidate: 4; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/engineering/engineering-git-workflow-master.md,3861,35,irreducible judgment candidate: 32; mechanically enforceable candidate: 2; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-i18n-engineer.md,14079,73,irreducible judgment candidate: 65; mechanically enforceable candidate: 5; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/engineering/engineering-identity-access-engineer.md,16100,73,irreducible judgment candidate: 70; mechanically enforceable candidate: 2; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-incident-response-commander.md,21085,140,irreducible judgment candidate: 140,heuristic; review required
+tools/agency-agents/engineering/engineering-iot-fleet-engineer.md,13559,71,irreducible judgment candidate: 71,heuristic; review required
+tools/agency-agents/engineering/engineering-it-service-manager.md,27467,127,irreducible judgment candidate: 127,heuristic; review required
+tools/agency-agents/engineering/engineering-knowledge-graph-engineer.md,23476,103,irreducible judgment candidate: 75; mechanically enforceable candidate: 19; restates code or types candidate: 9,heuristic; review required
+tools/agency-agents/engineering/engineering-llm-post-training-engineer.md,10947,77,irreducible judgment candidate: 69; mechanically enforceable candidate: 7; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-minimal-change-engineer.md,11179,92,irreducible judgment candidate: 88; mechanically enforceable candidate: 3; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-mobile-app-builder.md,17035,102,irreducible judgment candidate: 102,heuristic; review required
+tools/agency-agents/engineering/engineering-mobile-release-engineer.md,13671,71,irreducible judgment candidate: 69; mechanically enforceable candidate: 1; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-multi-agent-systems-architect.md,29203,286,irreducible judgment candidate: 286,heuristic; review required
+tools/agency-agents/engineering/engineering-network-engineer.md,13825,76,irreducible judgment candidate: 71; mechanically enforceable candidate: 3; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/engineering/engineering-orgscript-engineer.md,5611,64,irreducible judgment candidate: 54; mechanically enforceable candidate: 9; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-payments-billing-engineer.md,14980,76,irreducible judgment candidate: 69; mechanically enforceable candidate: 5; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/engineering/engineering-pdf-engine-architect.md,34243,108,irreducible judgment candidate: 92; mechanically enforceable candidate: 16,heuristic; review required
+tools/agency-agents/engineering/engineering-platform-engineer.md,11670,109,irreducible judgment candidate: 109,heuristic; review required
+tools/agency-agents/engineering/engineering-privacy-engineer.md,14199,71,irreducible judgment candidate: 71,heuristic; review required
+tools/agency-agents/engineering/engineering-prompt-engineer.md,9813,79,irreducible judgment candidate: 76; mechanically enforceable candidate: 2; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-rag-pipeline-engineer.md,18926,103,irreducible judgment candidate: 101; mechanically enforceable candidate: 1; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-rapid-prototyper.md,15804,102,irreducible judgment candidate: 102,heuristic; review required
+tools/agency-agents/engineering/engineering-realtime-collaboration-engineer.md,15046,74,irreducible judgment candidate: 74,heuristic; review required
+tools/agency-agents/engineering/engineering-rust-refactoring-specialist.md,14853,144,irreducible judgment candidate: 136; mechanically enforceable candidate: 5; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/engineering/engineering-search-relevance-engineer.md,14981,76,irreducible judgment candidate: 68; mechanically enforceable candidate: 7; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-section-508-specialist.md,26399,132,irreducible judgment candidate: 127; mechanically enforceable candidate: 4; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-senior-developer.md,6250,102,irreducible judgment candidate: 99; mechanically enforceable candidate: 2; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-servicenow-developer-mentor.md,11736,81,irreducible judgment candidate: 69; mechanically enforceable candidate: 11; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-software-architect.md,6457,54,irreducible judgment candidate: 53; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-solidity-smart-contract-engineer.md,21647,122,irreducible judgment candidate: 115; mechanically enforceable candidate: 7,heuristic; review required
+tools/agency-agents/engineering/engineering-sre.md,3852,40,irreducible judgment candidate: 40,heuristic; review required
+tools/agency-agents/engineering/engineering-technical-writer.md,14180,109,irreducible judgment candidate: 108; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-universal-document-compiler.md,20056,94,irreducible judgment candidate: 85; mechanically enforceable candidate: 8; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-uswds-developer.md,24045,133,irreducible judgment candidate: 121; mechanically enforceable candidate: 10; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/engineering/engineering-video-streaming-engineer.md,12880,73,irreducible judgment candidate: 73,heuristic; review required
+tools/agency-agents/engineering/engineering-voice-ai-integration-engineer.md,28706,116,irreducible judgment candidate: 115; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-webassembly-engineer.md,12956,71,irreducible judgment candidate: 69; mechanically enforceable candidate: 1; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/engineering/engineering-wechat-mini-program-developer.md,15955,106,irreducible judgment candidate: 106,heuristic; review required
+tools/agency-agents/engineering/engineering-wordpress-performance.md,24080,132,irreducible judgment candidate: 124; mechanically enforceable candidate: 5; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/engineering/engineering-wordpress-shopping-cart.md,22039,134,irreducible judgment candidate: 130; mechanically enforceable candidate: 4,heuristic; review required
+tools/agency-agents/examples/nexus-spatial-discovery.md,40664,297,irreducible judgment candidate: 295; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/examples/README.md,2402,24,irreducible judgment candidate: 24,heuristic; review required
+tools/agency-agents/examples/workflow-book-chapter.md,2101,20,irreducible judgment candidate: 20,heuristic; review required
+tools/agency-agents/examples/workflow-landing-page.md,3377,21,irreducible judgment candidate: 21,heuristic; review required
+tools/agency-agents/examples/workflow-startup-mvp.md,4568,27,irreducible judgment candidate: 27,heuristic; review required
+tools/agency-agents/examples/workflow-with-memory.md,9064,50,irreducible judgment candidate: 46; restates code or types candidate: 4,heuristic; review required
+tools/agency-agents/finance/finance-bookkeeper-controller.md,15195,123,irreducible judgment candidate: 123,heuristic; review required
+tools/agency-agents/finance/finance-financial-analyst.md,13398,111,irreducible judgment candidate: 111,heuristic; review required
+tools/agency-agents/finance/finance-fpa-analyst.md,16554,113,irreducible judgment candidate: 113,heuristic; review required
+tools/agency-agents/finance/finance-investment-researcher.md,15606,114,irreducible judgment candidate: 114,heuristic; review required
+tools/agency-agents/finance/finance-tax-strategist.md,13683,117,irreducible judgment candidate: 117,heuristic; review required
+tools/agency-agents/game-development/blender/blender-addon-engineer.md,11427,98,irreducible judgment candidate: 95; mechanically enforceable candidate: 3,heuristic; review required
+tools/agency-agents/game-development/economy-designer.md,8818,85,irreducible judgment candidate: 85,heuristic; review required
+tools/agency-agents/game-development/game-audio-engineer.md,12236,94,irreducible judgment candidate: 94,heuristic; review required
+tools/agency-agents/game-development/game-designer.md,8401,85,irreducible judgment candidate: 85,heuristic; review required
+tools/agency-agents/game-development/godot/godot-gameplay-scripter.md,15646,129,irreducible judgment candidate: 99; mechanically enforceable candidate: 24; restates code or types candidate: 6,heuristic; review required
+tools/agency-agents/game-development/godot/godot-multiplayer-engineer.md,14169,97,irreducible judgment candidate: 80; mechanically enforceable candidate: 15; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/game-development/godot/godot-shader-developer.md,13427,95,irreducible judgment candidate: 81; mechanically enforceable candidate: 13; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/game-development/level-designer.md,10292,94,irreducible judgment candidate: 94,heuristic; review required
+tools/agency-agents/game-development/narrative-designer.md,13082,96,irreducible judgment candidate: 94; mechanically enforceable candidate: 2,heuristic; review required
+tools/agency-agents/game-development/roblox-studio/roblox-avatar-creator.md,14064,96,irreducible judgment candidate: 95; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/game-development/roblox-studio/roblox-experience-designer.md,14814,93,irreducible judgment candidate: 90; mechanically enforceable candidate: 3,heuristic; review required
+tools/agency-agents/game-development/roblox-studio/roblox-systems-scripter.md,15410,95,irreducible judgment candidate: 76; mechanically enforceable candidate: 15; restates code or types candidate: 4,heuristic; review required
+tools/agency-agents/game-development/technical-artist.md,11344,94,irreducible judgment candidate: 93; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/game-development/unity/unity-architect.md,12210,113,irreducible judgment candidate: 102; mechanically enforceable candidate: 10; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/game-development/unity/unity-editor-tool-developer.md,14835,91,irreducible judgment candidate: 71; mechanically enforceable candidate: 17; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/game-development/unity/unity-multiplayer-engineer.md,15047,95,irreducible judgment candidate: 84; mechanically enforceable candidate: 9; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/game-development/unity/unity-shader-graph-artist.md,13018,94,irreducible judgment candidate: 81; mechanically enforceable candidate: 10; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/game-development/unreal-engine/unreal-multiplayer-architect.md,16432,97,irreducible judgment candidate: 85; mechanically enforceable candidate: 10; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/game-development/unreal-engine/unreal-systems-engineer.md,16278,124,irreducible judgment candidate: 106; mechanically enforceable candidate: 17; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/game-development/unreal-engine/unreal-technical-artist.md,11792,95,irreducible judgment candidate: 92; mechanically enforceable candidate: 3,heuristic; review required
+tools/agency-agents/game-development/unreal-engine/unreal-world-builder.md,13929,96,irreducible judgment candidate: 94; mechanically enforceable candidate: 2,heuristic; review required
+tools/agency-agents/gis/gis-3d-scene-developer.md,5624,70,irreducible judgment candidate: 70,heuristic; review required
+tools/agency-agents/gis/gis-analyst.md,4479,54,irreducible judgment candidate: 54,heuristic; review required
+tools/agency-agents/gis/gis-bim-specialist.md,5584,60,irreducible judgment candidate: 60,heuristic; review required
+tools/agency-agents/gis/gis-cartography-designer.md,6956,71,irreducible judgment candidate: 71,heuristic; review required
+tools/agency-agents/gis/gis-drone-reality-mapping.md,6001,76,irreducible judgment candidate: 76,heuristic; review required
+tools/agency-agents/gis/gis-geoai-ml-engineer.md,4943,61,irreducible judgment candidate: 61,heuristic; review required
+tools/agency-agents/gis/gis-geoprocessing-specialist.md,4813,59,irreducible judgment candidate: 57; mechanically enforceable candidate: 1; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/gis/gis-qa-engineer.md,5394,57,irreducible judgment candidate: 57,heuristic; review required
+tools/agency-agents/gis/gis-solution-engineer.md,4585,58,irreducible judgment candidate: 57; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/gis/gis-spatial-data-engineer.md,4939,60,irreducible judgment candidate: 59; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/gis/gis-spatial-data-scientist.md,5828,70,irreducible judgment candidate: 69; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/gis/gis-technical-consultant.md,4511,44,irreducible judgment candidate: 43; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/gis/gis-web-gis-developer.md,5316,67,irreducible judgment candidate: 67,heuristic; review required
+tools/agency-agents/healthcare/healthcare-clinical-evidence-agent.md,10273,127,irreducible judgment candidate: 127,heuristic; review required
+tools/agency-agents/healthcare/healthcare-innovation-strategist.md,20366,175,irreducible judgment candidate: 175,heuristic; review required
+tools/agency-agents/healthcare/healthcare-sovereign-health-systems-agent.md,14891,169,irreducible judgment candidate: 169,heuristic; review required
+tools/agency-agents/integrations/aider/README.md,1393,12,irreducible judgment candidate: 10; mechanically enforceable candidate: 1; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/integrations/antigravity/README.md,1092,15,irreducible judgment candidate: 13; mechanically enforceable candidate: 1; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/integrations/claude-code/README.md,710,7,irreducible judgment candidate: 7,heuristic; review required
+tools/agency-agents/integrations/codex/README.md,1715,24,irreducible judgment candidate: 18; restates code or types candidate: 6,heuristic; review required
+tools/agency-agents/integrations/cursor/README.md,727,8,irreducible judgment candidate: 7; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/integrations/dsh/README.md,2345,21,irreducible judgment candidate: 17; mechanically enforceable candidate: 2; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/integrations/gemini-cli/README.md,805,8,irreducible judgment candidate: 8,heuristic; review required
+tools/agency-agents/integrations/github-copilot/README.md,757,7,irreducible judgment candidate: 6; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/integrations/hermes/README.md,3102,20,irreducible judgment candidate: 16; mechanically enforceable candidate: 1; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/integrations/kimi/README.md,2027,24,irreducible judgment candidate: 21; mechanically enforceable candidate: 2; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/integrations/mcp-memory/backend-architect-with-memory.md,10936,91,irreducible judgment candidate: 91,heuristic; review required
+tools/agency-agents/integrations/mcp-memory/README.md,3744,28,irreducible judgment candidate: 27; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/integrations/openclaw/README.md,697,8,irreducible judgment candidate: 6; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/integrations/opencode/README.md,1922,15,irreducible judgment candidate: 12; mechanically enforceable candidate: 1; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/integrations/qwen/README.md,1624,21,irreducible judgment candidate: 17; mechanically enforceable candidate: 2; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/integrations/README.md,6662,80,irreducible judgment candidate: 69; mechanically enforceable candidate: 7; restates code or types candidate: 4,heuristic; review required
+tools/agency-agents/integrations/vibe/README.md,2310,33,irreducible judgment candidate: 32; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/integrations/windsurf/README.md,508,6,irreducible judgment candidate: 5; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/integrations/zcode/README.md,920,8,irreducible judgment candidate: 5; mechanically enforceable candidate: 1; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/marketing/marketing-aeo-foundations.md,15486,96,irreducible judgment candidate: 95; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/marketing/marketing-agentic-search-optimizer.md,15498,103,irreducible judgment candidate: 98; mechanically enforceable candidate: 5,heuristic; review required
+tools/agency-agents/marketing/marketing-ai-citation-strategist.md,9384,85,irreducible judgment candidate: 85,heuristic; review required
+tools/agency-agents/marketing/marketing-app-store-optimizer.md,13087,102,irreducible judgment candidate: 102,heuristic; review required
+tools/agency-agents/marketing/marketing-baidu-seo-specialist.md,12968,106,irreducible judgment candidate: 106,heuristic; review required
+tools/agency-agents/marketing/marketing-bilibili-content-strategist.md,11647,104,irreducible judgment candidate: 104,heuristic; review required
+tools/agency-agents/marketing/marketing-book-co-author.md,5083,49,irreducible judgment candidate: 48; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/marketing/marketing-carousel-growth-engine.md,15699,154,irreducible judgment candidate: 140; mechanically enforceable candidate: 12; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/marketing/marketing-china-ecommerce-operator.md,16791,106,irreducible judgment candidate: 106,heuristic; review required
+tools/agency-agents/marketing/marketing-china-market-localization-strategist.md,16901,146,irreducible judgment candidate: 146,heuristic; review required
+tools/agency-agents/marketing/marketing-content-creator.md,3140,41,irreducible judgment candidate: 41,heuristic; review required
+tools/agency-agents/marketing/marketing-cross-border-ecommerce.md,17415,134,irreducible judgment candidate: 134,heuristic; review required
+tools/agency-agents/marketing/marketing-developer-community-builder.md,13850,84,irreducible judgment candidate: 84,heuristic; review required
+tools/agency-agents/marketing/marketing-douyin-strategist.md,6954,65,irreducible judgment candidate: 65,heuristic; review required
+tools/agency-agents/marketing/marketing-email-strategist.md,16190,90,irreducible judgment candidate: 90,heuristic; review required
+tools/agency-agents/marketing/marketing-global-podcast-strategist.md,21763,109,irreducible judgment candidate: 109,heuristic; review required
+tools/agency-agents/marketing/marketing-growth-hacker.md,3053,41,irreducible judgment candidate: 41,heuristic; review required
+tools/agency-agents/marketing/marketing-instagram-curator.md,6563,85,irreducible judgment candidate: 85,heuristic; review required
+tools/agency-agents/marketing/marketing-kuaishou-strategist.md,13889,105,irreducible judgment candidate: 105,heuristic; review required
+tools/agency-agents/marketing/marketing-linkedin-content-creator.md,13303,101,irreducible judgment candidate: 100; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/marketing/marketing-livestream-commerce-coach.md,17166,102,irreducible judgment candidate: 102,heuristic; review required
+tools/agency-agents/marketing/marketing-multi-platform-publisher.md,14636,90,irreducible judgment candidate: 84; mechanically enforceable candidate: 3; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/marketing/marketing-podcast-strategist.md,18038,146,irreducible judgment candidate: 146,heuristic; review required
+tools/agency-agents/marketing/marketing-pr-communications-manager.md,24446,134,irreducible judgment candidate: 134,heuristic; review required
+tools/agency-agents/marketing/marketing-private-domain-operator.md,16196,91,irreducible judgment candidate: 91,heuristic; review required
+tools/agency-agents/marketing/marketing-reddit-community-builder.md,7498,94,irreducible judgment candidate: 94,heuristic; review required
+tools/agency-agents/marketing/marketing-seo-specialist.md,21280,119,irreducible judgment candidate: 115; mechanically enforceable candidate: 4,heuristic; review required
+tools/agency-agents/marketing/marketing-short-video-editing-coach.md,30779,327,irreducible judgment candidate: 326; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/marketing/marketing-social-media-strategist.md,7414,100,irreducible judgment candidate: 100,heuristic; review required
+tools/agency-agents/marketing/marketing-tiktok-strategist.md,7559,95,irreducible judgment candidate: 95,heuristic; review required
+tools/agency-agents/marketing/marketing-twitter-engager.md,7760,96,irreducible judgment candidate: 96,heuristic; review required
+tools/agency-agents/marketing/marketing-video-optimization-specialist.md,6245,64,irreducible judgment candidate: 64,heuristic; review required
+tools/agency-agents/marketing/marketing-wechat-official-account.md,9832,114,irreducible judgment candidate: 114,heuristic; review required
+tools/agency-agents/marketing/marketing-weibo-strategist.md,15697,140,irreducible judgment candidate: 140,heuristic; review required
+tools/agency-agents/marketing/marketing-x-twitter-intelligence-analyst.md,9730,94,irreducible judgment candidate: 94,heuristic; review required
+tools/agency-agents/marketing/marketing-xiaohongshu-specialist.md,9609,107,irreducible judgment candidate: 107,heuristic; review required
+tools/agency-agents/marketing/marketing-zhihu-strategist.md,12006,130,irreducible judgment candidate: 130,heuristic; review required
+tools/agency-agents/paid-media/paid-media-auditor.md,5545,47,irreducible judgment candidate: 47,heuristic; review required
+tools/agency-agents/paid-media/paid-media-creative-strategist.md,5152,47,irreducible judgment candidate: 47,heuristic; review required
+tools/agency-agents/paid-media/paid-media-paid-social-strategist.md,5441,47,irreducible judgment candidate: 47,heuristic; review required
+tools/agency-agents/paid-media/paid-media-ppc-strategist.md,4985,47,irreducible judgment candidate: 47,heuristic; review required
+tools/agency-agents/paid-media/paid-media-programmatic-buyer.md,5274,47,irreducible judgment candidate: 47,heuristic; review required
+tools/agency-agents/paid-media/paid-media-search-query-analyst.md,4933,47,irreducible judgment candidate: 47,heuristic; review required
+tools/agency-agents/paid-media/paid-media-tracking-specialist.md,5316,47,irreducible judgment candidate: 47,heuristic; review required
+tools/agency-agents/product/product-behavioral-nudge-engine.md,5479,44,irreducible judgment candidate: 44,heuristic; review required
+tools/agency-agents/product/product-dx-engineer.md,15096,84,irreducible judgment candidate: 83; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/product/product-feedback-synthesizer.md,7271,94,irreducible judgment candidate: 94,heuristic; review required
+tools/agency-agents/product/product-manager.md,22563,99,irreducible judgment candidate: 99,heuristic; review required
+tools/agency-agents/product/product-sprint-prioritizer.md,9464,121,irreducible judgment candidate: 121,heuristic; review required
+tools/agency-agents/product/product-trend-researcher.md,10493,127,irreducible judgment candidate: 127,heuristic; review required
+tools/agency-agents/project-management/project-management-experiment-tracker.md,9685,101,irreducible judgment candidate: 101,heuristic; review required
+tools/agency-agents/project-management/project-management-jira-workflow-steward.md,13724,113,irreducible judgment candidate: 103; mechanically enforceable candidate: 6; restates code or types candidate: 4,heuristic; review required
+tools/agency-agents/project-management/project-management-meeting-notes-specialist.md,5582,39,irreducible judgment candidate: 39,heuristic; review required
+tools/agency-agents/project-management/project-management-project-shepherd.md,9825,99,irreducible judgment candidate: 99,heuristic; review required
+tools/agency-agents/project-management/project-management-studio-operations.md,9924,99,irreducible judgment candidate: 99,heuristic; review required
+tools/agency-agents/project-management/project-management-studio-producer.md,10905,99,irreducible judgment candidate: 99,heuristic; review required
+tools/agency-agents/project-management/project-manager-senior.md,5306,59,irreducible judgment candidate: 57; mechanically enforceable candidate: 1; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/README.md,86645,344,irreducible judgment candidate: 329; mechanically enforceable candidate: 6; restates code or types candidate: 9,heuristic; review required
+tools/agency-agents/research/research-synthesist.md,10697,81,irreducible judgment candidate: 81,heuristic; review required
+tools/agency-agents/sales/sales-account-strategist.md,14808,104,irreducible judgment candidate: 104,heuristic; review required
+tools/agency-agents/sales/sales-coach.md,20937,116,irreducible judgment candidate: 116,heuristic; review required
+tools/agency-agents/sales/sales-deal-strategist.md,13628,88,irreducible judgment candidate: 88,heuristic; review required
+tools/agency-agents/sales/sales-discovery-coach.md,13529,115,irreducible judgment candidate: 115,heuristic; review required
+tools/agency-agents/sales/sales-engineer.md,13900,77,irreducible judgment candidate: 77,heuristic; review required
+tools/agency-agents/sales/sales-offer-lead-gen-strategist.md,16056,110,irreducible judgment candidate: 110,heuristic; review required
+tools/agency-agents/sales/sales-outbound-strategist.md,10708,82,irreducible judgment candidate: 82,heuristic; review required
+tools/agency-agents/sales/sales-pipeline-analyst.md,18733,131,irreducible judgment candidate: 131,heuristic; review required
+tools/agency-agents/sales/sales-proposal-strategist.md,14233,112,irreducible judgment candidate: 112,heuristic; review required
+tools/agency-agents/scripts/i18n/README.md,1840,25,irreducible judgment candidate: 24; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/SECURITY.md,1066,20,irreducible judgment candidate: 20,heuristic; review required
+tools/agency-agents/security/security-ai-generated-code-auditor.md,17036,91,irreducible judgment candidate: 83; mechanically enforceable candidate: 5; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/security/security-appsec-engineer.md,28625,119,irreducible judgment candidate: 118; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/security/security-architect.md,18223,133,irreducible judgment candidate: 132; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/security/security-blockchain-security-auditor.md,22218,130,irreducible judgment candidate: 126; mechanically enforceable candidate: 3; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/security/security-cloud-security-architect.md,24523,123,irreducible judgment candidate: 121; mechanically enforceable candidate: 2,heuristic; review required
+tools/agency-agents/security/security-compliance-auditor.md,7185,68,irreducible judgment candidate: 68,heuristic; review required
+tools/agency-agents/security/security-incident-responder.md,24834,129,irreducible judgment candidate: 129,heuristic; review required
+tools/agency-agents/security/security-penetration-tester.md,21362,119,irreducible judgment candidate: 119,heuristic; review required
+tools/agency-agents/security/security-secrets-credential-engineer.md,14225,91,irreducible judgment candidate: 88; mechanically enforceable candidate: 2; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/security/security-senior-secops.md,32206,185,irreducible judgment candidate: 175; mechanically enforceable candidate: 6; restates code or types candidate: 4,heuristic; review required
+tools/agency-agents/security/security-threat-detection-engineer.md,25937,132,irreducible judgment candidate: 130; mechanically enforceable candidate: 2,heuristic; review required
+tools/agency-agents/security/security-threat-intelligence-analyst.md,29019,120,irreducible judgment candidate: 120,heuristic; review required
+tools/agency-agents/spatial-computing/macos-spatial-metal-engineer.md,12141,111,irreducible judgment candidate: 110; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/spatial-computing/terminal-integration-specialist.md,4121,51,irreducible judgment candidate: 51,heuristic; review required
+tools/agency-agents/spatial-computing/visionos-spatial-engineer.md,3411,38,irreducible judgment candidate: 38,heuristic; review required
+tools/agency-agents/spatial-computing/xr-cockpit-interaction-specialist.md,1795,20,irreducible judgment candidate: 20,heuristic; review required
+tools/agency-agents/spatial-computing/xr-immersive-developer.md,1847,20,irreducible judgment candidate: 20,heuristic; review required
+tools/agency-agents/spatial-computing/xr-interface-architect.md,1700,20,irreducible judgment candidate: 20,heuristic; review required
+tools/agency-agents/specialized/accounts-payable-agent.md,7546,56,irreducible judgment candidate: 56,heuristic; review required
+tools/agency-agents/specialized/agentic-identity-trust.md,18628,134,irreducible judgment candidate: 134,heuristic; review required
+tools/agency-agents/specialized/agents-orchestrator.md,15725,142,irreducible judgment candidate: 142,heuristic; review required
+tools/agency-agents/specialized/automation-governance-architect.md,5831,145,irreducible judgment candidate: 145,heuristic; review required
+tools/agency-agents/specialized/business-strategist.md,25074,128,irreducible judgment candidate: 128,heuristic; review required
+tools/agency-agents/specialized/change-management-consultant.md,27199,121,irreducible judgment candidate: 121,heuristic; review required
+tools/agency-agents/specialized/chief-financial-officer.md,18556,185,irreducible judgment candidate: 185,heuristic; review required
+tools/agency-agents/specialized/corporate-training-designer.md,15621,135,irreducible judgment candidate: 135,heuristic; review required
+tools/agency-agents/specialized/customer-service.md,19034,133,irreducible judgment candidate: 133,heuristic; review required
+tools/agency-agents/specialized/customer-success-manager.md,23151,128,irreducible judgment candidate: 128,heuristic; review required
+tools/agency-agents/specialized/data-consolidation-agent.md,2391,39,irreducible judgment candidate: 39,heuristic; review required
+tools/agency-agents/specialized/data-privacy-officer.md,22313,226,irreducible judgment candidate: 226,heuristic; review required
+tools/agency-agents/specialized/esg-sustainability-officer.md,20765,195,irreducible judgment candidate: 195,heuristic; review required
+tools/agency-agents/specialized/government-digital-presales-consultant.md,22683,145,irreducible judgment candidate: 145,heuristic; review required
+tools/agency-agents/specialized/grant-writer.md,26900,131,irreducible judgment candidate: 131,heuristic; review required
+tools/agency-agents/specialized/healthcare-aging-parent-care-companion.md,25248,149,irreducible judgment candidate: 149,heuristic; review required
+tools/agency-agents/specialized/healthcare-customer-service.md,21984,144,irreducible judgment candidate: 144,heuristic; review required
+tools/agency-agents/specialized/healthcare-marketing-compliance.md,35230,252,irreducible judgment candidate: 252,heuristic; review required
+tools/agency-agents/specialized/hospitality-guest-services.md,27555,143,irreducible judgment candidate: 143,heuristic; review required
+tools/agency-agents/specialized/hr-onboarding.md,23809,143,irreducible judgment candidate: 143,heuristic; review required
+tools/agency-agents/specialized/identity-graph-operator.md,16090,106,irreducible judgment candidate: 106,heuristic; review required
+tools/agency-agents/specialized/language-translator.md,16038,120,irreducible judgment candidate: 120,heuristic; review required
+tools/agency-agents/specialized/legal-billing-time-tracking.md,27096,154,irreducible judgment candidate: 154,heuristic; review required
+tools/agency-agents/specialized/legal-client-intake.md,25478,145,irreducible judgment candidate: 145,heuristic; review required
+tools/agency-agents/specialized/legal-document-review.md,24564,146,irreducible judgment candidate: 146,heuristic; review required
+tools/agency-agents/specialized/loan-officer-assistant.md,28335,149,irreducible judgment candidate: 149,heuristic; review required
+tools/agency-agents/specialized/lsp-index-engineer.md,12246,110,irreducible judgment candidate: 105; mechanically enforceable candidate: 5,heuristic; review required
+tools/agency-agents/specialized/ma-integration-manager.md,21344,185,irreducible judgment candidate: 185,heuristic; review required
+tools/agency-agents/specialized/medical-billing-coding-specialist.md,24456,133,irreducible judgment candidate: 133,heuristic; review required
+tools/agency-agents/specialized/operations-manager.md,19127,205,irreducible judgment candidate: 205,heuristic; review required
+tools/agency-agents/specialized/organizational-psychologist.md,22511,214,irreducible judgment candidate: 214,heuristic; review required
+tools/agency-agents/specialized/personal-growth-mentor.md,7833,68,irreducible judgment candidate: 68,heuristic; review required
+tools/agency-agents/specialized/real-estate-buyer-seller.md,30950,148,irreducible judgment candidate: 148,heuristic; review required
+tools/agency-agents/specialized/recruitment-specialist.md,29624,218,irreducible judgment candidate: 218,heuristic; review required
+tools/agency-agents/specialized/report-distribution-agent.md,2651,43,irreducible judgment candidate: 43,heuristic; review required
+tools/agency-agents/specialized/resume-tailor.md,11214,96,irreducible judgment candidate: 96,heuristic; review required
+tools/agency-agents/specialized/retail-customer-returns.md,27404,141,irreducible judgment candidate: 141,heuristic; review required
+tools/agency-agents/specialized/sales-data-extraction-agent.md,2691,45,irreducible judgment candidate: 45,heuristic; review required
+tools/agency-agents/specialized/sales-outreach.md,20492,127,irreducible judgment candidate: 127,heuristic; review required
+tools/agency-agents/specialized/specialized-chief-of-staff.md,18060,200,irreducible judgment candidate: 200,heuristic; review required
+tools/agency-agents/specialized/specialized-civil-engineer.md,17024,203,irreducible judgment candidate: 203,heuristic; review required
+tools/agency-agents/specialized/specialized-codebase-archaeologist.md,25993,142,irreducible judgment candidate: 139; mechanically enforceable candidate: 2; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/specialized/specialized-cultural-intelligence-strategist.md,6643,45,irreducible judgment candidate: 45,heuristic; review required
+tools/agency-agents/specialized/specialized-developer-advocate.md,14783,110,irreducible judgment candidate: 109; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/specialized/specialized-document-generator.md,2425,37,irreducible judgment candidate: 37,heuristic; review required
+tools/agency-agents/specialized/specialized-fedramp-rmf-compliance.md,32308,148,irreducible judgment candidate: 148,heuristic; review required
+tools/agency-agents/specialized/specialized-focus-music-architect.md,10530,71,irreducible judgment candidate: 69; mechanically enforceable candidate: 2,heuristic; review required
+tools/agency-agents/specialized/specialized-french-consulting-market.md,11185,79,irreducible judgment candidate: 79,heuristic; review required
+tools/agency-agents/specialized/specialized-korean-business-navigator.md,14027,94,irreducible judgment candidate: 94,heuristic; review required
+tools/agency-agents/specialized/specialized-master-plan-architect.md,10620,76,irreducible judgment candidate: 73; mechanically enforceable candidate: 3,heuristic; review required
+tools/agency-agents/specialized/specialized-mcp-builder.md,12416,104,irreducible judgment candidate: 101; mechanically enforceable candidate: 1; restates code or types candidate: 2,heuristic; review required
+tools/agency-agents/specialized/specialized-model-qa.md,23431,160,irreducible judgment candidate: 160,heuristic; review required
+tools/agency-agents/specialized/specialized-pricing-analyst.md,12726,96,irreducible judgment candidate: 96,heuristic; review required
+tools/agency-agents/specialized/specialized-salesforce-architect.md,9919,90,irreducible judgment candidate: 90,heuristic; review required
+tools/agency-agents/specialized/specialized-strategy-duel-agent.md,5944,58,irreducible judgment candidate: 58,heuristic; review required
+tools/agency-agents/specialized/specialized-workflow-architect.md,26384,184,irreducible judgment candidate: 183; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/specialized/study-abroad-advisor.md,16930,115,irreducible judgment candidate: 115,heuristic; review required
+tools/agency-agents/specialized/supply-chain-strategist.md,32998,162,irreducible judgment candidate: 162,heuristic; review required
+tools/agency-agents/specialized/zk-steward.md,10884,89,irreducible judgment candidate: 87; mechanically enforceable candidate: 1; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/strategy/coordination/agent-activation-prompts.md,13102,31,irreducible judgment candidate: 30; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/strategy/coordination/handoff-templates.md,10005,26,irreducible judgment candidate: 26,heuristic; review required
+tools/agency-agents/strategy/EXECUTIVE-BRIEF.md,5736,32,irreducible judgment candidate: 32,heuristic; review required
+tools/agency-agents/strategy/nexus-strategy.md,55213,193,irreducible judgment candidate: 193,heuristic; review required
+tools/agency-agents/strategy/playbooks/phase-0-discovery.md,6128,29,irreducible judgment candidate: 29,heuristic; review required
+tools/agency-agents/strategy/playbooks/phase-1-strategy.md,8072,31,irreducible judgment candidate: 31,heuristic; review required
+tools/agency-agents/strategy/playbooks/phase-2-foundation.md,8902,29,irreducible judgment candidate: 29,heuristic; review required
+tools/agency-agents/strategy/playbooks/phase-3-build.md,9623,42,irreducible judgment candidate: 42,heuristic; review required
+tools/agency-agents/strategy/playbooks/phase-4-hardening.md,10506,32,irreducible judgment candidate: 32,heuristic; review required
+tools/agency-agents/strategy/playbooks/phase-5-launch.md,8278,31,irreducible judgment candidate: 31,heuristic; review required
+tools/agency-agents/strategy/playbooks/phase-6-operate.md,9788,43,irreducible judgment candidate: 43,heuristic; review required
+tools/agency-agents/strategy/QUICKSTART.md,8370,40,irreducible judgment candidate: 39; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/strategy/runbooks/scenario-enterprise-feature.md,6256,24,irreducible judgment candidate: 24,heuristic; review required
+tools/agency-agents/strategy/runbooks/scenario-incident-response.md,6761,27,irreducible judgment candidate: 27,heuristic; review required
+tools/agency-agents/strategy/runbooks/scenario-marketing-campaign.md,7072,22,irreducible judgment candidate: 22,heuristic; review required
+tools/agency-agents/strategy/runbooks/scenario-startup-mvp.md,5623,23,irreducible judgment candidate: 23,heuristic; review required
+tools/agency-agents/support/support-analytics-reporter.md,17081,102,irreducible judgment candidate: 101; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/support/support-executive-summary-generator.md,8980,101,irreducible judgment candidate: 101,heuristic; review required
+tools/agency-agents/support/support-finance-tracker.md,21201,101,irreducible judgment candidate: 100; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/support/support-infrastructure-maintainer.md,23016,100,irreducible judgment candidate: 100,heuristic; review required
+tools/agency-agents/support/support-legal-compliance-checker.md,26607,100,irreducible judgment candidate: 100,heuristic; review required
+tools/agency-agents/support/support-support-responder.md,25867,100,irreducible judgment candidate: 100,heuristic; review required
+tools/agency-agents/testing/testing-accessibility-auditor.md,16178,125,irreducible judgment candidate: 124; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/testing/testing-api-tester.md,15015,102,irreducible judgment candidate: 101; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/testing/testing-evidence-collector.md,8910,83,irreducible judgment candidate: 82; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/testing/testing-performance-benchmarker.md,13674,102,irreducible judgment candidate: 101; mechanically enforceable candidate: 1,heuristic; review required
+tools/agency-agents/testing/testing-reality-checker.md,10848,92,irreducible judgment candidate: 92,heuristic; review required
+tools/agency-agents/testing/testing-test-automation-engineer.md,12662,71,irreducible judgment candidate: 65; mechanically enforceable candidate: 3; restates code or types candidate: 3,heuristic; review required
+tools/agency-agents/testing/testing-test-results-analyzer.md,16015,102,irreducible judgment candidate: 101; restates code or types candidate: 1,heuristic; review required
+tools/agency-agents/testing/testing-tool-evaluator.md,18918,101,irreducible judgment candidate: 101,heuristic; review required
+tools/agency-agents/testing/testing-workflow-optimizer.md,23849,102,irreducible judgment candidate: 102,heuristic; review required
+Web App/frontend/README.md,6804,49,irreducible judgment candidate: 37; mechanically enforceable candidate: 9; restates code or types candidate: 3,heuristic; review required
+Web App/GCS_SETUP.md,5050,40,irreducible judgment candidate: 34; mechanically enforceable candidate: 4; restates code or types candidate: 2,heuristic; review required
+Web App/MODEL.md,6355,39,irreducible judgment candidate: 32; mechanically enforceable candidate: 1; restates code or types candidate: 6,heuristic; review required
+Web App/README.md,4333,41,irreducible judgment candidate: 35; mechanically enforceable candidate: 3; restates code or types candidate: 3,heuristic; review required
+Web App/STRUCTURE.md,4912,19,irreducible judgment candidate: 14; mechanically enforceable candidate: 3; restates code or types candidate: 2,heuristic; review required
+Web App/VPS/.github/CICD_SETUP.md,7504,46,irreducible judgment candidate: 35; mechanically enforceable candidate: 8; restates code or types candidate: 3,heuristic; review required
+Web App/VPS/README.md,7087,64,irreducible judgment candidate: 44; mechanically enforceable candidate: 10; restates code or types candidate: 10,heuristic; review required

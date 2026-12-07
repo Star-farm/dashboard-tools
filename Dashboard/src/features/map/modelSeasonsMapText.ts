@@ -42,8 +42,8 @@ const cropSeasons: Record<number, { vi: string; en: string }> = {
 const variants: Record<string, { vi: string; en: string }> = {
   'Adapt_ElNino_Shift15d-Baseline_Weather-Standard': { vi: 'Thích ứng El Niño, dịch lịch 15 ngày · thời tiết cơ sở', en: 'El Niño adaptation, 15-day shift · baseline weather' },
   'Adapt_ElNino_Shift15d-El_Nino_2027-Standard': { vi: 'Thích ứng El Niño, dịch lịch 15 ngày · El Niño 2027', en: 'El Niño adaptation, 15-day shift · 2027 El Niño' },
-  'BAU_ElNino_Base-Baseline_Weather-Standard': { vi: 'BAU cơ sở El Niño · thời tiết cơ sở', en: 'El Niño baseline BAU · baseline weather' },
-  'BAU_ElNino_Base-El_Nino_2027-Standard': { vi: 'BAU cơ sở El Niño · El Niño 2027', en: 'El Niño baseline BAU · 2027 El Niño' },
+  'BAU_ElNino_Base-Baseline_Weather-Standard': { vi: 'Canh tác như thường lệ · thời tiết cơ sở', en: 'Business as usual · baseline weather' },
+  'BAU_ElNino_Base-El_Nino_2027-Standard': { vi: 'Canh tác như thường lệ · El Niño 2027', en: 'Business as usual · 2027 El Niño' },
   'BAU_Preventive-Baseline_Weather-Standard': { vi: 'BAU phòng ngừa · thời tiết cơ sở', en: 'Preventive BAU · baseline weather' },
   'Sust_1M5R_Adaptive-Baseline_Weather-Standard': { vi: '1M5R bền vững, thích ứng · thời tiết cơ sở', en: 'Adaptive sustainable 1M5R · baseline weather' },
   'BAU-2seasons-Baseline_Weather-Standard': { vi: 'BAU hai vụ · thời tiết cơ sở', en: 'Two-season BAU · baseline weather' },

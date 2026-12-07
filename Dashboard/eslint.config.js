@@ -320,6 +320,66 @@ const requireStickyEconomicGroupHeadings = {
   },
 }
 
+const requireFittingScenario1OverviewTable = {
+  meta: {
+    type: 'problem',
+    docs: { description: 'keep scenario 1 annual facets and grouped crop seasons readable without inherited sticky offsets' },
+    schema: [],
+    messages: {
+      fitScenarioOverview: 'Keep .scenario1-overview-table at a 1700px minimum width, size its scenario group and weather columns to 245px and 155px, and reset the weather column to position: static and left: auto in both header and body.',
+      fitScenarioSeasons: 'Give .scenario1-season-table a 1500px minimum width and its single .scenario1-season-column a 200px width; render one crop-season column in seasonal mode and two scenario facets in annual mode.',
+      groupScenarioSeasons: 'Group seasonal rows by both groupId and weatherId, render names with modelSeasonsMapText.cropSeason, and average analysisRecords without a year argument.',
+    },
+  },
+  create(context) {
+    const stylesheet = readFileSync(join(process.cwd(), 'src/styles/scenario1-data.css'), 'utf8')
+    const tableRule = stylesheet.match(/\.economics-page\s+\.scenario1-overview-table\s*\{([^}]*)\}/)?.[1] ?? ''
+    const groupColumnRule = stylesheet.match(/\.economics-page\s+\.scenario1-overview-table\s+col\.scenario1-group-column\s*\{([^}]*)\}/)?.[1] ?? ''
+    const weatherColumnRule = stylesheet.match(/\.economics-page\s+\.scenario1-overview-table\s+col\.scenario1-weather-column\s*\{([^}]*)\}/)?.[1] ?? ''
+    const seasonTableRule = stylesheet.match(/\.economics-page\s+\.scenario1-overview-table\.scenario1-season-table\s*\{([^}]*)\}/)?.[1] ?? ''
+    const seasonColumnRule = stylesheet.match(/\.economics-page\s+\.scenario1-overview-table\s+col\.scenario1-season-column\s*\{([^}]*)\}/)?.[1] ?? ''
+    const weatherColumnPositionRule = stylesheet.match(/\.economics-page\s+\.scenario1-overview-table\s+thead\s+tr:last-child\s*>\s*th:nth-child\(2\)\s*,\s*\.economics-page\s+\.scenario1-overview-table\s+tbody\s+tr:not\(\.economic-group-heading\):not\(\.economic-baseline-label\)\s*>\s*:nth-child\(2\)\s*\{([^}]*)\}/)?.[1] ?? ''
+    const hasWideTable = /\bwidth:\s*max\(100%,\s*1700px\)\s*;/.test(tableRule)
+      && /\bmin-width:\s*1700px\s*;/.test(tableRule)
+      && /\btable-layout:\s*fixed\s*;/.test(tableRule)
+    const hasFacetColumnWidths = /\bwidth:\s*245px\s*;/.test(groupColumnRule)
+      && /\bwidth:\s*155px\s*;/.test(weatherColumnRule)
+    const hasStaticWeatherColumn = /\bposition:\s*static\s*;/.test(weatherColumnPositionRule)
+      && /\bleft:\s*auto\s*;/.test(weatherColumnPositionRule)
+    const hasSeasonColumnWidths = /\bwidth:\s*max\(100%,\s*1500px\)\s*;/.test(seasonTableRule)
+      && /\bmin-width:\s*1500px\s*;/.test(seasonTableRule)
+      && /\bwidth:\s*200px\s*;/.test(seasonColumnRule)
+    let hasScopeColumnCount = false
+    let hasSeasonGroupKey = false
+    let hasCropSeasonNames = false
+    return {
+      VariableDeclarator(node) {
+        if (node.id.type !== 'Identifier' || node.init?.type !== 'ConditionalExpression') return
+        if (node.id.name === 'scenarioColumnCount') {
+          hasScopeColumnCount = node.init.consequent.value === 2 && node.init.alternate.value === 1
+        }
+        if (node.id.name === 'groupKey' && node.init.alternate.type === 'TemplateLiteral') {
+          const facets = node.init.alternate.expressions.filter((item) => item.type === 'Identifier').map((item) => item.name)
+          hasSeasonGroupKey = facets.includes('groupId') && facets.includes('weatherId')
+        }
+      },
+      CallExpression(node) {
+        if (node.callee.type === 'MemberExpression' && node.callee.object.name === 'modelSeasonsMapText' && node.callee.property.name === 'cropSeason') hasCropSeasonNames = true
+        if (node.callee.type === 'Identifier' && node.callee.name === 'analysisRecords' && node.arguments.length > 2) {
+          context.report({ node, messageId: 'groupScenarioSeasons' })
+        }
+      },
+      'Program:exit'(node) {
+        if (!hasWideTable || !hasFacetColumnWidths || !hasStaticWeatherColumn) {
+          context.report({ node, messageId: 'fitScenarioOverview' })
+        }
+        if (!hasSeasonColumnWidths || !hasScopeColumnCount) context.report({ node, messageId: 'fitScenarioSeasons' })
+        if (!hasSeasonGroupKey || !hasCropSeasonNames) context.report({ node, messageId: 'groupScenarioSeasons' })
+      },
+    }
+  },
+}
+
 const requireFullWidthJustifiedCopy = {
   meta: {
     type: 'problem',
@@ -382,6 +442,7 @@ const starFarmPlugin = {
     'require-filtered-seasonal-chart-data': requireFilteredSeasonalChartData,
     'require-fitting-seasonal-overview-tables': requireFittingSeasonalOverviewTables,
     'require-sticky-economic-group-headings': requireStickyEconomicGroupHeadings,
+    'require-fitting-scenario1-overview-table': requireFittingScenario1OverviewTable,
     'require-full-width-justified-copy': requireFullWidthJustifiedCopy,
     'require-hero-description-inherited-alignment': requireHeroDescriptionInheritedAlignment,
   },
@@ -435,6 +496,10 @@ export default defineConfig([
       'star-farm/require-fitting-seasonal-overview-tables': 'error',
       'star-farm/require-sticky-economic-group-headings': 'error',
     },
+  },
+  {
+    files: ['src/features/map/Scenario1DataPage.tsx'],
+    rules: { 'star-farm/require-fitting-scenario1-overview-table': 'error' },
   },
   {
     files: ['src/features/economics/EconomicOverviewPage.tsx'],

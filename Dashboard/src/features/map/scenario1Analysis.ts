@@ -4,6 +4,7 @@ import type { ModelSeasonsAnalysisMetric, ModelSeasonsAnalysisRecord, ModelSeaso
 
 export type Scenario1AnalysisCategory = 'economy' | 'resources' | 'environment'
 export type Scenario1Scope = 'annual' | 'season'
+export interface Scenario1SummaryCounts { favorable: number; unfavorable: number; unchanged: number; total: number }
 
 export const scenario1AnalysisCategories: { id: Scenario1AnalysisCategory; metrics: ModelSeasonsAnalysisMetric[] }[] = [
   { id: 'economy', metrics: ['income', 'straw', 'cost', 'labor', 'yield', 'margin', 'roi'] },
@@ -36,8 +37,8 @@ export function analysisYears(variants: ModelSeasonsVariant[]): number[] {
   return [...new Set(variants.flatMap((variant) => variant.analysisRecords.filter((record) => record.season === 0).map((record) => record.year)))].sort((a, b) => a - b)
 }
 
-export function analysisSeasons(variants: ModelSeasonsVariant[], year: number): number[] {
-  return [...new Set(variants.flatMap((variant) => variant.analysisRecords.filter((record) => record.year === year && record.season > 0).map((record) => record.season)))].sort((a, b) => a - b)
+export function analysisSeasons(variants: ModelSeasonsVariant[], year?: number): number[] {
+  return [...new Set(variants.flatMap((variant) => variant.analysisRecords.filter((record) => (year === undefined || record.year === year) && record.season > 0).map((record) => record.season)))].sort((a, b) => a - b)
 }
 
 export function compareMetric(value: number | null, baseline: number | null, metric: ModelSeasonsAnalysisMetric, language: Language, unit: string): string {
@@ -54,29 +55,16 @@ export function compareMetric(value: number | null, baseline: number | null, met
   return `${difference > 0 ? '+' : '−'}${amount}`
 }
 
-export function insightText(comparisons: { value: number | null; baseline: number | null }[], preferred: 'higher' | 'lower', language: Language, metricLabel: string, referenceLabel: string, metric: ModelSeasonsAnalysisMetric): string {
+export function summarizeScenario1Comparisons(comparisons: { value: number | null; baseline: number | null; preferred: 'higher' | 'lower' }[]): Scenario1SummaryCounts {
   const pairs = comparisons.filter(({ value, baseline }) => value !== null && baseline !== null)
-  const deltas = pairs.map(({ value, baseline }) => value! - baseline!)
-  if (!deltas.length) return language === 'vi'
-    ? `Chưa có đủ dữ liệu chung để so sánh ${metricLabel.toLocaleLowerCase(language)} với ${referenceLabel}.`
-    : `There is not enough shared data to compare ${metricLabel.toLocaleLowerCase(language)} with ${referenceLabel}.`
-  const good = deltas.filter((delta) => (delta > 0) === (preferred === 'higher') && Math.abs(delta) >= 0.000001).length
-  const bad = deltas.filter((delta) => (delta < 0) === (preferred === 'higher') && Math.abs(delta) >= 0.000001).length
-  const equal = deltas.length - good - bad
-  const direction = language === 'vi'
-    ? [good ? `thuận lợi ở ${good}/${deltas.length} cấu hình` : '', bad ? `bất lợi ở ${bad}/${deltas.length} cấu hình` : '', equal ? `không đổi ở ${equal}/${deltas.length} cấu hình` : ''].filter(Boolean).join(', ')
-    : [good ? `favorable in ${good}/${deltas.length} setups` : '', bad ? `unfavorable in ${bad}/${deltas.length} setups` : '', equal ? `unchanged in ${equal}/${deltas.length} setups` : ''].filter(Boolean).join(', ')
-  const scope = language === 'vi' ? 'so với' : 'compared with'
-  const relativeChanges = pairs.flatMap(({ value, baseline }) => baseline === 0 ? [] : [(value! - baseline!) / Math.abs(baseline!) * 100])
-  const changes = relativeChanges.length
-    ? `${new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(Math.min(...relativeChanges))}%–${new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(Math.max(...relativeChanges))}%`
-    : `${new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(Math.min(...deltas))}–${new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(Math.max(...deltas))}`
-  const range = ['roi', 'margin', 'awd'].includes(metric)
-    ? `${new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(Math.min(...deltas))}–${new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(Math.max(...deltas))} ${language === 'vi' ? 'điểm %' : 'pp'}`
-    : relativeChanges.length ? changes : `${changes} ${language === 'vi' ? 'đơn vị' : 'units'}`
-  return language === 'vi'
-    ? `${metricLabel} ${direction} ${scope} ${referenceLabel} trong phạm vi đang chọn; chênh lệch nằm trong khoảng ${range}.`
-    : `${metricLabel} is ${direction} ${scope} ${referenceLabel} within the selected scope; differences range from ${range}.`
+  return pairs.reduce<Scenario1SummaryCounts>((counts, { value, baseline, preferred }) => {
+    const difference = value! - baseline!
+    if (Math.abs(difference) < 0.000001) counts.unchanged++
+    else if ((difference > 0) === (preferred === 'higher')) counts.favorable++
+    else counts.unfavorable++
+    counts.total++
+    return counts
+  }, { favorable: 0, unfavorable: 0, unchanged: 0, total: 0 })
 }
 
 export function preferredDirection(metric: ModelSeasonsAnalysisMetric): 'higher' | 'lower' {

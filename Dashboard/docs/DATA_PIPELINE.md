@@ -74,6 +74,8 @@ The geometry builder uses `plot_shapefile.shp` from the same pinned STAR-FARM so
 
 Do not edit the generated province JSON by hand. Rebuild it when model-season CSV inputs change, then inspect variant counts, year ranges, plot counts, and selected means against the source files.
 
+The Scenario 1 information overview offers annual and crop-season views. Its crop-season view pools each positive harvest rank across all available years, weighting each indicator by its own observation count; ROI still uses the resulting mean income and cost. It displays those ranks through the shared crop-season labels (Winter–Spring, Summer–Autumn, Autumn–Winter) and groups rows by scenario group and weather condition. The labels are a presentation mapping of chronological harvest ranks, not a change to the source season assignments. Reference comparisons use the same rank and full-period aggregation. The separate Scenario 1 comparison page retains its selected-year scope.
+
 ## Soil and Land Use
 
 The Python overlay builder clips supplied classifications to Dashboard display geometry. It requires Shapely 2.2 and external soil inputs:

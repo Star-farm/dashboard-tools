@@ -38,4 +38,4 @@ For tooltip changes, exercise line, bar, seasonal pie, and map-trend charts at 3
 
 Preserve USD/VND paths, missing values, zero and negative values, scenario combinations, and baselines. For GIS changes, check hashes, IDs/order, geometry, manifest references, category totals, and unknown areas. Verify network requests when changing Land Use assets.
 
-`quality:check` runs format, lint, typecheck, unit tests, and build; it does not run E2E or GIS generation. No GitHub Actions or other CI workflow is defined, so checks run locally.
+`test:run` runs the Dashboard Vitest suite, the repository instruction-reference regression tests, and the instruction-reference lint. `quality:check` runs format, lint, typecheck, all of those tests, and build; it does not run E2E or GIS generation. No GitHub Actions or other CI workflow is defined, so checks run locally.

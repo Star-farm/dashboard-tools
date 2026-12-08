@@ -11,7 +11,7 @@ const glossaryDefinitions = {
   oneMha: glossaryIndicators.find(({ englishName }) => englishName.includes('(1Mha)')),
 }
 
-function ScenarioAbbreviation({ term, definition }: { term: string; definition: string }) {
+function ScenarioAbbreviation({ term, heading, definition }: { term: string; heading: string; definition: string }) {
   const [pointer, setPointer] = useState<{ x: number; y: number }>()
   const popupRef = useRef<HTMLSpanElement>(null)
   const [position, setPosition] = useState<{ left: number; top: number }>()
@@ -30,13 +30,13 @@ function ScenarioAbbreviation({ term, definition }: { term: string; definition: 
 
   const popup = pointer && createPortal(
     <span ref={popupRef} className="scenario-abbreviation-popup" role="tooltip" style={{ left: position?.left ?? pointer.x + 14, top: position?.top ?? pointer.y + 14 }}>
-      {definition}
+      <strong>{heading}</strong>: {definition}
     </span>,
     document.body,
   )
 
   return <>
-    <abbr className="scenario-abbreviation" aria-label={`${term}: ${definition}`} tabIndex={0}
+    <abbr className="scenario-abbreviation" aria-label={`${term}: ${heading}: ${definition}`} tabIndex={0}
       onPointerEnter={(event) => { if (event.pointerType === 'mouse') setPointer({ x: event.clientX, y: event.clientY }) }}
       onPointerMove={(event) => { if (event.pointerType === 'mouse') setPointer({ x: event.clientX, y: event.clientY }) }}
       onPointerLeave={() => setPointer(undefined)}
@@ -60,7 +60,8 @@ export default function ScenarioAbbreviations({ text, language }: { text: string
       : indicator
       ? language === 'vi' ? indicator.definition : indicator.englishDefinition
       : translations[language].abbrBauDefinition
-    parts.push(<ScenarioAbbreviation key={`${index}-${term}`} term={term} definition={definition} />)
+    const heading = isOneMha ? translations[language].abbrOneMhaHeading : translations[language].abbrBauHeading
+    parts.push(<ScenarioAbbreviation key={`${index}-${term}`} term={term} heading={heading} definition={definition} />)
     cursor = index + term.length
   }
   if (cursor < text.length) parts.push(text.slice(cursor))

@@ -30,16 +30,18 @@ function comparisonSummary(language: Language, category: Scenario1AnalysisCatego
       ? `${label}: ${direction} ${amount}`
       : `${label}: ${direction} by ${amount}`
   }
-  const categoryName = language === 'vi'
-    ? category === 'economy' ? 'kinh tế' : category === 'resources' ? 'tài nguyên' : 'môi trường'
-    : category
   const detail = metrics.map(describe).join('; ')
-  const favorable = formatPercent(counts.favorable / counts.total * 100)
-  const unfavorable = formatPercent(counts.unfavorable / counts.total * 100)
-  const unchanged = formatPercent(counts.unchanged / counts.total * 100)
-  const conclusion = language === 'vi'
-    ? `Xét theo chiều ưu tiên, ${adaptation} thuận lợi hơn ở ${favorable} số chỉ số, kém thuận lợi hơn ở ${unfavorable} và tương đương ở ${unchanged} chỉ số ${categoryName} có đủ dữ liệu.`
-    : `By the preferred direction, ${adaptation} is more favorable for ${favorable} of comparable ${categoryName} indicators, less favorable for ${unfavorable}, and similar for ${unchanged}.`
+  const income = metrics.find(({ metric }) => metric === 'income')
+  const incomeDifference = income?.adaptation === null || income?.adaptation === undefined || income.baseline === null
+    ? null
+    : income.adaptation - income.baseline
+  const conclusion = category === 'economy'
+    ? language === 'vi'
+      ? `Trong nhóm mô phỏng này, thu nhập của phương án ${adaptation} ${incomeDifference === null ? 'chưa đủ dữ liệu để đối chiếu' : Math.abs(incomeDifference) < 0.000001 ? 'tương đương' : incomeDifference > 0 ? 'cao hơn' : 'thấp hơn'} so với ${baseline.toLocaleLowerCase(language)}. Trước khi nhân rộng, cần cân nhắc nguồn vốn sản xuất, nhân lực cần bố trí và khả năng duy trì năng suất.`
+      : `In this simulation group, income from the ${adaptation} approach is ${incomeDifference === null ? 'not available for comparison' : Math.abs(incomeDifference) < 0.000001 ? 'similar' : incomeDifference > 0 ? 'higher' : 'lower'} than ${baseline.toLocaleLowerCase(language)}. Before scaling up, consider production funding, staffing needs, and the ability to sustain yields.`
+    : language === 'vi'
+      ? `Trong nhóm mô phỏng này, phương án ${adaptation} thuận lợi hơn ở ${counts.favorable}/${counts.total} chỉ số ${category === 'resources' ? 'tài nguyên' : 'môi trường'} có dữ liệu so sánh, kém thuận lợi hơn ở ${counts.unfavorable} chỉ số và tương đương ở ${counts.unchanged}. Khi cân nhắc áp dụng, cần xem xét kỹ các chỉ số đang bất lợi.`
+      : `In this simulation group, ${adaptation} is more favorable for ${counts.favorable} of ${counts.total} comparable ${category} indicators, less favorable for ${counts.unfavorable}, and similar for ${counts.unchanged}. Review the indicators that move in an unfavorable direction before applying the approach.`
   const opening = language === 'vi'
     ? `${context}, so sánh ${adaptation} với ${baseline}.`
     : `${context}, comparing ${adaptation} with ${baseline}.`
@@ -51,6 +53,10 @@ const vi = {
   comparisonTitle: 'Bảng so sánh Scenario 1',
   filters: 'Bộ lọc điều kiện',
   analysisScope: 'Phạm vi phân tích',
+  seasonView: 'Cách xem theo vụ',
+  betweenSeasons: 'Giữa các vụ',
+  acrossYears: 'Qua các năm',
+  provinceScope: 'Phạm vi tỉnh',
   configurations: 'cấu hình',
   tableCaption: 'Các chỉ số Scenario 1 theo cấu hình',
   comparisonLegend: 'Chú giải so sánh',
@@ -107,7 +113,7 @@ const vi = {
   scenarioGroupHeader: 'Nhóm kịch bản',
   weatherConditionHeader: 'Điều kiện thời tiết',
   bauScenarioGroup: 'Canh tác như thường lệ',
-  calendarShiftScenarioGroup: 'Thích ứng El Niño, dịch lịch 15 ngày',
+  calendarShiftScenarioGroup: 'Thích ứng El Niño',
   baselineWeatherCondition: 'Thời tiết cơ sở',
   elNinoWeatherCondition: 'El Niño 2027',
   otherWeatherCondition: 'Điều kiện khác',
@@ -123,6 +129,10 @@ const en: Scenario1DataCopy = {
   comparisonTitle: 'Scenario 1 comparison',
   filters: 'Condition filters',
   analysisScope: 'Analysis scope',
+  seasonView: 'Season view',
+  betweenSeasons: 'Between harvests',
+  acrossYears: 'Across years',
+  provinceScope: 'Province scope',
   configurations: 'setups',
   tableCaption: 'Scenario 1 indicators by setup',
   comparisonLegend: 'Comparison legend',
@@ -179,7 +189,7 @@ const en: Scenario1DataCopy = {
   scenarioGroupHeader: 'Scenario group',
   weatherConditionHeader: 'Weather condition',
   bauScenarioGroup: 'Business as usual',
-  calendarShiftScenarioGroup: 'El Niño adaptation, 15-day shift',
+  calendarShiftScenarioGroup: 'El Niño adaptation',
   baselineWeatherCondition: 'Baseline weather',
   elNinoWeatherCondition: '2027 El Niño',
   otherWeatherCondition: 'Other condition',

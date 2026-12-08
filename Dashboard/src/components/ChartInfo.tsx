@@ -5,6 +5,7 @@ import type { Bau3Condition } from '../features/economics/bau3Types'
 import type { Language } from '../i18n'
 import { bau3Text } from '../features/economics/bau3Text'
 import ScenarioAbbreviations from './ScenarioAbbreviations'
+import { mobileScenarioLabel } from './mobileScenarioLabel'
 
 type TooltipEntry = {
   name?: string | number
@@ -44,7 +45,8 @@ export default function ChartInfo({
     <div className="chart-info chart-info--list" role="status">
       <p className="chart-info-title">
         {yearLabel ? `${yearLabel} ` : ''}
-        {language ? <ScenarioAbbreviations text={String(label ?? '')} language={language} /> : String(label ?? '')}
+        <span className="chart-info-title-desktop">{language ? <ScenarioAbbreviations text={String(label ?? '')} language={language} /> : String(label ?? '')}</span>
+        <span className="chart-info-title-mobile">{mobileScenarioLabel(String(label ?? ''))}</span>
       </p>
 
       <dl>
@@ -96,7 +98,7 @@ export default function ChartInfo({
                   data-marker={resourceMarker}
                   aria-hidden="true"
                 />
-                {!labelIsSameAsName && <span><span className="chart-tooltip-desktop-label">{language ? <ScenarioAbbreviations text={String(name ?? '')} language={language} /> : name}</span><span className="chart-tooltip-mobile-label">{language ? <ScenarioAbbreviations text={compactName} language={language} /> : compactName}</span></span>}
+                {!labelIsSameAsName && <span><span className="chart-tooltip-desktop-label">{language ? <ScenarioAbbreviations text={String(name ?? '')} language={language} /> : name}</span><span className="chart-tooltip-mobile-label">{compactName}</span></span>}
               </dt>
 
               <dd>

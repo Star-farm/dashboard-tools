@@ -46,6 +46,15 @@ export interface ModelSeasonsProvinceData {
   variants: ModelSeasonsVariant[]
 }
 
+export type ModelSeasonsMapVariant = Pick<ModelSeasonsVariant,
+  'id' | 'scenarioId' | 'variantId' | 'plotDataFile' | 'yearStart' | 'yearEnd' | 'maxHarvests' | 'records'
+>
+
+export interface ModelSeasonsMapManifest {
+  version: 1
+  provinces: Record<ModelSeasonsProvince, ModelSeasonsMapVariant[]>
+}
+
 export interface ModelSeasonsPlotRecord {
   year: number
   season: number
@@ -66,7 +75,7 @@ export const modelSeasonsProvinceInfo: Record<ModelSeasonsProvince, { code: stri
   'vinh-long': { code: '86', file: 'model-seasons/vinh-long.json' },
 }
 
-export function provinceMeasure(variant: ModelSeasonsVariant, year: number, season: number, metric: MapMetric): ModelSeasonsMeasure {
+export function provinceMeasure(variant: Pick<ModelSeasonsVariant, 'records'>, year: number, season: number, metric: MapMetric): ModelSeasonsMeasure {
   return variant.records.find((record) => record.year === year && record.season === season)?.[metric] ?? { value: null, count: 0 }
 }
 

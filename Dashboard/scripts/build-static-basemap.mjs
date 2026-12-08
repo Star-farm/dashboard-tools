@@ -7,7 +7,7 @@ if (!landShapePath) {
   throw new Error('Usage: node scripts/build-static-basemap.mjs <ne_10m_land.shp> [ne_10m_admin_0_boundary_lines_land.shp]')
 }
 
-const outputPath = fileURLToPath(new URL('../public/map-data/static-basemap.jpg', import.meta.url))
+const outputPath = fileURLToPath(new URL('../public/map-data/static-basemap.webp', import.meta.url))
 const region = { west: 94, south: 4, east: 116, north: 23 }
 const width = 4000
 const height = 4000
@@ -106,7 +106,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${
 
 await sharp(Buffer.from(svg))
   .flatten({ background: '#c7e3ec' })
-  .jpeg({ quality: 92, chromaSubsampling: '4:4:4', mozjpeg: true })
+  .webp({ quality: 90 })
   .toFile(outputPath)
 
 console.log(`Wrote ${outputPath} (${width}x${height}); projected bounds ${JSON.stringify(bounds)}`)

@@ -22,6 +22,7 @@
 .chart-info-condition-marker { display: none; }
 .chart-condition-mobile-label { display: none; }
 .chart-tooltip-mobile-label { display: none; }
+.chart-info-title-mobile { display: none; }
 @media (max-width: 767px) {
   .chart-info { width: min(360px, calc(100vw - 16px)); max-width: calc(100vw - 16px); max-height: none; overflow: visible; padding: 5px 7px; font-size: 11px; line-height: 1.2; overflow-wrap: break-word; }
   .chart-info.chart-info--comparison { width: min(220px, calc(100vw - 16px)); max-width: min(220px, calc(100vw - 16px)); }
@@ -41,5 +42,7 @@
   .chart-info-unit { display: none; }
   .chart-tooltip-desktop-label { display: none; }
   .chart-info .chart-tooltip-mobile-label { display: inline; }
+  .chart-info-title-desktop { display: none; }
+  .chart-info-title-mobile { display: inline; }
   .recharts-tooltip-wrapper { max-width: calc(100% - 16px); }
 }

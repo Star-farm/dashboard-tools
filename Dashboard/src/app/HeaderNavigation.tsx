@@ -218,13 +218,12 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
     { href: '#map', page: 'map', label: language === 'vi' ? 'Bản đồ vùng canh tác' : 'Farming area map' },
     { href: '#soil-map', page: 'soilMap', label: language === 'vi' ? 'Bản đồ đất và ngập' : 'Soil and flooding map' },
     ...([
-      { scenario: 'scenario-1', page: 'modelScenario1Map', href: '#map-scenario-1' },
       { scenario: 'scenario-2', page: 'modelScenario2Map', href: '#map-scenario-2' },
       { scenario: 'scenario-3', page: 'modelScenario3Map', href: '#map-scenario-3' },
       { scenario: 'scenario-4', page: 'modelScenario4Map', href: '#map-scenario-4' },
     ] as const).map(({ scenario, page, href }) => ({ href, page, label: modelSeasonsMapText.menuScenario(scenario as ModelSeasonsScenario, language) })),
   ]
-  const mapCurrent = ['map', 'soilMap', 'modelScenario1Map', 'modelScenario2Map', 'modelScenario3Map', 'modelScenario4Map'].includes(page)
+  const mapCurrent = ['map', 'soilMap', 'modelScenario2Map', 'modelScenario3Map', 'modelScenario4Map'].includes(page)
   function renderMapPanel() {
     return <div className="topic-dropdown topic-dropdown-map" id="topic-map-panel"><ul className="topic-panel" aria-label={mapLabel}>
       {mapPages.map((destination) => <li key={destination.href}><a className="topic-menu-button topic-leaf" href={destination.href} aria-current={page === destination.page ? 'page' : undefined} onClick={navigate}>{destination.label}</a></li>)}
@@ -242,12 +241,13 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
           <li><a className="topic-menu-button topic-leaf" href="#scenario-1-data-comparison" aria-current={page === 'scenario1Comparison' ? 'page' : undefined} onClick={navigate}>{t.menuComparisonTable}</a></li>
         </ul></div>}
       </li>
+      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#map-scenario-1" aria-current={page === 'modelScenario1Map' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Bản đồ' : 'Map'}</a></li>
     </ul></div>
   }
 
   const activeTopic = topics.find((topic) => topic.id === openTopic)
   const currentTopic: Topic | undefined = page.startsWith('environment') ? 'sustainability' : page.startsWith('resource') ? 'resources' : ['economics', 'economicComparison', 'bau3Comparison', 'bau2Comparison', 'baussComparison', 'bau3Farming', 'bau2Farming', 'baussFarming', 'oneMhaFarming'].includes(page) ? 'economics' : undefined
-  const scenario1DataCurrent = ['scenario1Data', 'scenario1Information', 'scenario1Comparison'].includes(page)
+  const scenario1DataCurrent = ['scenario1Data', 'scenario1Information', 'scenario1Comparison', 'modelScenario1Map'].includes(page)
 
   return (
     <nav className={`top-navigation${mobile ? ' mobile-navigation' : ''}`} aria-label={t.mainNavigation} ref={navigationRef} onKeyDown={handleKeys} onMouseLeave={mobile ? undefined : close}>

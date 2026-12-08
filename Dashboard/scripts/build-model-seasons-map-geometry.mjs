@@ -18,7 +18,7 @@ function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex')
 }
 
-function simplify(points, tolerance = 20) {
+function simplify(points, tolerance = 100) {
   if (points.length < 4) return points
   const keep = new Set([0, points.length - 1])
   const stack = [[0, points.length - 1]]
@@ -48,7 +48,7 @@ function readShapes(bytes, sourceSha256) {
   const [xmin, ymin, xmax, ymax] = [36, 44, 52, 60].map((offset) => bytes.readDoubleLE(offset))
   const scale = 1000 / (xmax - xmin)
   const height = (ymax - ymin) * scale
-  const project = ([x, y]) => [Math.round((x - xmin) * scale * 100) / 100, Math.round((ymax - y) * scale * 100) / 100]
+  const project = ([x, y], precision = 100) => [Math.round((x - xmin) * scale * precision) / precision, Math.round((ymax - y) * scale * precision) / precision]
   const plots = []
   let offset = 100
   while (offset < bytes.length) {
@@ -70,7 +70,7 @@ function readShapes(bytes, sourceSha256) {
       return sum + point[0] * next[1] - next[0] * point[1]
     }, 0), 0)) / 20000
     const path = rings.map((ring) => {
-      const reduced = simplify(ring).map(project)
+      const reduced = simplify(ring).map((point) => project(point, 10))
       return `M${reduced.map(([x, y]) => `${x},${y}`).join('L')}Z`
     }).join('')
     plots.push({
@@ -78,6 +78,12 @@ function readShapes(bytes, sourceSha256) {
       record,
       areaHa: Math.round(area * 100) / 100,
       path,
+      bounds: [
+        project([recordXMin, recordYMax], 10)[0],
+        project([recordXMin, recordYMax], 10)[1],
+        project([recordXMax, recordYMin], 10)[0],
+        project([recordXMax, recordYMin], 10)[1],
+      ],
       center: project([(recordXMin + recordXMax) / 2, (recordYMin + recordYMax) / 2]),
     })
     offset = start + contentLength

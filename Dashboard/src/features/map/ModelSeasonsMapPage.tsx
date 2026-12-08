@@ -7,7 +7,9 @@ import PlotMap from './PlotMap'
 import { mapText } from './mapText'
 import { modelSeasonsMapText } from './modelSeasonsMapText'
 import { modelSeasonsProvinceInfo, plotValueBreaks, provinceMeasure } from './modelSeasonsMapData'
-import type { ModelSeasonsPlotData, ModelSeasonsProvince, ModelSeasonsProvinceData, ModelSeasonsScenario } from './modelSeasonsMapData'
+import type { ModelSeasonsMapManifest, ModelSeasonsPlotData, ModelSeasonsProvince, ModelSeasonsScenario } from './modelSeasonsMapData'
+import { scenario1FacetsForVariant, type Scenario1WeatherId } from './scenario1ConfigurationFacets'
+import { scenario1DataText } from './scenario1DataText'
 import { formatQuantity } from '../../utils/formatQuantity'
 import '../../styles/chart-info.css'
 import '../../styles/map.css'
@@ -18,26 +20,43 @@ const provinces = Object.keys(modelSeasonsProvinceInfo) as ModelSeasonsProvince[
 export default function ModelSeasonsMapPage({ language, scenarioId }: { language: Language; scenarioId: ModelSeasonsScenario }) {
   const t = mapText[language]
   const copy = modelSeasonsMapText.copy(language)
+  const scenario1Copy = scenario1DataText(language)
   const scenarioTitle = modelSeasonsMapText.scenario(scenarioId, language)
   const [province, setProvince] = useState<ModelSeasonsProvince>('an-giang')
   const [variantId, setVariantId] = useState('')
+  const [scenarioGroupId, setScenarioGroupId] = useState('bau')
+  const [weatherId, setWeatherId] = useState<Scenario1WeatherId>('baseline')
   const [year, setYear] = useState(2029)
   const [season, setSeason] = useState(0)
   const [metric, setMetric] = useState<MapMetric>('yield')
   const [playing, setPlaying] = useState(false)
-  const anGiang = useMapFile<ModelSeasonsProvinceData>(modelSeasonsProvinceInfo['an-giang'].file)
-  const dongThap = useMapFile<ModelSeasonsProvinceData>(modelSeasonsProvinceInfo['dong-thap'].file)
-  const vinhLong = useMapFile<ModelSeasonsProvinceData>(modelSeasonsProvinceInfo['vinh-long'].file)
-  const dataByProvince = { 'an-giang': anGiang.data, 'dong-thap': dongThap.data, 'vinh-long': vinhLong.data }
-  const variantsByProvince = Object.fromEntries(provinces.map((key) => [key, dataByProvince[key]?.variants.filter((item) => item.scenarioId === scenarioId) ?? []])) as Record<ModelSeasonsProvince, ModelSeasonsProvinceData['variants']>
+  const mapManifest = useMapFile<ModelSeasonsMapManifest>('model-seasons/map-manifest.json')
+  const variantsByProvince = Object.fromEntries(provinces.map((key) => [key, mapManifest.data?.provinces[key].filter((item) => item.scenarioId === scenarioId) ?? []])) as Record<ModelSeasonsProvince, ModelSeasonsMapManifest['provinces'][ModelSeasonsProvince]>
   const availableProvinces = provinces.filter((key) => variantsByProvince[key].length > 0)
   const selectedProvince = availableProvinces.includes(province) ? province : availableProvinces[0]
   const provinceName = selectedProvince ? modelSeasonsMapText.province(selectedProvince, language) : ''
   const variants = selectedProvince ? variantsByProvince[selectedProvince] : []
-  const variant = variants.find((item) => item.id === variantId) ?? variants[0]
+  const scenarioGroups = [...new Set(variants.map((item) => scenario1FacetsForVariant(item.variantId).groupId))]
+  const selectedScenarioGroup = scenarioGroups.includes(scenarioGroupId) ? scenarioGroupId : scenarioGroups[0] ?? scenarioGroupId
+  const weatherConditions = [...new Set(variants.filter((item) => scenario1FacetsForVariant(item.variantId).groupId === selectedScenarioGroup).map((item) => scenario1FacetsForVariant(item.variantId).weatherId))]
+  const selectedWeatherId = weatherConditions.includes(weatherId) ? weatherId : weatherConditions[0] ?? weatherId
+  const variant = scenarioId === 'scenario-1'
+    ? variants.find((item) => {
+      const facets = scenario1FacetsForVariant(item.variantId)
+      return facets.groupId === selectedScenarioGroup && facets.weatherId === selectedWeatherId
+    }) ?? variants[0]
+    : variants.find((item) => item.id === variantId) ?? variants[0]
   const plotData = useMapFile<ModelSeasonsPlotData>(variant?.plotDataFile)
   const geometry = useMapFile<PlotGeometry>(selectedProvince ? `model-seasons/geometry/${selectedProvince}.json` : undefined)
-  const boundaries = useMapFile<AdminBoundaryData>('admin-boundaries.geojson')
+  const boundaries = useMapFile<AdminBoundaryData>('admin-boundaries.json')
+  const visibleBoundaries = useMemo(() => {
+    if (!boundaries.data || !selectedProvince) return undefined
+    const selectedProvinceCode = modelSeasonsProvinceInfo[selectedProvince].code
+    return {
+      ...boundaries.data,
+      features: boundaries.data.features.filter((feature) => feature.properties.kind === 'province' || feature.properties.provinceCode === selectedProvinceCode),
+    }
+  }, [boundaries.data, selectedProvince])
   const currency = useMapFile<MapCurrency>('currency.json')
   const selectedYear = variant ? Math.min(Math.max(year, variant.yearStart), variant.yearEnd) : year
   const value = variant ? provinceMeasure(variant, selectedYear, season, metric) : { value: null, count: 0 }
@@ -45,7 +64,7 @@ export default function ModelSeasonsMapPage({ language, scenarioId }: { language
   const conversionRate = currency.data?.vndPerUsd ?? 0
   const displayFactor = metric === 'income' && currencyCode === 'VND' ? conversionRate : 1
   const displayValue = value.value === null ? null : value.value * displayFactor
-  const rawBreaks = plotValueBreaks(plotData.data, metric)
+  const rawBreaks = useMemo(() => plotValueBreaks(plotData.data, metric), [plotData.data, metric])
   const breaks = displayFactor === 1 ? rawBreaks : rawBreaks.map((breakValue) => breakValue * displayFactor)
   const colors = metric === 'income' ? incomeMapColors : mapColors
   const selectedPlotRecord = plotData.data?.records.find((record) => record.year === selectedYear && record.season === season)
@@ -53,8 +72,8 @@ export default function ModelSeasonsMapPage({ language, scenarioId }: { language
   const incomeValues = useMemo(() => (selectedPlotRecord?.plotValues.income ?? emptyValues).map((item) => item === null ? null : item * (currencyCode === 'VND' ? conversionRate : 1)), [selectedPlotRecord, currencyCode, conversionRate])
   const values = metric === 'yield' ? yieldValues : incomeValues
   const mapGeometry = geometry.data
-  const hasError = anGiang.error || dongThap.error || vinhLong.error || plotData.error || geometry.error || boundaries.error || currency.error
-  const loading = !anGiang.data || !dongThap.data || !vinhLong.data || !plotData.data || !mapGeometry || !boundaries.data || !currency.data
+  const hasError = mapManifest.error || plotData.error || geometry.error || boundaries.error || currency.error
+  const loading = !mapManifest.data || !plotData.data || !mapGeometry || !currency.data
   const maxYear = variant?.yearEnd ?? 2029
   const isPlaying = playing && selectedYear < maxYear
   const unit = metric === 'yield' ? t.yieldUnit : t.incomeUnit
@@ -84,12 +103,45 @@ export default function ModelSeasonsMapPage({ language, scenarioId }: { language
             {availableProvinces.map((item) => <option key={item} value={item}>{modelSeasonsMapText.province(item, language)}</option>)}
           </select>
         </div>
-        <div>
+        {scenarioId === 'scenario-1' ? <>
+          <div>
+            <label htmlFor={`model-seasons-scenario-group-${scenarioId}`}>{copy.scenario}</label>
+            <select id={`model-seasons-scenario-group-${scenarioId}`} value={selectedScenarioGroup} onChange={(event) => {
+              const nextGroup = event.target.value
+              const nextWeatherConditions = [...new Set(variants.filter((item) => scenario1FacetsForVariant(item.variantId).groupId === nextGroup).map((item) => scenario1FacetsForVariant(item.variantId).weatherId))]
+              const nextWeather = nextWeatherConditions.includes(selectedWeatherId) ? selectedWeatherId : nextWeatherConditions[0]
+              const next = variants.find((item) => {
+                const facets = scenario1FacetsForVariant(item.variantId)
+                return facets.groupId === nextGroup && facets.weatherId === nextWeather
+              })
+              setScenarioGroupId(nextGroup)
+              if (next) { setYear(next.yearStart); setSeason(0) }
+              setPlaying(false)
+            }}>
+              {scenarioGroups.map((groupId) => <option key={groupId} value={groupId}>{groupId === 'bau' ? scenario1Copy.bauScenarioGroup : groupId === 'calendarShift' ? scenario1Copy.calendarShiftScenarioGroup : modelSeasonsMapText.variant(groupId, language)}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor={`model-seasons-weather-${scenarioId}`}>{copy.weatherCondition}</label>
+            <select id={`model-seasons-weather-${scenarioId}`} value={selectedWeatherId} onChange={(event) => {
+              const nextWeather = event.target.value as Scenario1WeatherId
+              const next = variants.find((item) => {
+                const facets = scenario1FacetsForVariant(item.variantId)
+                return facets.groupId === selectedScenarioGroup && facets.weatherId === nextWeather
+              })
+              setWeatherId(nextWeather)
+              if (next) { setYear(next.yearStart); setSeason(0) }
+              setPlaying(false)
+            }}>
+              {weatherConditions.map((condition) => <option key={condition} value={condition}>{condition === 'baseline' ? scenario1Copy.baselineWeatherCondition : condition === 'elNino2027' ? scenario1Copy.elNinoWeatherCondition : scenario1Copy.otherWeatherCondition}</option>)}
+            </select>
+          </div>
+        </> : <div>
           <label htmlFor={`model-seasons-variant-${scenarioId}`}>{copy.variant}</label>
           <select id={`model-seasons-variant-${scenarioId}`} value={variant?.id ?? ''} onChange={(event) => { const next = variants.find((item) => item.id === event.target.value); if (next) { setYear(next.yearStart); setSeason(0) } setVariantId(event.target.value); setPlaying(false) }}>
             {variants.map((item) => <option key={item.id} value={item.id}>{modelSeasonsMapText.variant(item.variantId, language)}</option>)}
           </select>
-        </div>
+        </div>}
       </form>
     </div>
     <section className="map-workspace" aria-labelledby={`model-seasons-layer-title-${scenarioId}`}>
@@ -116,14 +168,14 @@ export default function ModelSeasonsMapPage({ language, scenarioId }: { language
           </select>
         </div>
       </div>
-      {hasError && <div className="map-error" role="alert"><p>{copy.error}</p><button type="button" className="primary-button" onClick={() => { anGiang.retry(); dongThap.retry(); vinhLong.retry(); plotData.retry(); geometry.retry(); boundaries.retry(); currency.retry() }}>{t.retry}</button></div>}
+      {hasError && <div className="map-error" role="alert"><p>{copy.error}</p><button type="button" className="primary-button" onClick={() => { mapManifest.retry(); plotData.retry(); geometry.retry(); boundaries.retry(); currency.retry() }}>{t.retry}</button></div>}
       <div className="map-explorer-grid" aria-busy={loading && !hasError}>
         <div className="map-visual-column">
           <div className="map-canvas-container">
-            {mapGeometry && boundaries.data ? <PlotMap
+            {mapGeometry ? <PlotMap
               key={selectedProvince}
               geometry={mapGeometry}
-              adminBoundaries={boundaries.data}
+              adminBoundaries={visibleBoundaries}
               mapLabelText={`${copy.title}: ${scenarioTitle} · ${provinceName}`}
               values={values}
               metric={metric}

@@ -24,7 +24,7 @@ export default function MapPage({ language }: { language: Language }) {
   const t = mapText[language]
   const manifest = useMapFile<MapManifest>('manifest.json')
   const geometry = useMapFile<MapGeometry>('geometry.json')
-  const adminBoundaries = useMapFile<AdminBoundaryData>('admin-boundaries.geojson')
+  const adminBoundaries = useMapFile<AdminBoundaryData>('admin-boundaries.json')
   const conversion = useMapFile<MapCurrency>('currency.json')
   const currencyCode: MapCurrencyCode = language === 'vi' ? 'VND' : 'USD'
   const filterText = economicsText[language]

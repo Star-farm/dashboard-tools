@@ -16,11 +16,14 @@
 .chart-series-legend-title { flex: 0 0 100%; margin: 0; color: #30472d; font-size: var(--text-small); font-weight: 700; line-height: 1.5; }
 .chart-series-legend ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0; padding: 0; list-style: none; }
 .chart-series-legend li { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; }
+.chart-series-legend-mobile-label { display: none; }
 .chart-series-legend .chart-legend-swatch:not(.chart-legend-swatch--bar):not(.chart-legend-swatch--dashed) { background: var(--chart-series-color); }
 .chart-meta .interactive-chart-legend { padding: 0; }
 @media (max-width: 767px) {
   .interactive-chart-legend { gap: 8px; padding: 10px 14px 12px; }
   .chart-series-legend { padding-inline: 14px; }
+  .chart-series-legend-desktop-label { display: none; }
+  .chart-series-legend-mobile-label { display: inline; }
   .interactive-chart-legend[data-layout="conditions"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .interactive-chart-legend[data-layout="conditions"] .chart-legend-all { grid-column: 1 / -1; justify-self: start; }
   .interactive-chart-legend .chart-legend-option { min-height: 40px; font-size: var(--text-small); gap: 6px; }

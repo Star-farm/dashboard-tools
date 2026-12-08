@@ -16,7 +16,7 @@ export interface MapScenario {
   sha256: string
 }
 export interface MapManifest { plotCount: number; yearStart: number; yearEnd: number; scenarios: MapScenario[]; aggregates?: Record<string, string> }
-export interface PlotShape { id: number; record: number; areaHa: number; path: string; center: [number, number] }
+export interface PlotShape { id: number; record: number; areaHa: number; path: string; bounds?: [number, number, number, number]; center: [number, number] }
 export interface PlotGeometry {
   width: number
   height: number

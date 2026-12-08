@@ -8,6 +8,7 @@ import mobile1280 from '../../assets/hero/mobile-1280.webp'
 import { translations } from '../../i18n'
 import type { Language } from '../../i18n'
 import { navigationTopics } from '../../app/navigationTopics'
+import { scenario1DataText } from '../map/scenario1DataText'
 
 export default function HomePage({ language }: { language: Language }) {
   const t = translations[language]
@@ -65,6 +66,10 @@ export default function HomePage({ language }: { language: Language }) {
         <aside className="glossary-callout" aria-labelledby="map-callout-title">
           <div><p className="eyebrow">{t.mapCtaEyebrow} </p><h2 id="map-callout-title">{t.navMap}</h2><p>{t.mapCtaDescription}</p></div>
           <a href="#map">{t.navMap}<span aria-hidden="true">{'>'}</span></a>
+        </aside>
+        <aside className="glossary-callout" aria-labelledby="scenario1-data-callout-title">
+          <div><p className="eyebrow">{t.scenarioCtaEyebrow}</p><h2 id="scenario1-data-callout-title">{t.navScenario1Data}</h2><p>{scenario1DataText(language).description}</p></div>
+          <a href="#scenario-1-data-overview">{t.navScenario1Data}<span aria-hidden="true">{'>'}</span></a>
         </aside>
         {navigationTopics.map((topic) => (
           <aside className="glossary-callout" key={topic.id} aria-labelledby={`${topic.id}-callout-title`}>

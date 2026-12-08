@@ -64,7 +64,7 @@ for code, folder in PROVINCES.items():
         "provinceName": label_name, "kind": "province", "center": list(province_center.coords[0]),
     }, "geometry": mapping(province_geometry)})
 
-    if code != "82":
+    if code not in {"82", "86", "91"}:
         continue
     ward_dir = SOURCE_ROOT / "json" / "geojson" / folder / "wards"
     for ward_file in sorted(ward_dir.glob("*.geojson")):
@@ -85,7 +85,7 @@ all_bounds = [shape(feature["geometry"]).bounds for feature in features]
 bounds = [min(b[0] for b in all_bounds), min(b[1] for b in all_bounds), max(b[2] for b in all_bounds), max(b[3] for b in all_bounds)]
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 OUTPUT.write_text(json.dumps({
-    "type": "FeatureCollection", "name": "Dong Thap and neighboring provincial boundaries",
+    "type": "FeatureCollection", "name": "Mekong Delta provincial and ward boundaries",
     "projection": "EPSG:32648", "bounds": bounds, "focusBounds": focus_bounds,
     "source": "https://github.com/thanglequoc/vietnamese-provinces-database/tree/master/json/geojson",
     "sourceTreeSha": "8b78ba5118715e1fa81769286724db79346abf52",

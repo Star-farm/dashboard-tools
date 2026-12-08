@@ -104,6 +104,8 @@ export default function PlotMap({
   const svgRef = useRef<SVGSVGElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const plotHitCanvasRef = useRef<HTMLCanvasElement>(null)
+  const plotHitPathsRef = useRef<{ geometry: PlotGeometry; paths: Map<number, Path2D> } | null>(null)
 
   const drag = useRef<{
     x: number
@@ -359,70 +361,100 @@ export default function PlotMap({
 
 
 
-  const paths = useMemo(
-    () =>
-      geometry.plots.map((plot) => (
-        <path
-          key={plot.id}
-          data-plot={plot.id}
-          d={plot.path}
-          tabIndex={plot.id === 0 ? 0 : -1}
-          role="button"
-          aria-label={`${plotLabel} ${plot.id}`}
+  const plotSpatialIndex = useMemo(() => {
+    const grid = new Map<string, number[]>()
+    const cellSize = 25
+    for (const plot of geometry.plots) {
+      const [minX, minY, maxX, maxY] = plot.bounds ?? [plot.center[0] - 10, plot.center[1] - 10, plot.center[0] + 10, plot.center[1] + 10]
+      for (let x = Math.floor(minX / cellSize); x <= Math.floor(maxX / cellSize); x++) {
+        for (let y = Math.floor(minY / cellSize); y <= Math.floor(maxY / cellSize); y++) {
+          const key = `${x}:${y}`
+          const bucket = grid.get(key)
+          if (bucket) bucket.push(plot.id)
+          else grid.set(key, [plot.id])
+        }
+      }
+    }
+    return grid
+  }, [geometry])
 
-fill={
-  thematic
-    ? soilUnknownColor
-    : metric === 'income'
-      ? incomePlotColor(
-          values[plot.id] ?? null,
-          breaks,
-          colors
-        )
-      : colorFor(
-          values[plot.id] ?? null,
-          breaks
-        )
-}
+  const paths = useMemo(() => {
+    if (thematic) return geometry.plots.map((plot) => (
+      <path
+        key={plot.id}
+        data-plot={plot.id}
+        d={plot.path}
+        tabIndex={plot.id === 0 ? 0 : -1}
+        role="button"
+        aria-label={`${plotLabel} ${plot.id}`}
+        fill={soilUnknownColor}
+        fillRule="evenodd"
+        stroke="#254f3d"
+        strokeOpacity={0.6}
+        strokeWidth={0.5}
+        vectorEffect="non-scaling-stroke"
+      />
+    ))
 
-          fillRule="evenodd"
-          stroke="#254f3d"
-          strokeOpacity={0.6}
-          strokeWidth={0.5}
-          vectorEffect="non-scaling-stroke"
-        >
-          <title>
-            {thematic ? `${plotLabel} ${plot.id} | ${thematic.title[language]}` : `${t.plot} ${plot.id} | ${number.format(
-              plot.areaHa
-            )} ha | ${
-              values[plot.id] == null
-                ? t.noData
-                : formatQuantity(metricNumber.format(
-                    values[plot.id]!
-                  ), unit)
-            }`}
-          </title>
-        </path>
-      )),
-    [
-      geometry,
-      values,
-      breaks,metric,colors,
-      t,
-      number,
-      metricNumber,
-      unit,
-      thematic,
-      plotLabel,
-      language,
-    ]
-  )
+    const grouped = new Map<string, string[]>()
+    for (const plot of geometry.plots) {
+      const value = values[plot.id] ?? null
+      const color = metric === 'income' ? incomePlotColor(value, breaks, colors) : colorFor(value, breaks)
+      const group = grouped.get(color)
+      if (group) group.push(plot.path)
+      else grouped.set(color, [plot.path])
+    }
+    return [...grouped].map(([color, groupPaths]) => (
+      <path
+        key={color}
+        d={groupPaths.join('')}
+        fill={color}
+        fillRule="evenodd"
+        stroke="#254f3d"
+        strokeOpacity={0.6}
+        strokeWidth={0.5}
+        vectorEffect="non-scaling-stroke"
+      />
+    ))
+  }, [geometry, values, breaks, metric, colors, thematic, plotLabel])
+
+  function plotIdAtPoint(point: { x: number; y: number }): number | null {
+    if (typeof Path2D === 'undefined') return null
+    const candidates = plotSpatialIndex.get(`${Math.floor(point.x / 25)}:${Math.floor(point.y / 25)}`)
+    if (!candidates) return null
+    const context = plotHitCanvasRef.current?.getContext('2d')
+    if (!context) return null
+    if (plotHitPathsRef.current?.geometry !== geometry) {
+      plotHitPathsRef.current = { geometry, paths: new Map() }
+    }
+    const pathCache = plotHitPathsRef.current.paths
+    for (let index = candidates.length - 1; index >= 0; index--) {
+      const plot = geometry.plots[candidates[index]]
+      if (!plot) continue
+      const [minX, minY, maxX, maxY] = plot.bounds ?? [plot.center[0] - 10, plot.center[1] - 10, plot.center[0] + 10, plot.center[1] + 10]
+      if (point.x < minX || point.x > maxX || point.y < minY || point.y > maxY) continue
+      let path = pathCache.get(plot.id)
+      if (!path) {
+        path = new Path2D(plot.path)
+        pathCache.set(plot.id, path)
+      }
+      if (context.isPointInPath(path, point.x, point.y, 'evenodd')) return plot.id
+    }
+    return null
+  }
+
+  function plotIdAtEvent(event: { clientX: number; clientY: number }): number | null {
+    const point = pointToMap(event)
+    return point ? plotIdAtPoint(point) : null
+  }
 
 
 
 
 
   const scaleMeters = 24000 / view.zoom
+
+  const hoveredPlot = hover === null ? undefined : geometry.plots[hover]
 
 
   const scaleWidth =
@@ -707,14 +739,14 @@ fill={
         tabIndex={0}
 
         onClick={(event) => {
-          const plotId = plotIdFromTarget(event.target)
+          const plotId = plotIdFromTarget(event.target) ?? plotIdAtEvent(event)
           if (plotId !== null && (!suppressClick.current || event.detail === 0)) {
             rememberPopupCursor(plotId, { clientX: event.clientX, clientY: event.clientY, pointerType: event.detail === 0 ? 'keyboard' : 'mouse' })
             setSelected(plotId)
           }
         }}
         onKeyDown={(event) => {
-          const plotId = plotIdFromTarget(event.target)
+          const plotId = plotIdFromTarget(event.target) ?? (!thematic ? hover ?? 0 : null)
           if (plotId !== null && (event.key === 'Enter' || event.key === ' ')) {
             event.preventDefault()
             event.stopPropagation()
@@ -777,7 +809,7 @@ fill={
             }
           }
 
-          const plot = plotIdFromTarget(event.target)
+          const plot = plotIdFromTarget(event.target) ?? plotIdAtEvent(event)
 
           suppressClick.current = false
 
@@ -815,7 +847,9 @@ fill={
           const active = drag.current
 
           if (!active) {
-            setHover(plotIdFromTarget(event.target))
+            const point = pointToMap(event)
+            const plot = plotIdFromTarget(event.target) ?? (point ? plotIdAtPoint(point) : null)
+            setHover((current) => current === plot ? current : plot)
 
             return
           }
@@ -918,6 +952,9 @@ fill={
         )}
       </svg>
 
+      {!thematic && <canvas ref={plotHitCanvasRef} aria-hidden="true" style={{ display: 'none' }} />}
+
+
       {rasterFailed && <div className="map-loading-overlay"><div className="map-error" role="alert"><p>{st.error}</p><button type="button" className="primary-button" onClick={() => setFailedRaster(null)}>{st.retry}</button></div></div>}
 
       <div className="map-basemap-credit" aria-label="Map attribution">
@@ -968,7 +1005,7 @@ fill={
 
       <div className="plot-map-caption">
         {hover !== null
-          ? `${plotLabel} ${hover}${
+          ? `${plotLabel} ${hover}${hoveredPlot ? ` · ${number.format(hoveredPlot.areaHa)} ha` : ''}${
               !thematic && values[hover] != null
                 ? ` · ${formatQuantity(metricNumber.format(
                     values[hover]!

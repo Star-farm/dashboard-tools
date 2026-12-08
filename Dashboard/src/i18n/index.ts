@@ -25,7 +25,7 @@ const vi = {
   abbrOneMhaDefinition: 'Đề án một triệu hecta lúa chất lượng cao, phát thải thấp',
   abbrOneMhaDescription: 'Canh tác hai vụ bền vững, có thời gian để đất nghỉ, sử dụng giống lúa chất lượng cao, dịch vụ cơ giới hóa, đầu vào tối ưu, quản lý nước theo phương pháp AWD và giá thị trường giả định là 8.750 VNĐ/kg.',
   fullBauName: 'canh tác như thường lệ',
-  fullOneMhaName: 'đề án một triệu hecta lúa chất lượng cao, phát thải thấp',
+  fullOneMhaName: 'Đề án một triệu héc ta lúa chất lượng cao, phát thải thấp',
   menuInformation: 'Bảng thông tin',
   menuComparisonTable: 'Bảng so sánh',
   menuThreeSeasons: '3 mùa vụ',

@@ -19,7 +19,7 @@ export default function SoilMapSection({ geometry, language, geometryError, geom
 }) {
   const [layerId, setLayerId] = useState('soil_texture')
   const [selectedPlot, setSelectedPlot] = useState<number | null>(null)
-  const adminBoundaries = useMapFile<AdminBoundaryData>('admin-boundaries.geojson')
+  const adminBoundaries = useMapFile<AdminBoundaryData>('admin-boundaries.json')
   const selectedLayer = soilManifest.layers.find((layer) => layer.id === layerId) ?? soilManifest.layers[0]
   const file = useMapFile<SoilData>(selectedLayer.file)
   const retained = file.data ?? file.previousData

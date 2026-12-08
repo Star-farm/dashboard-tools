@@ -96,7 +96,7 @@ for (const route of routes) {
     page.on('requestfailed', (request) => failedRequests.push(`${request.method()} ${request.url()}`))
     page.on('request', (request) => dataRequests.push(request.url()))
     if (route === '#map') {
-      await page.route('**/map-data/admin-boundaries.geojson', async (requestRoute) => {
+      await page.route('**/map-data/admin-boundaries.json', async (requestRoute) => {
         const response = await requestRoute.fetch()
         const boundaries = await response.json()
         for (const feature of boundaries.features) {

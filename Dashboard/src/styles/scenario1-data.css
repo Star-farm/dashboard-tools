@@ -2,6 +2,8 @@
 .scenario1-data-note { margin: 0; padding: 14px 24px; background: #f5ecd8; color: #79532f; font-size: var(--text-small); line-height: 1.7; }
 .scenario1-filters { padding-block: 24px; }
 .scenario1-province-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
+.scenario1-province-selector .scenario1-province-tabs { margin-top: 0; }
+#scenario-1-data-comparison .comparison-filters { border-top: 0; }
 .scenario1-province-tabs button { min-height: 46px; padding: 10px 18px; border: 1px solid #bdc9b4; border-radius: 5px; background: #fffefa; color: #4c6144; font: inherit; cursor: pointer; }
 .scenario1-province-tabs button[aria-pressed="true"], .scenario1-province-tabs button:hover { border-color: #527441; background: #e9efdf; color: #254f3d; }
 .scenario1-province-tabs button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
@@ -12,24 +14,32 @@
 .scenario1-province-tabs button:focus-visible, .scenario1-category-tabs button:focus-visible, #scenario1-category-panel:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 #scenario1-category-panel { margin-top: 20px; }
 .scenario1-overview-region { overflow-x: auto; }
-.economics-page .scenario1-overview-table { width: max(100%, 1700px); min-width: 1700px; table-layout: fixed; }
+.scenario1-overview-caption { position: sticky; left: 0; z-index: 4; display: flex; justify-content: center; box-sizing: border-box; width: 100%; padding: 8px; color: var(--forest); background: #fffefa; text-align: center; white-space: nowrap; }
+.economics-page .scenario1-overview-table { width: max(100%, 2000px); min-width: 2000px; table-layout: fixed; }
 .economics-page .scenario1-overview-table col.scenario1-group-column { width: 245px; }
 .economics-page .scenario1-overview-table col.scenario1-weather-column { width: 155px; }
-.economics-page .scenario1-overview-table.scenario1-season-table { width: max(100%, 1500px); min-width: 1500px; }
+.economics-page .scenario1-overview-table.scenario1-season-table { width: max(100%, 1900px); min-width: 1900px; }
 .economics-page .scenario1-overview-table col.scenario1-season-column { width: 200px; }
 .economics-page .scenario1-overview-table thead tr:last-child > th:nth-child(2),
 .economics-page .scenario1-overview-table tbody tr:not(.economic-group-heading):not(.economic-baseline-label) > :nth-child(2) { position: static; left: auto; z-index: auto; }
 .economics-page .scenario1-overview-table .economic-group-heading > th { padding: 8px; }
+.scenario1-overview-table .scenario1-baseline-label { position: sticky; left: 8px; z-index: 2; display: inline-block; }
+.scenario1-overview-table .economic-group-heading button > .economic-pivot-group-title { position: sticky; left: 16px; z-index: 3; flex-shrink: 0; white-space: nowrap; background: var(--economic-row-bg, #fffefa); }
+.scenario1-overview-table .scenario1-weather-subgroup > th { padding: 6px 8px; color: var(--muted); background: var(--economic-row-bg, #fffefa); font-weight: 600; }
+.scenario1-overview-table .scenario1-weather-subgroup > th > span { position: sticky; left: 16px; display: inline-block; background: var(--economic-row-bg, #fffefa); }
 .economic-table .economic-group-heading button > .scenario1-pivot-group-weather { position: sticky; right: 0; z-index: 3; flex-shrink: 0; margin-left: auto; padding-left: 8px; white-space: nowrap; background: var(--economic-row-bg, #fffefa); }
 .scenario1-overview-table thead .economic-column-groups th { text-align: center; }
 .scenario1-overview-table thead tr:last-child th { min-width: 100px; text-align: right; }
 .scenario1-overview-table thead tr:last-child th:first-child { text-align: left; }
 .scenario1-comparison-card > header { order: 1; }
 .scenario1-comparison-card > .comparison-plot { order: 2; }
+.scenario1-chart-tick-mobile { display: none; }
 .scenario1-comparison-legend { order: 3; display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 0 24px 12px; color: var(--forest); font-size: var(--text-small); line-height: 1.5; }
 .scenario1-comparison-legend span { display: inline-flex; align-items: flex-start; gap: 7px; min-width: 0; }
 .scenario1-comparison-legend i { display: inline-block; flex: 0 0 9px; width: 9px; height: 9px; margin-top: 5px; border-radius: 2px; }
 @media (max-width: 767px) {
   .scenario1-data-note { padding: 12px 18px; }
   .scenario1-comparison-legend { padding-inline: 17px; }
+  .scenario1-chart-tick-desktop { display: none; }
+  .scenario1-chart-tick-mobile { display: inline; }
 }

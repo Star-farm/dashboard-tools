@@ -55,7 +55,7 @@ export default function MapBasemap({ bounds, metersPerUnit }: { bounds: number[]
   return <image
     aria-hidden="true"
     className="map-basemap-image"
-    href={`${import.meta.env.BASE_URL}map-data/static-basemap.jpg`}
+    href={`${import.meta.env.BASE_URL}map-data/static-basemap.webp`}
     x={x}
     y={y}
     width={width}

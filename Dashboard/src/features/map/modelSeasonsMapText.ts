@@ -40,8 +40,8 @@ const cropSeasons: Record<number, { vi: string; en: string }> = {
 }
 
 const variants: Record<string, { vi: string; en: string }> = {
-  'Adapt_ElNino_Shift15d-Baseline_Weather-Standard': { vi: 'Thích ứng El Niño, dịch lịch 15 ngày · thời tiết cơ sở', en: 'El Niño adaptation, 15-day shift · baseline weather' },
-  'Adapt_ElNino_Shift15d-El_Nino_2027-Standard': { vi: 'Thích ứng El Niño, dịch lịch 15 ngày · El Niño 2027', en: 'El Niño adaptation, 15-day shift · 2027 El Niño' },
+  'Adapt_ElNino_Shift15d-Baseline_Weather-Standard': { vi: 'Thích ứng El Niño · thời tiết cơ sở', en: 'El Niño adaptation · baseline weather' },
+  'Adapt_ElNino_Shift15d-El_Nino_2027-Standard': { vi: 'Thích ứng El Niño · El Niño 2027', en: 'El Niño adaptation · 2027 El Niño' },
   'BAU_ElNino_Base-Baseline_Weather-Standard': { vi: 'Canh tác như thường lệ · thời tiết cơ sở', en: 'Business as usual · baseline weather' },
   'BAU_ElNino_Base-El_Nino_2027-Standard': { vi: 'Canh tác như thường lệ · El Niño 2027', en: 'Business as usual · 2027 El Niño' },
   'BAU_Preventive-Baseline_Weather-Standard': { vi: 'BAU phòng ngừa · thời tiết cơ sở', en: 'Preventive BAU · baseline weather' },
@@ -70,6 +70,7 @@ const copy = {
     province: 'Tỉnh',
     variant: 'Cấu hình mô hình',
     scenario: 'Nhóm kịch bản',
+    weatherCondition: 'Điều kiện thời tiết',
     mean: 'Giá trị trung bình cấp tỉnh',
     plotValue: 'Giá trị theo ô đất',
     observations: 'lượt quan sát plot',
@@ -91,6 +92,7 @@ const copy = {
     province: 'Province',
     variant: 'Model setup',
     scenario: 'Scenario group',
+    weatherCondition: 'Weather condition',
     mean: 'Province-level mean',
     plotValue: 'Plot value',
     observations: 'plot observations',

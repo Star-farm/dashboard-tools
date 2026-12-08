@@ -259,3 +259,14 @@ for (const [province, variants] of dataByProvince) {
   await writeFile(join(outputRoot, `${province}.json`), `${JSON.stringify(payload)}\n`)
   console.log(`${province}: ${variants.length} variants`)
 }
+
+const mapManifest = {
+  version: 1,
+  provinces: Object.fromEntries([...dataByProvince].map(([province, variants]) => [
+    province,
+    variants.map(({ id, scenarioId, variantId, plotDataFile, yearStart, yearEnd, maxHarvests, records }) => ({
+      id, scenarioId, variantId, plotDataFile, yearStart, yearEnd, maxHarvests, records,
+    })),
+  ])),
+}
+await writeFile(join(outputRoot, 'map-manifest.json'), `${JSON.stringify(mapManifest)}\n`)

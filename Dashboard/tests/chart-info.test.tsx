@@ -64,11 +64,11 @@ describe('chart tooltip display', () => {
     },
   )
 
-  it('uses the BAU abbreviation for the localized short baseline label', () => {
+  it('uses plain BAU on mobile and the full abbreviation on desktop for the localized short baseline label', () => {
     const { container } = render(<ChartInfo active label={2030} language="vi" format={(value) => String(value)} payload={[{ name: 'Average income', value: 4, payload: { group: 'bau', label: 'Thường lệ' } }]} />)
 
     expect(container.querySelector('.chart-tooltip-mobile-label')).toHaveTextContent('BAU')
-    expect(container.querySelector('.chart-tooltip-mobile-label abbr')).toHaveTextContent('BAU')
+    expect(container.querySelector('.chart-tooltip-mobile-label abbr')).toBeNull()
     expect(container.querySelector('.chart-tooltip-desktop-label abbr')).not.toBeNull()
   })
 })

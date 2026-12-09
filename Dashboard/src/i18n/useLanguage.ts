@@ -8,6 +8,7 @@ import { isEnvironmentPage, environmentPageTitle } from '../features/environment
 import { environmentText } from '../features/environment/environmentText'
 import { modelSeasonsMapText } from '../features/map/modelSeasonsMapText'
 import { scenario1DataText } from '../features/map/scenario1DataText'
+import { scenario2DataText } from '../features/map/scenario2DataText'
 
 export function useLanguage(page: Page = 'glossary') {
   const [language, setLanguage] = useState(getInitialLanguage)
@@ -41,6 +42,9 @@ export function useLanguage(page: Page = 'glossary') {
       scenario1Data: `${t.navScenario1Data} | STAR FARM`,
       scenario1Information: `${scenario1DataText(language).informationTitle} | STAR FARM`,
       scenario1Comparison: `${scenario1DataText(language).comparisonTitle} | STAR FARM`,
+      scenario2Data: `${t.navScenario2Data} | STAR FARM`,
+      scenario2Information: `${scenario2DataText(language).informationTitle} | STAR FARM`,
+      scenario2Comparison: `${scenario2DataText(language).comparisonTitle} | STAR FARM`,
       soilMap: language === 'vi' ? 'Bản đồ đất và ngập | STAR FARM' : 'Soil and flooding map | STAR FARM',
       map: language === 'vi' ? 'Bản đồ vùng canh tác | STAR FARM' : 'Farming area map | STAR FARM',
       home: t.homePageTitle, future: t.futurePageTitle, scenario: t.scenarioPageTitle,
@@ -53,6 +57,9 @@ export function useLanguage(page: Page = 'glossary') {
       scenario1Data: scenario1DataText(language).description,
       scenario1Information: scenario1DataText(language).description,
       scenario1Comparison: scenario1DataText(language).description,
+      scenario2Data: scenario2DataText(language).description,
+      scenario2Information: scenario2DataText(language).description,
+      scenario2Comparison: scenario2DataText(language).description,
       soilMap: language === 'vi' ? 'Xem thông tin đất, độ sâu ngập và sử dụng đất trên ranh giới vùng canh tác.' : 'View soil, flood depth and land use on farming area boundaries.',
       map: language === 'vi' ? 'Bản đồ năng suất và thu nhập theo mùa vụ tại 992 vùng canh tác mô phỏng ở Đồng Tháp.' : 'Explore yield and income by crop season across 992 simulated farming areas in Dong Thap.',
       home: t.homePageDescription, future: t.futurePageDescription, scenario: t.scenarioPageDescription,

@@ -5,6 +5,8 @@ import App from '../src/app/App'
 
 vi.mock('../src/features/map/SoilMapSection', () => ({ default: () => <section aria-label="Soil overlay">Soil map content</section> }))
 vi.mock('../src/features/map/MapPage', () => ({ default: () => <h1>Farming map page</h1> }))
+vi.mock('../src/features/map/Scenario2DataPage', () => ({ default: () => <h1>Scenario 2 information page</h1> }))
+vi.mock('../src/features/map/Scenario2ComparisonPage', () => ({ default: () => <h1>Scenario 2 comparison page</h1> }))
 afterEach(() => vi.unstubAllGlobals())
 
 describe('map destinations', () => {
@@ -59,5 +61,24 @@ describe('map destinations', () => {
     fireEvent.click(screen.getByRole('button', { name: 'English' }))
     expect(screen.getByRole('heading', { level: 1, name: 'Soil and flooding map' })).toBeInTheDocument()
     expect(document.title).toBe('Soil and flooding map | STAR FARM')
+  })
+})
+
+describe('Scenario 2 data destinations', () => {
+  it('shows the information, comparison, and map links in the data menu', () => {
+    render(<HeaderNavigation language="en" page="scenario2Information" />)
+    const trigger = screen.getByRole('button', { name: 'Scenario 2 data' })
+    expect(trigger).toHaveAttribute('aria-current', 'location')
+    fireEvent.click(trigger)
+    fireEvent.click(screen.getByRole('button', { name: 'Overview' }))
+    expect(screen.getByRole('link', { name: 'Information dashboard' })).toHaveAttribute('href', '#scenario-2-data-overview')
+    expect(screen.getByRole('link', { name: 'Comparison dashboard' })).toHaveAttribute('href', '#scenario-2-data-comparison')
+    expect(screen.getByRole('link', { name: 'Map' })).toHaveAttribute('href', '#map-scenario-2')
+  })
+
+  it('routes the Scenario 2 comparison hash to its page', async () => {
+    window.history.replaceState(null, '', '#scenario-2-data-comparison')
+    render(<App />)
+    expect(await screen.findByRole('heading', { level: 1, name: 'Scenario 2 comparison page' })).toBeInTheDocument()
   })
 })

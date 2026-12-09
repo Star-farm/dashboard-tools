@@ -130,7 +130,7 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
   return <div className="economic-comparison-page page-shell" id="scenario-1-data-comparison">
     <section className="intro" aria-labelledby="scenario1-comparison-title">
       <h1 id="scenario1-comparison-title">{t.comparisonTitle}</h1>
-      <p className="page-description">{t.description} · {years[0] ?? ''}–{years.at(-1) ?? ''}</p>
+      <p className="page-description">{t.description}</p>
     </section>
       <div className="analysis-view-switch" role="group" aria-label={t.analysisScope}>
         <h2 className="filter-group-title">{t.analysisScope}</h2>

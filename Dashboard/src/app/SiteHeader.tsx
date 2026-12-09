@@ -121,11 +121,16 @@ export default function SiteHeader(props: HeaderProps) {
     if (props.page !== 'home') return
     const header = document.querySelector<HTMLElement>('.site-header')
     const hero = document.querySelector<HTMLElement>('.home-hero')
+    const about = document.querySelector<HTMLElement>('#home-about')
+    const scenario1Data = document.querySelector<HTMLElement>('#home-scenario1-data')
     const update = () => {
       const isMobile = window.matchMedia?.(mobileQuery).matches ?? false
       const heroHeight = hero?.getBoundingClientRect().height || Math.max(window.innerHeight, isMobile ? 630 : 620)
       const headerHeight = header?.getBoundingClientRect().height || (isMobile ? 76 : 90)
-      setHomeScrolled(window.scrollY >= Math.max(0, heroHeight - headerHeight))
+      const aboutBounds = about?.getBoundingClientRect()
+      const scenario1DataBounds = scenario1Data?.getBoundingClientRect()
+      const overTransparentSection = [aboutBounds, scenario1DataBounds].some((bounds) => bounds && bounds.top <= headerHeight && bounds.bottom > headerHeight)
+      setHomeScrolled(window.scrollY >= Math.max(0, heroHeight - headerHeight) && !overTransparentSection)
     }
     update()
     window.addEventListener('scroll', update, { passive: true })

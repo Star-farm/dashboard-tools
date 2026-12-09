@@ -25,6 +25,8 @@ const SoilMapPage = lazy(() => import('../features/map/SoilMapPage'))
 const ModelSeasonsMapPage = lazy(() => import('../features/map/ModelSeasonsMapPage'))
 const Scenario1DataPage = lazy(() => import('../features/map/Scenario1DataPage'))
 const Scenario1ComparisonPage = lazy(() => import('../features/map/Scenario1ComparisonPage'))
+const Scenario2DataPage = lazy(() => import('../features/map/Scenario2DataPage'))
+const Scenario2ComparisonPage = lazy(() => import('../features/map/Scenario2ComparisonPage'))
 const ScenarioDetailsPage = lazy(() => import('../features/scenarios/ScenarioDetailsPage'))
 const EconomicOverviewPage = lazy(() => import('../features/economics/EconomicOverviewPage'))
 const EconomicComparisonPage = lazy(() => import('../features/economics/EconomicComparisonPage'))
@@ -56,6 +58,9 @@ export default function App() {
     scenario1Data: <Scenario1DataPage language={language} />,
     scenario1Information: <Scenario1DataPage language={language} />,
     scenario1Comparison: <Scenario1ComparisonPage language={language} />,
+    scenario2Data: <Scenario2DataPage language={language} />,
+    scenario2Information: <Scenario2DataPage language={language} />,
+    scenario2Comparison: <Scenario2ComparisonPage language={language} />,
     notFound: <NotFoundPage language={language} />,
     glossary: <Glossary language={language} />,
     future: <FuturePage language={language} />,
@@ -79,6 +84,9 @@ export default function App() {
     scenario1Data: language === 'vi' ? 'Đang tải dữ liệu Scenario 1…' : 'Loading Scenario 1 data…',
     scenario1Information: language === 'vi' ? 'Đang tải bảng thông tin Scenario 1…' : 'Loading Scenario 1 information…',
     scenario1Comparison: language === 'vi' ? 'Đang tải bảng so sánh Scenario 1…' : 'Loading Scenario 1 comparison…',
+    scenario2Data: language === 'vi' ? 'Đang tải dữ liệu Scenario 2…' : 'Loading Scenario 2 data…',
+    scenario2Information: language === 'vi' ? 'Đang tải bảng thông tin Scenario 2…' : 'Loading Scenario 2 information…',
+    scenario2Comparison: language === 'vi' ? 'Đang tải bảng so sánh Scenario 2…' : 'Loading Scenario 2 comparison…',
     home: '', glossary: '', notFound: '', map: language === 'vi' ? 'Đang tải bản đồ…' : 'Loading map…', future: t.futureLoading, scenario: t.scenarioLoading,
     economics: t.economicsLoading, economicComparison: t.economicComparisonLoading,
     bau3Comparison: t.bau3ComparisonLoading, bau2Comparison: t.bau2ComparisonLoading,

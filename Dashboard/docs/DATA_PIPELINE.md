@@ -76,6 +76,8 @@ Do not edit the generated province JSON by hand. Rebuild it when model-season CS
 
 The Scenario 1 information overview offers annual and crop-season views. Its crop-season view pools each positive harvest rank across all available years, weighting each indicator by its own observation count; ROI still uses the resulting mean income and cost. It displays those ranks through the shared crop-season labels (Winter–Spring, Summer–Autumn, Autumn–Winter) and groups rows by scenario group and weather condition. The labels are a presentation mapping of chronological harvest ranks, not a change to the source season assignments. Reference comparisons use the same rank and full-period aggregation. The separate Scenario 1 comparison page retains its selected-year scope.
 
+The Scenario 2 information and comparison pages use the same aggregation rules and indicator groups. Scenario 2 currently has paired preventive BAU and adaptive 1M5R seasonal data only for Đồng Tháp under baseline weather. Annual values use the source's season-0 summaries; crop-season values pool the same positive harvest rank across years and weight each indicator by its observation count. ROI is derived from the aggregated mean income and mean production cost. Do not add province or weather filters until corresponding Scenario 2 source data is available.
+
 ## Soil and Land Use
 
 The Python overlay builder clips supplied classifications to Dashboard display geometry. It requires Shapely 2.2 and external soil inputs:

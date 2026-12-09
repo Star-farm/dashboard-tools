@@ -393,7 +393,7 @@ const requireFullWidthJustifiedCopy = {
   },
   create(context) {
     const homeStylesheet = readFileSync(join(process.cwd(), 'src/styles/home.css'), 'utf8')
-    const homeCopyRule = homeStylesheet.match(/\.home-about\s*>\s*p\.home-about-copy\s*\{([^}]*)\}/)?.[1] ?? ''
+    const homeCopyRule = homeStylesheet.match(/\.home-about-inner\s*>\s*p\.home-about-copy\s*\{([^}]*)\}/)?.[1] ?? ''
     const pageHelpStylesheet = readFileSync(join(process.cwd(), 'src/styles/page-help.css'), 'utf8')
     const pageDescriptionRule = pageHelpStylesheet.match(/\.intro\s+\.page-description\s*\{([^}]*)\}/)?.[1] ?? ''
     const mapStylesheet = readFileSync(join(process.cwd(), 'src/styles/map.css'), 'utf8')

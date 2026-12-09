@@ -58,6 +58,15 @@ export default function Scenario1DataPage({ language }: { language: Language }) 
   const rows = scope === 'annual'
     ? comparisonVariants.map((variant) => ({ variant, season: null as number | null }))
     : comparisonVariants.flatMap((variant) => seasons.map((item) => ({ variant, season: item })))
+  const groupOrder = ['bau', 'calendarShift']
+  const mobileRows = variants.flatMap((variant) => (scope === 'annual' ? [null] : seasons).map((season) => ({ variant, season })))
+    .sort((left, right) => {
+      const leftGroup = scenario1FacetsForVariant(left.variant.variantId).groupId
+      const rightGroup = scenario1FacetsForVariant(right.variant.variantId).groupId
+      const leftOrder = groupOrder.indexOf(leftGroup)
+      const rightOrder = groupOrder.indexOf(rightGroup)
+      return (leftOrder < 0 ? groupOrder.length : leftOrder) - (rightOrder < 0 ? groupOrder.length : rightOrder)
+    })
   const rowsByScenarioGroup = new Map<string, { groupId: string; rows: typeof rows }>()
   rows.forEach((row) => {
     const { groupId } = scenario1FacetsForVariant(row.variant.variantId)
@@ -66,7 +75,6 @@ export default function Scenario1DataPage({ language }: { language: Language }) 
     group.rows.push(row)
     rowsByScenarioGroup.set(groupKey, group)
   })
-  const groupOrder = ['bau', 'calendarShift']
   const scenarioGroups = [...rowsByScenarioGroup].sort(([, left], [, right]) => {
     const leftOrder = groupOrder.indexOf(left.groupId)
     const rightOrder = groupOrder.indexOf(right.groupId)
@@ -94,7 +102,7 @@ export default function Scenario1DataPage({ language }: { language: Language }) 
   return <div className="economics-page page-shell" id="scenario-1-data-overview">
     <section className="intro" aria-labelledby="scenario1-overview-title">
       <h1 id="scenario1-overview-title">{t.informationTitle}</h1>
-      <p className="page-description">{t.description} · {years[0] ?? ''}–{years.at(-1) ?? ''}</p>
+      <p className="page-description">{t.description}</p>
     </section>
     <div className="analysis-view-switch" role="group" aria-label={t.analysisScope}>
       <h2 className="filter-group-title">{t.analysisScope}</h2>
@@ -157,6 +165,25 @@ export default function Scenario1DataPage({ language }: { language: Language }) 
         </table>
       </div></div>
       <div className="economic-income-legend" role="group" aria-label={t.comparisonLegend}><strong>{t.changeFromReference}</strong><span><i className="economic-legend-swatch above" aria-hidden="true" />{t.favorable}</span><span><i className="economic-legend-swatch below" aria-hidden="true" />{t.unfavorable}</span></div>
+      <section className="economic-cards" aria-label={t.tableCaption}>{mobileRows.map(({ variant, season }) => {
+        const facets = scenario1FacetsForVariant(variant.variantId)
+        const baselineVariant = referenceFor(variant)
+        const periodLabel = scope === 'annual'
+          ? `${t.annualAverage} ${years[0] ?? ''}–${years.at(-1) ?? ''}`
+          : modelSeasonsMapText.cropSeason(season!, language)
+        return <article className="economic-card" key={`${variant.variantId}-${season ?? 'annual'}`}>
+          <header><h2><span>{scenarioGroupLabel(facets.groupId)}</span>{scope === 'season' && <span>{periodLabel}</span>}</h2><p className="economic-card-period">{scope === 'annual' ? periodLabel : t.averageFullPeriod}</p></header>
+          <dl className="economic-card-facets"><div><dt>{t.weatherConditionHeader}</dt><dd>{weatherConditionLabel(facets.weatherId)}</dd></div></dl>
+          <dl className="economic-card-values">{metrics.map((metric) => {
+            const current = season === null ? valueFor(variant, metric) : analysisMean(analysisRecords(variant, season), metric)
+            const baseline = baselineVariant ? season === null ? valueFor(baselineVariant, metric) : analysisMean(analysisRecords(baselineVariant, season!), metric) : null
+            const change = compareMetric(current, baseline, metric, language, unit(metric))
+            const above = current !== null && baseline !== null && current !== baseline && (current > baseline) === !['cost', 'labor', 'water', 'fertilizer', 'pesticides', 'methane', 'intensity'].includes(metric)
+            const tone = current === null || baseline === null || current === baseline ? '' : above ? 'above' : 'below'
+            return <div className={metric === 'income' ? 'economic-card-income' : undefined} key={metric}><dt>{seasonalLabel(metric, language)}</dt><dd><strong>{format(current, metric)}</strong><span>{unit(metric)}</span>{baselineVariant && facets.groupId !== 'bau' && <small className={`economic-comparison-change${tone ? ` ${tone}` : ''}`}>({change})</small>}</dd></div>
+          })}</dl>
+        </article>
+      })}</section>
       <p className="scenario1-data-note">{scope === 'season' && `${t.seasonAverageNote} `}{t.averageScopeNote} {t.roiNote}</p>
     </>}
   </div>

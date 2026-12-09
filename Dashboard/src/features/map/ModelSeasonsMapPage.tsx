@@ -6,11 +6,10 @@ import { incomeMapColors, mapColors } from './mapData'
 import PlotMap from './PlotMap'
 import { mapText } from './mapText'
 import { modelSeasonsMapText } from './modelSeasonsMapText'
-import { modelSeasonsProvinceInfo, plotValueBreaks, provinceMeasure } from './modelSeasonsMapData'
+import { modelSeasonsProvinceInfo, plotValueBreaks } from './modelSeasonsMapData'
 import type { ModelSeasonsMapManifest, ModelSeasonsPlotData, ModelSeasonsProvince, ModelSeasonsScenario } from './modelSeasonsMapData'
 import { scenario1FacetsForVariant, type Scenario1WeatherId } from './scenario1ConfigurationFacets'
 import { scenario1DataText } from './scenario1DataText'
-import { formatQuantity } from '../../utils/formatQuantity'
 import '../../styles/chart-info.css'
 import '../../styles/map.css'
 
@@ -59,11 +58,9 @@ export default function ModelSeasonsMapPage({ language, scenarioId }: { language
   }, [boundaries.data, selectedProvince])
   const currency = useMapFile<MapCurrency>('currency.json')
   const selectedYear = variant ? Math.min(Math.max(year, variant.yearStart), variant.yearEnd) : year
-  const value = variant ? provinceMeasure(variant, selectedYear, season, metric) : { value: null, count: 0 }
   const currencyCode = language === 'vi' ? 'VND' : 'USD'
   const conversionRate = currency.data?.vndPerUsd ?? 0
   const displayFactor = metric === 'income' && currencyCode === 'VND' ? conversionRate : 1
-  const displayValue = value.value === null ? null : value.value * displayFactor
   const rawBreaks = useMemo(() => plotValueBreaks(plotData.data, metric), [plotData.data, metric])
   const breaks = displayFactor === 1 ? rawBreaks : rawBreaks.map((breakValue) => breakValue * displayFactor)
   const colors = metric === 'income' ? incomeMapColors : mapColors
@@ -77,7 +74,6 @@ export default function ModelSeasonsMapPage({ language, scenarioId }: { language
   const maxYear = variant?.yearEnd ?? 2029
   const isPlaying = playing && selectedYear < maxYear
   const unit = metric === 'yield' ? t.yieldUnit : t.incomeUnit
-  const number = new Intl.NumberFormat(language, { maximumFractionDigits: 2 })
   const legendNumber = metric === 'income' && currencyCode === 'VND'
     ? new Intl.NumberFormat(language, { notation: 'compact', maximumFractionDigits: 1 })
     : new Intl.NumberFormat(language, { maximumFractionDigits: language === 'vi' ? 0 : 2 })
@@ -190,11 +186,9 @@ export default function ModelSeasonsMapPage({ language, scenarioId }: { language
           <div className="map-legend" aria-label={`${t.legendTitle} ${t[metric]} (${unit})`}>
             <div className="map-legend-title"><strong>{t.legendTitle}</strong><span><strong>{copy.plotValue}</strong> · {provinceName} · {t[metric]} ({unit})</span></div>
             <div className="map-legend-steps">{colors.map((color, index) => <div key={color}><span style={{ background: color }} /><small title={breaks.length ? `${formatValue(breaks[index])} – ${formatValue(breaks[index + 1])}` : undefined}>{breaks.length === 6 ? `${formatValue(breaks[index])} – ${formatValue(breaks[index + 1])}` : '-'}</small></div>)}</div>
-            <p aria-live="polite">{displayValue === null ? copy.empty : `${copy.mean}: ${formatQuantity(number.format(displayValue), unit)} · ${formatQuantity(number.format(value.count), copy.observations)}`}</p>
             <p>{copy.legendNote}</p>
           </div>
           <p className="map-interaction-help" id="map-interaction-help">{copy.instructions}</p>
-          <p className="map-static-note">{copy.seasonMapping} {copy.aggregation} {copy.source}</p>
         </div>
       </div>
     </section>

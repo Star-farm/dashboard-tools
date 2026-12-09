@@ -7,7 +7,7 @@ import type { ResourcePage } from '../features/resources/resourceRoutes'
 import { environmentPageForHash } from '../features/environment/environmentRoutes'
 import type { EnvironmentPage } from '../features/environment/environmentRoutes'
 
-export type Page = 'home' | 'map' | 'soilMap' | 'modelScenario1Map' | 'modelScenario2Map' | 'modelScenario3Map' | 'modelScenario4Map' | 'scenario1Data' | 'scenario1Information' | 'scenario1Comparison' | 'glossary' | 'future' | 'scenario' | 'notFound' | 'economics' | 'economicComparison' | 'bau3Comparison' | 'bau2Comparison' | 'baussComparison' | 'bau3Farming' | 'bau2Farming' | 'baussFarming' | 'oneMhaFarming' | ResourcePage | EnvironmentPage
+export type Page = 'home' | 'map' | 'soilMap' | 'modelScenario1Map' | 'modelScenario2Map' | 'modelScenario3Map' | 'modelScenario4Map' | 'scenario1Data' | 'scenario1Information' | 'scenario1Comparison' | 'scenario2Data' | 'scenario2Information' | 'scenario2Comparison' | 'glossary' | 'future' | 'scenario' | 'notFound' | 'economics' | 'economicComparison' | 'bau3Comparison' | 'bau2Comparison' | 'baussComparison' | 'bau3Farming' | 'bau2Farming' | 'baussFarming' | 'oneMhaFarming' | ResourcePage | EnvironmentPage
 
 function pageForHash(hash: string, previous: Page = 'home'): Page {
   hash = hash.split('?')[0]
@@ -21,6 +21,9 @@ function pageForHash(hash: string, previous: Page = 'home'): Page {
   if (hash === '#scenario-1-data') return 'scenario1Data'
   if (hash === '#scenario-1-data-overview') return 'scenario1Information'
   if (hash === '#scenario-1-data-comparison') return 'scenario1Comparison'
+  if (hash === '#scenario-2-data') return 'scenario2Data'
+  if (hash === '#scenario-2-data-overview') return 'scenario2Information'
+  if (hash === '#scenario-2-data-comparison') return 'scenario2Comparison'
   const exploreSection = exploreRouteForHash(hash)
   if (exploreSection) {
     const routes = {

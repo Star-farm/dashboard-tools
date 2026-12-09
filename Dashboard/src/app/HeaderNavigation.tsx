@@ -44,12 +44,12 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
   onTopicOpen?: () => void
 }) {
   const t = translations[language]
-  const [openTopic, setOpenTopic] = useState<Topic | 'map' | 'scenario1Data' | 'scenario2Data' | null>(null)
+  const [openTopic, setOpenTopic] = useState<Topic | 'map' | 'scenario1Data' | 'scenario2Data' | 'scenario3Data' | 'scenario4Data' | null>(null)
   const [openBranch, setOpenBranch] = useState<Branch | null>(null)
   const navigationRef = useRef<HTMLElement>(null)
   const focusTimer = useRef<number | undefined>(undefined)
 
-  function open(topic: Topic | 'map' | 'scenario1Data' | 'scenario2Data') {
+  function open(topic: Topic | 'map' | 'scenario1Data' | 'scenario2Data' | 'scenario3Data' | 'scenario4Data') {
     setOpenTopic(topic)
     setOpenBranch(null)
     onTopicOpen?.()
@@ -246,12 +246,12 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
   }
 
   function renderScenario2DataPanel() {
-    return <div className="topic-dropdown topic-dropdown-scenario1-data" id="topic-scenario2Data-panel"><ul className="topic-panel" aria-label={t.navScenario2Data}>
+    return <div className="topic-dropdown topic-dropdown-scenario1-data" id="topic-scenario2Data-panel"><ul className="topic-panel" aria-label={t.navScenario2}>
       <li className="topic-branch" onMouseEnter={mobile ? undefined : () => setOpenBranch('overview')}>
         <div className="topic-branch-row"><button className="topic-menu-button topic-branch-link topic-branch-toggle" type="button" id="topic-scenario2Data-overview-trigger" data-branch="overview" title={`${language === 'vi' ? 'Mở menu con' : 'Open submenu'}: ${t.menuOverview}`} aria-expanded={openBranch === 'overview'} aria-controls="topic-scenario2Data-overview-panel" onClick={() => setOpenBranch(mobile && openBranch === 'overview' ? null : 'overview')}>
           {t.menuOverview}<span className={`topic-chevron ${mobile ? 'down' : 'right'}`} aria-hidden="true">{mobile ? null : '>'}</span>
         </button></div>
-        {openBranch === 'overview' && <div className="topic-flyout" id="topic-scenario2Data-overview-panel"><ul className="topic-panel" aria-label={`${t.navScenario2Data} · ${t.menuOverview}`}>
+        {openBranch === 'overview' && <div className="topic-flyout" id="topic-scenario2Data-overview-panel"><ul className="topic-panel" aria-label={`${t.navScenario2} · ${t.menuOverview}`}>
           <li><a className="topic-menu-button topic-leaf" href="#scenario-2-data-overview" aria-current={page === 'scenario2Information' || page === 'scenario2Data' ? 'page' : undefined} onClick={navigate}>{t.menuInformation}</a></li>
           <li><a className="topic-menu-button topic-leaf" href="#scenario-2-data-comparison" aria-current={page === 'scenario2Comparison' ? 'page' : undefined} onClick={navigate}>{t.menuComparisonTable}</a></li>
         </ul></div>}
@@ -260,10 +260,42 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
     </ul></div>
   }
 
+  function renderScenario3DataPanel() {
+    return <div className="topic-dropdown topic-dropdown-scenario1-data" id="topic-scenario3Data-panel"><ul className="topic-panel" aria-label={t.navScenario3}>
+      <li className="topic-branch" onMouseEnter={mobile ? undefined : () => setOpenBranch('overview')}>
+        <div className="topic-branch-row"><button className="topic-menu-button topic-branch-link topic-branch-toggle" type="button" id="topic-scenario3Data-overview-trigger" data-branch="overview" title={`${language === 'vi' ? 'Mở menu con' : 'Open submenu'}: ${t.menuOverview}`} aria-expanded={openBranch === 'overview'} aria-controls="topic-scenario3Data-overview-panel" onClick={() => setOpenBranch(mobile && openBranch === 'overview' ? null : 'overview')}>
+          {t.menuOverview}<span className={`topic-chevron ${mobile ? 'down' : 'right'}`} aria-hidden="true">{mobile ? null : '>'}</span>
+        </button></div>
+        {openBranch === 'overview' && <div className="topic-flyout" id="topic-scenario3Data-overview-panel"><ul className="topic-panel" aria-label={`${t.navScenario3} · ${t.menuOverview}`}>
+          <li><a className="topic-menu-button topic-leaf" href="#scenario-3-data-overview" aria-current={page === 'scenario3Information' || page === 'scenario3Data' ? 'page' : undefined} onClick={navigate}>{t.menuInformation}</a></li>
+          <li><a className="topic-menu-button topic-leaf" href="#scenario-3-data-comparison" aria-current={page === 'scenario3Comparison' ? 'page' : undefined} onClick={navigate}>{t.menuComparisonTable}</a></li>
+        </ul></div>}
+      </li>
+      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#map-scenario-3" aria-current={page === 'modelScenario3Map' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Bản đồ' : 'Map'}</a></li>
+    </ul></div>
+  }
+
+  function renderScenario4DataPanel() {
+    return <div className="topic-dropdown topic-dropdown-scenario1-data" id="topic-scenario4Data-panel"><ul className="topic-panel" aria-label={t.navScenario4}>
+      <li className="topic-branch" onMouseEnter={mobile ? undefined : () => setOpenBranch('overview')}>
+        <div className="topic-branch-row"><button className="topic-menu-button topic-branch-link topic-branch-toggle" type="button" id="topic-scenario4Data-overview-trigger" data-branch="overview" title={`${language === 'vi' ? 'Mở menu con' : 'Open submenu'}: ${t.menuOverview}`} aria-expanded={openBranch === 'overview'} aria-controls="topic-scenario4Data-overview-panel" onClick={() => setOpenBranch(mobile && openBranch === 'overview' ? null : 'overview')}>
+          {t.menuOverview}<span className={`topic-chevron ${mobile ? 'down' : 'right'}`} aria-hidden="true">{mobile ? null : '>'}</span>
+        </button></div>
+        {openBranch === 'overview' && <div className="topic-flyout" id="topic-scenario4Data-overview-panel"><ul className="topic-panel" aria-label={`${t.navScenario4} · ${t.menuOverview}`}>
+          <li><a className="topic-menu-button topic-leaf" href="#scenario-4-data-overview" aria-current={page === 'scenario4Information' || page === 'scenario4Data' ? 'page' : undefined} onClick={navigate}>{t.menuInformation}</a></li>
+          <li><a className="topic-menu-button topic-leaf" href="#scenario-4-data-comparison" aria-current={page === 'scenario4Comparison' ? 'page' : undefined} onClick={navigate}>{t.menuComparisonTable}</a></li>
+        </ul></div>}
+      </li>
+      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#map-scenario-4" aria-current={page === 'modelScenario4Map' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Bản đồ' : 'Map'}</a></li>
+    </ul></div>
+  }
+
   const activeTopic = topics.find((topic) => topic.id === openTopic)
   const currentTopic: Topic | undefined = page.startsWith('environment') ? 'sustainability' : page.startsWith('resource') ? 'resources' : ['economics', 'economicComparison', 'bau3Comparison', 'bau2Comparison', 'baussComparison', 'bau3Farming', 'bau2Farming', 'baussFarming', 'oneMhaFarming'].includes(page) ? 'economics' : undefined
   const scenario1DataCurrent = ['scenario1Data', 'scenario1Information', 'scenario1Comparison', 'modelScenario1Map'].includes(page)
   const scenario2DataCurrent = ['scenario2Data', 'scenario2Information', 'scenario2Comparison', 'modelScenario2Map'].includes(page)
+  const scenario3DataCurrent = ['scenario3Data', 'scenario3Information', 'scenario3Comparison', 'modelScenario3Map'].includes(page)
+  const scenario4DataCurrent = ['scenario4Data', 'scenario4Information', 'scenario4Comparison', 'modelScenario4Map'].includes(page)
 
   return (
     <nav className={`top-navigation${mobile ? ' mobile-navigation' : ''}`} aria-label={t.mainNavigation} ref={navigationRef} onKeyDown={handleKeys} onMouseLeave={mobile ? undefined : close}>
@@ -286,9 +318,29 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
               event.preventDefault(); event.stopPropagation(); open('scenario2Data'); focusFirst('topic-scenario2Data-panel', event.key === 'ArrowUp')
             }
           }}>
-            <button className="topic-trigger topic-link" id="topic-scenario2Data-trigger" type="button" aria-current={scenario2DataCurrent ? 'location' : undefined} aria-expanded={openTopic === 'scenario2Data'} aria-controls="topic-scenario2Data-panel" onClick={() => mobile && openTopic === 'scenario2Data' ? close() : open('scenario2Data')}>{t.navScenario2Data}<span className="topic-chevron down" aria-hidden="true" /></button>
+            <button className="topic-trigger topic-link" id="topic-scenario2Data-trigger" type="button" aria-current={scenario2DataCurrent ? 'location' : undefined} aria-expanded={openTopic === 'scenario2Data'} aria-controls="topic-scenario2Data-panel" onClick={() => mobile && openTopic === 'scenario2Data' ? close() : open('scenario2Data')}>{t.navScenario2}<span className="topic-chevron down" aria-hidden="true" /></button>
           </div>
           {mobile && openTopic === 'scenario2Data' && renderScenario2DataPanel()}
+        </li>
+        <li className="topic-item" onMouseEnter={mobile ? undefined : () => open('scenario3Data')}>
+          <div className="topic-control" data-current={scenario3DataCurrent} onKeyDown={(event) => {
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+              event.preventDefault(); event.stopPropagation(); open('scenario3Data'); focusFirst('topic-scenario3Data-panel', event.key === 'ArrowUp')
+            }
+          }}>
+            <button className="topic-trigger topic-link" id="topic-scenario3Data-trigger" type="button" aria-current={scenario3DataCurrent ? 'location' : undefined} aria-expanded={openTopic === 'scenario3Data'} aria-controls="topic-scenario3Data-panel" onClick={() => mobile && openTopic === 'scenario3Data' ? close() : open('scenario3Data')}>{t.navScenario3}<span className="topic-chevron down" aria-hidden="true" /></button>
+          </div>
+          {mobile && openTopic === 'scenario3Data' && renderScenario3DataPanel()}
+        </li>
+        <li className="topic-item" onMouseEnter={mobile ? undefined : () => open('scenario4Data')}>
+          <div className="topic-control" data-current={scenario4DataCurrent} onKeyDown={(event) => {
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+              event.preventDefault(); event.stopPropagation(); open('scenario4Data'); focusFirst('topic-scenario4Data-panel', event.key === 'ArrowUp')
+            }
+          }}>
+            <button className="topic-trigger topic-link" id="topic-scenario4Data-trigger" type="button" aria-current={scenario4DataCurrent ? 'location' : undefined} aria-expanded={openTopic === 'scenario4Data'} aria-controls="topic-scenario4Data-panel" onClick={() => mobile && openTopic === 'scenario4Data' ? close() : open('scenario4Data')}>{t.navScenario4}<span className="topic-chevron down" aria-hidden="true" /></button>
+          </div>
+          {mobile && openTopic === 'scenario4Data' && renderScenario4DataPanel()}
         </li>
         <li className="topic-item" onMouseEnter={mobile ? undefined : () => open('map')}>
           <div className="topic-control" data-current={mapCurrent} onKeyDown={(event) => {
@@ -323,6 +375,8 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
       {!mobile && openTopic === 'map' && renderMapPanel()}
       {!mobile && openTopic === 'scenario1Data' && renderScenario1DataPanel()}
       {!mobile && openTopic === 'scenario2Data' && renderScenario2DataPanel()}
+      {!mobile && openTopic === 'scenario3Data' && renderScenario3DataPanel()}
+      {!mobile && openTopic === 'scenario4Data' && renderScenario4DataPanel()}
     </nav>
   )
 }

@@ -1,3 +1,14 @@
 .scenario2-data-overview-table .economic-metric-display { min-width: 0; white-space: normal; }
 .scenario2-data-overview-table .economic-metric-display > * { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .scenario2-data-overview-table .economic-comparison-change { text-align: right; }
+.economics-page .scenario2-data-overview-table col.scenario2-configuration-column { width: 245px; }
+#scenario-2-data-overview .scenario2-data-overview-table .scenario2-configuration-header { position: sticky; left: 0; z-index: 6; box-shadow: 1px 0 0 #ffffff30; }
+#scenario-2-data-overview .scenario2-data-overview-table thead tr:last-child > th,
+#scenario-2-data-overview .scenario2-data-overview-table tbody tr:not(.economic-group-heading):not(.economic-baseline-label) > :nth-child(2) { position: static; left: auto; z-index: auto; }
+#scenario-2-data-overview .scenario2-data-overview-table tbody tr:not(.economic-group-heading):not(.economic-baseline-label) > :first-child { box-shadow: 1px 0 0 #cbd7c3; }
+#scenario-2-data-overview .scenario2-data-overview-table.scenario1-season-table thead tr:last-child > th:first-child { position: sticky; left: 0; z-index: 5; background: #eaf0e2; box-shadow: 1px 0 0 #cbd7c3; }
+.scenario2-annual-tick-mobile { display: none; }
+@media (max-width: 767px) {
+  .scenario2-annual-tick-desktop { display: none; }
+  .scenario2-annual-tick-mobile { display: inline; }
+}

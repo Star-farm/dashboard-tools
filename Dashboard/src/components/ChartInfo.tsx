@@ -27,6 +27,7 @@ export default function ChartInfo({
   label,
   payload,
   yearLabel,
+  hideEntryName = false,
   format,
   unit,
   language,
@@ -35,6 +36,7 @@ export default function ChartInfo({
   label?: unknown
   payload?: readonly TooltipEntry[]
   yearLabel?: string
+  hideEntryName?: boolean
   format: (value: number) => string
   unit?: string
   language?: Language
@@ -91,14 +93,14 @@ export default function ChartInfo({
 
           return (
             <div key={`${String(entry.dataKey)}-${index}`}>
-              <dt>
+              <dt aria-label={hideEntryName ? String(name ?? '') : undefined}>
                 <span
                   className={`chart-info-swatch chart-info-swatch--${resourceMarker}`}
                   style={{ backgroundColor: color }}
                   data-marker={resourceMarker}
                   aria-hidden="true"
                 />
-                {!labelIsSameAsName && <span><span className="chart-tooltip-desktop-label">{language ? <ScenarioAbbreviations text={String(name ?? '')} language={language} /> : name}</span><span className="chart-tooltip-mobile-label">{compactName}</span></span>}
+                {!hideEntryName && !labelIsSameAsName && <span><span className="chart-tooltip-desktop-label">{language ? <ScenarioAbbreviations text={String(name ?? '')} language={language} /> : name}</span><span className="chart-tooltip-mobile-label">{compactName}</span></span>}
               </dt>
 
               <dd>

@@ -8,12 +8,14 @@ import mobile1280 from '../../assets/hero/mobile-1280.webp'
 import aboutIllustration from '../../assets/lotus-harvest.webp'
 import scenario1Illustration from '../../assets/farmer-3.webp'
 import scenario2Illustration from '../../assets/drone-control.webp'
+import scenario3Illustration from '../../assets/tom-om-lua.png'
 import { translations } from '../../i18n'
 import type { Language } from '../../i18n'
 import { navigationTopics } from '../../app/navigationTopics'
 import { modelSeasonsMapText } from '../map/modelSeasonsMapText'
 import { scenario1DataText } from '../map/scenario1DataText'
 import { scenario2DataText } from '../map/scenario2DataText'
+import { scenario3DataText } from '../map/scenario3DataText'
 
 export default function HomePage({ language }: { language: Language }) {
   const t = translations[language]
@@ -92,6 +94,20 @@ export default function HomePage({ language }: { language: Language }) {
           </div>
         </div>
         <img className="home-scenario2-illustration" src={scenario2Illustration} alt="" loading="lazy" decoding="async" />
+      </section>
+
+      <section className="home-scenario3-data" id="home-scenario3-data" aria-labelledby="home-scenario3-data-title">
+        <div className="home-scenario3-data-inner content-width">
+          <p className="eyebrow">{t.scenarioCtaEyebrow}</p>
+          <h2 id="home-scenario3-data-title">{language === 'vi' ? 'Kịch bản 3: ' : 'Scenario 3: '}{modelSeasonsMapText.scenario('scenario-3', language)}</h2>
+          <p>{scenario3DataText(language).description}</p>
+          <div className="home-scenario3-actions">
+            <a href="#scenario-3-data-overview">{language === 'vi' ? 'Bảng thông tin' : 'Information table'}<span aria-hidden="true">{'>'}</span></a>
+            <a href="#scenario-3-data-comparison">{language === 'vi' ? 'Bảng so sánh' : 'Comparison table'}<span aria-hidden="true">{'>'}</span></a>
+            <a href="#map-scenario-3">{language === 'vi' ? 'Bản đồ' : 'Map'}<span aria-hidden="true">{'>'}</span></a>
+          </div>
+        </div>
+        <img className="home-scenario3-illustration" src={scenario3Illustration} alt="" loading="lazy" decoding="async" />
       </section>
 
       <section className="home-explore content-width" id="home-explore" aria-label={t.homeExplore}>

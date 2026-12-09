@@ -3,6 +3,7 @@ import { useMapFile } from './useMapFile'
 import type { MapCurrency } from './mapTypes'
 import type { Language } from '../../i18n'
 import { modelSeasonsMapText } from './modelSeasonsMapText'
+import { economicsText } from '../economics/economicsText'
 import type { ModelSeasonsAnalysisMetric, ModelSeasonsProvince, ModelSeasonsProvinceData } from './modelSeasonsMapData'
 import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
 import { scenario1DataText } from './scenario1DataText'
@@ -42,7 +43,7 @@ export default function Scenario1DataPage({ language }: { language: Language }) 
     return referenceVariants.find((candidate) => scenario1FacetsForVariant(candidate.variantId).weatherId === weatherId)
   }
   const metrics = categories.flatMap(({ metrics: items }) => items)
-  const scenarioColumnCount = scope === 'annual' ? 2 : 1
+  const scenarioColumnCount = 1
   const columnCount = metrics.length + scenarioColumnCount
   const loading = !anGiang.data || !dongThap.data || !vinhLong.data || !currency.data
   const error = anGiang.error || dongThap.error || vinhLong.error || currency.error
@@ -121,13 +122,13 @@ export default function Scenario1DataPage({ language }: { language: Language }) 
         <div className="scenario1-overview-caption">{tableCaption}</div>
         <table className={`economic-table economic-overview-table scenario1-overview-table${scope === 'season' ? ' scenario1-season-table' : ''}`}>
           <caption className="sr-only">{tableCaption}</caption>
-          <colgroup>{scope === 'annual' ? <><col className="scenario1-group-column" /><col className="scenario1-weather-column" /></> : <col className="scenario1-season-column" />}{metrics.map((metric) => <col key={metric} />)}</colgroup>
+          <colgroup>{scope === 'annual' ? <col className="scenario1-weather-column" /> : <col className="scenario1-season-column" />}{metrics.map((metric) => <col key={metric} />)}</colgroup>
           <thead>
             <tr className="economic-column-groups"><th scope="colgroup" colSpan={scenarioColumnCount}>{t.scenarioTableGroup}</th>{categories.map((group) => <th key={group.id} scope="colgroup" colSpan={group.metrics.length}>{categoryLabels[group.id](t)}</th>)}</tr>
-            <tr>{scope === 'annual' ? <><th scope="col">{t.scenarioGroupHeader}</th><th scope="col">{t.weatherConditionHeader}</th></> : <th scope="col">{t.cropSeasonHeader}</th>}{metrics.map((metric) => <th className="economic-numeric" scope="col" key={metric}><span>{seasonalLabel(metric, language)}</span><small>{unit(metric)}</small></th>)}</tr>
+            <tr>{scope === 'annual' ? <th scope="col">{t.weatherConditionHeader}</th> : <th scope="col">{t.cropSeasonHeader}</th>}{metrics.map((metric) => <th className="economic-numeric" scope="col" key={metric}><span>{seasonalLabel(metric, language)}</span><small>{unit(metric)}</small></th>)}</tr>
           </thead>
           {referenceVariants.length > 0 && <tbody className="economic-baseline"><tr className="economic-group-heading"><th scope="rowgroup" colSpan={columnCount}><button type="button" aria-expanded={!referenceCollapsed} onClick={() => toggleGroup('bau')}><span className="economic-pivot-group-title">{scenarioGroupLabel('bau')}</span></button></th></tr>
-            {!referenceCollapsed && (scope === 'annual' ? referenceVariants.map((variant) => <tr key={variant.variantId}><th scope="row">{scenarioGroupLabel('bau')}</th><td>{weatherConditionLabel(scenario1FacetsForVariant(variant.variantId).weatherId)}</td>{metrics.map((metric) => <td className="economic-numeric" key={metric}>{format(valueFor(variant, metric), metric)}</td>)}</tr>)
+            {!referenceCollapsed && (scope === 'annual' ? referenceVariants.map((variant) => <tr key={variant.variantId}><th scope="row">{weatherConditionLabel(scenario1FacetsForVariant(variant.variantId).weatherId)}</th>{metrics.map((metric) => <td className="economic-numeric" key={metric}>{format(valueFor(variant, metric), metric)}</td>)}</tr>)
               : referenceVariants.map((variant) => {
                 const weatherId = scenario1FacetsForVariant(variant.variantId).weatherId
                 return <Fragment key={variant.variantId}><tr className="scenario1-weather-subgroup"><th colSpan={columnCount}><span>{weatherConditionLabel(weatherId)}</span></th></tr>{seasons.map((season) => <tr key={`${variant.variantId}-${season}`}><th scope="row">{modelSeasonsMapText.cropSeason(season, language)}</th>{metrics.map((metric) => <td className="economic-numeric" key={metric}>{format(analysisMean(analysisRecords(variant, season), metric), metric)}</td>)}</tr>)}</Fragment>
@@ -147,8 +148,7 @@ export default function Scenario1DataPage({ language }: { language: Language }) 
             {!collapsed && [...rowsByWeather].map(([weatherId, weatherRows]) => <Fragment key={weatherId}>
             {scope === 'season' && <tr className="scenario1-weather-subgroup"><th colSpan={columnCount}><span>{weatherConditionLabel(weatherId)}</span></th></tr>}
             {weatherRows.map(({ variant, season: rowSeason }) => <tr key={`${variant.variantId}-${rowSeason ?? 'annual'}`}>
-              <th scope="row">{rowSeason === null ? scenarioGroupLabel(groupId) : modelSeasonsMapText.cropSeason(rowSeason, language)}</th>
-              {scope === 'annual' && <td>{weatherConditionLabel(scenario1FacetsForVariant(variant.variantId).weatherId)}</td>}
+              {scope === 'annual' ? <th scope="row">{weatherConditionLabel(scenario1FacetsForVariant(variant.variantId).weatherId)}</th> : <th scope="row">{modelSeasonsMapText.cropSeason(rowSeason!, language)}</th>}
               {metrics.map((metric) => {
                 const value = rowSeason === null ? valueFor(variant, metric) : analysisMean(analysisRecords(variant, rowSeason), metric)
                 const baselineVariant = referenceFor(variant)
@@ -184,7 +184,7 @@ export default function Scenario1DataPage({ language }: { language: Language }) 
           })}</dl>
         </article>
       })}</section>
-      <p className="scenario1-data-note">{scope === 'season' && `${t.seasonAverageNote} `}{t.averageScopeNote} {t.roiNote}</p>
+      <p className="scenario1-data-note">{scope === 'season' && `${t.averageAcrossYears} `}{t.aggregationNote} {economicsText[language].roiNote}</p>
     </>}
   </div>
 }

@@ -29,7 +29,7 @@ export default function Scenario2DataPage({ language }: { language: Language }) 
   const years = analysisYears(variants)
   const seasons = analysisSeasons(variants)
   const metrics = metricCategories.flatMap(({ metrics: items }) => items)
-  const columnCount = metrics.length + (scope === 'annual' ? 2 : 1)
+  const columnCount = metrics.length + 1
   const loading = !data.data || !currency.data
   const error = data.error || currency.error
   const retry = () => { data.retry(); currency.retry() }
@@ -70,10 +70,11 @@ export default function Scenario2DataPage({ language }: { language: Language }) 
         <div className="scenario1-overview-caption">{tableCaption}</div>
         <table className={`economic-table economic-overview-table scenario1-overview-table scenario2-data-overview-table${scope === 'season' ? ' scenario1-season-table' : ''}`}>
           <caption className="sr-only">{tableCaption}</caption>
-          <colgroup>{scope === 'annual' ? <><col className="scenario1-group-column" /><col className="scenario1-weather-column" /></> : <col className="scenario1-season-column" />}{metrics.map((metric) => <col key={metric} />)}</colgroup>
+          <colgroup>{scope === 'annual' ? <col className="scenario2-configuration-column" /> : <col className="scenario1-season-column" />}{metrics.map((metric) => <col key={metric} />)}</colgroup>
           <thead>
-            <tr className="economic-column-groups"><th scope="colgroup" colSpan={scope === 'annual' ? 2 : 1}>{t.scenarioTableGroup}</th>{metricCategories.map((group) => <th key={group.id} scope="colgroup" colSpan={group.metrics.length}>{group.id === 'economy' ? t.economyCategory : group.id === 'resources' ? t.resourcesCategory : t.environmentCategory}</th>)}</tr>
-            <tr>{scope === 'annual' ? <><th scope="col">{t.scenarioGroupHeader}</th><th scope="col">{t.weatherConditionHeader}</th></> : <th scope="col">{t.cropSeasonHeader}</th>}{metrics.map((metric) => <th className="economic-numeric" scope="col" key={metric}><span>{seasonalLabel(metric, language)}</span><small>{unit(metric)}</small></th>)}</tr>
+            <tr className="economic-column-groups"><th className="scenario2-configuration-header" scope={scope === 'season' ? 'colgroup' : 'col'} colSpan={scope === 'season' ? 1 : undefined} rowSpan={scope === 'annual' ? 2 : undefined}>{t.scenarioTableGroup}</th>{metricCategories.map((group) => <th key={group.id} scope="colgroup" colSpan={group.metrics.length}>{group.id === 'economy' ? t.economyCategory : group.id === 'resources' ? t.resourcesCategory : t.environmentCategory}</th>)}</tr>
+            {scope === 'season' && <tr><th scope="col">{t.cropSeasonHeader}</th>{metrics.map((metric) => <th className="economic-numeric" scope="col" key={metric}><span>{seasonalLabel(metric, language)}</span><small>{unit(metric)}</small></th>)}</tr>}
+            {scope === 'annual' && <tr>{metrics.map((metric) => <th className="economic-numeric" scope="col" key={metric}><span>{seasonalLabel(metric, language)}</span><small>{unit(metric)}</small></th>)}</tr>}
           </thead>
           {scenarioVariants.map((variant) => {
             const key = variant.variantId
@@ -84,7 +85,6 @@ export default function Scenario2DataPage({ language }: { language: Language }) 
               <tr className="economic-group-heading"><th scope="rowgroup" colSpan={columnCount}><button type="button" aria-expanded={!collapsed} onClick={() => toggleGroup(key)}><span className="economic-pivot-group-title">{scenarioLabel(key)}</span></button></th></tr>
               {!collapsed && rowSeasons.map((season) => <tr key={`${key}-${season ?? 'annual'}`}>
                 <th scope="row">{season === null ? scenarioLabel(key) : modelSeasonsMapText.cropSeason(season, language)}</th>
-                {scope === 'annual' && <td>{t.baselineWeatherCondition}</td>}
                 {metrics.map((metric) => {
                   const value = valueFor(variant, metric, season)
                   if (isBaseline || !baseline) return <td className="economic-numeric" key={metric}>{format(value, metric)}</td>

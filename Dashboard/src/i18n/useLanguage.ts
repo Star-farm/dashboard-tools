@@ -9,6 +9,8 @@ import { environmentText } from '../features/environment/environmentText'
 import { modelSeasonsMapText } from '../features/map/modelSeasonsMapText'
 import { scenario1DataText } from '../features/map/scenario1DataText'
 import { scenario2DataText } from '../features/map/scenario2DataText'
+import { scenario3DataText } from '../features/map/scenario3DataText'
+import { scenario4DataText } from '../features/map/scenario4DataText'
 
 export function useLanguage(page: Page = 'glossary') {
   const [language, setLanguage] = useState(getInitialLanguage)
@@ -43,6 +45,12 @@ export function useLanguage(page: Page = 'glossary') {
       scenario1Information: `${scenario1DataText(language).informationTitle} | STAR FARM`,
       scenario1Comparison: `${scenario1DataText(language).comparisonTitle} | STAR FARM`,
       scenario2Data: `${t.navScenario2Data} | STAR FARM`,
+      scenario3Data: `${t.navScenario3Data} | STAR FARM`,
+      scenario3Information: `${scenario3DataText(language).informationTitle} | STAR FARM`,
+      scenario3Comparison: `${scenario3DataText(language).comparisonTitle} | STAR FARM`,
+      scenario4Data: `${t.navScenario4Data} | STAR FARM`,
+      scenario4Information: `${scenario4DataText(language).informationTitle} | STAR FARM`,
+      scenario4Comparison: `${scenario4DataText(language).comparisonTitle} | STAR FARM`,
       scenario2Information: `${scenario2DataText(language).informationTitle} | STAR FARM`,
       scenario2Comparison: `${scenario2DataText(language).comparisonTitle} | STAR FARM`,
       soilMap: language === 'vi' ? 'Bản đồ đất và ngập | STAR FARM' : 'Soil and flooding map | STAR FARM',
@@ -60,6 +68,12 @@ export function useLanguage(page: Page = 'glossary') {
       scenario2Data: scenario2DataText(language).description,
       scenario2Information: scenario2DataText(language).description,
       scenario2Comparison: scenario2DataText(language).description,
+      scenario3Data: scenario3DataText(language).description,
+      scenario3Information: scenario3DataText(language).description,
+      scenario3Comparison: scenario3DataText(language).description,
+      scenario4Data: scenario4DataText(language).description,
+      scenario4Information: scenario4DataText(language).description,
+      scenario4Comparison: scenario4DataText(language).description,
       soilMap: language === 'vi' ? 'Xem thông tin đất, độ sâu ngập và sử dụng đất trên ranh giới vùng canh tác.' : 'View soil, flood depth and land use on farming area boundaries.',
       map: language === 'vi' ? 'Bản đồ năng suất và thu nhập theo mùa vụ tại 992 vùng canh tác mô phỏng ở Đồng Tháp.' : 'Explore yield and income by crop season across 992 simulated farming areas in Dong Thap.',
       home: t.homePageDescription, future: t.futurePageDescription, scenario: t.scenarioPageDescription,

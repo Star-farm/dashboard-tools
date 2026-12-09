@@ -7,7 +7,7 @@ import type { ResourcePage } from '../features/resources/resourceRoutes'
 import { environmentPageForHash } from '../features/environment/environmentRoutes'
 import type { EnvironmentPage } from '../features/environment/environmentRoutes'
 
-export type Page = 'home' | 'map' | 'soilMap' | 'modelScenario1Map' | 'modelScenario2Map' | 'modelScenario3Map' | 'modelScenario4Map' | 'scenario1Data' | 'scenario1Information' | 'scenario1Comparison' | 'scenario2Data' | 'scenario2Information' | 'scenario2Comparison' | 'glossary' | 'future' | 'scenario' | 'notFound' | 'economics' | 'economicComparison' | 'bau3Comparison' | 'bau2Comparison' | 'baussComparison' | 'bau3Farming' | 'bau2Farming' | 'baussFarming' | 'oneMhaFarming' | ResourcePage | EnvironmentPage
+export type Page = 'home' | 'map' | 'soilMap' | 'modelScenario1Map' | 'modelScenario2Map' | 'modelScenario3Map' | 'modelScenario4Map' | 'scenario1Data' | 'scenario1Information' | 'scenario1Comparison' | 'scenario2Data' | 'scenario2Information' | 'scenario2Comparison' | 'scenario3Data' | 'scenario3Information' | 'scenario3Comparison' | 'scenario4Data' | 'scenario4Information' | 'scenario4Comparison' | 'glossary' | 'future' | 'scenario' | 'notFound' | 'economics' | 'economicComparison' | 'bau3Comparison' | 'bau2Comparison' | 'baussComparison' | 'bau3Farming' | 'bau2Farming' | 'baussFarming' | 'oneMhaFarming' | ResourcePage | EnvironmentPage
 
 function pageForHash(hash: string, previous: Page = 'home'): Page {
   hash = hash.split('?')[0]
@@ -24,6 +24,10 @@ function pageForHash(hash: string, previous: Page = 'home'): Page {
   if (hash === '#scenario-2-data') return 'scenario2Data'
   if (hash === '#scenario-2-data-overview') return 'scenario2Information'
   if (hash === '#scenario-2-data-comparison') return 'scenario2Comparison'
+  if (hash === '#scenario-3-data-overview' || hash === '#scenario-3-data') return 'scenario3Information'
+  if (hash === '#scenario-3-data-comparison') return 'scenario3Comparison'
+  if (hash === '#scenario-4-data' || hash === '#scenario-4-data-overview') return 'scenario4Information'
+  if (hash === '#scenario-4-data-comparison') return 'scenario4Comparison'
   const exploreSection = exploreRouteForHash(hash)
   if (exploreSection) {
     const routes = {

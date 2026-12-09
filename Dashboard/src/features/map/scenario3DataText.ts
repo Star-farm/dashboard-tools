@@ -1,0 +1,94 @@
+import type { Language } from '../../i18n'
+import { formatQuantity } from '../../utils/formatQuantity'
+import type { Scenario1AnalysisCategory } from './scenario1Analysis'
+import type { ModelSeasonsAnalysisMetric } from './modelSeasonsMapData'
+import type { Scenario3SystemId, Scenario3WeatherId } from './scenario3Configuration'
+
+type Scenario3SummaryMetric = {
+  label: string
+  metric: ModelSeasonsAnalysisMetric
+  value: number | null
+  baseline: number | null
+}
+
+type Scenario3SummaryComparison = {
+  label: string
+  metrics: Scenario3SummaryMetric[]
+}
+
+function comparisonSummary(language: Language, category: Scenario1AnalysisCategory, comparisons: Scenario3SummaryComparison[], context: string, baselineLabel: string) {
+  const number = new Intl.NumberFormat(language, { maximumFractionDigits: 1 })
+  const rateMetrics: ModelSeasonsAnalysisMetric[] = ['roi', 'margin', 'awd']
+  const formatPercent = (value: number) => formatQuantity(number.format(value), '%')
+  const describe = ({ label, metric, value, baseline }: Scenario3SummaryMetric) => {
+    if (value === null || baseline === null) return language === 'vi' ? label + ': chưa đủ dữ liệu so sánh' : label + ': insufficient comparison data'
+    const difference = value - baseline
+    if (Math.abs(difference) < 0.000001) return language === 'vi'
+      ? label + ': không đổi (' + (rateMetrics.includes(metric) ? formatQuantity(number.format(0), 'điểm %') : formatPercent(0)) + ')'
+      : label + ': unchanged (' + (rateMetrics.includes(metric) ? formatQuantity(number.format(0), 'pp') : formatPercent(0)) + ')'
+    const direction = language === 'vi' ? difference > 0 ? 'cao hơn' : 'thấp hơn' : difference > 0 ? 'higher' : 'lower'
+    if (baseline === 0 && !rateMetrics.includes(metric)) return language === 'vi'
+      ? label + ': ' + direction + ' ' + number.format(Math.abs(difference)) + ' (giá trị đối chiếu bằng 0)'
+      : label + ': ' + direction + ' by ' + number.format(Math.abs(difference)) + ' (reference value is zero)'
+    const amount = rateMetrics.includes(metric)
+      ? formatQuantity(number.format(Math.abs(difference)), language === 'vi' ? 'điểm %' : 'pp')
+      : formatPercent(Math.abs(difference / Math.abs(baseline) * 100))
+    return language === 'vi' ? label + ': ' + direction + ' ' + amount : label + ': ' + direction + ' by ' + amount
+  }
+  const categoryLabel = language === 'vi'
+    ? category === 'economy' ? 'kinh tế' : category === 'resources' ? 'tài nguyên' : 'môi trường'
+    : category
+  const descriptions = comparisons.map(({ label, metrics }) => {
+    const detail = metrics.map(describe).join('; ')
+    return language === 'vi'
+      ? label + ' so với ' + baselineLabel + '. Chênh lệch: ' + (detail || 'chưa có chỉ số')
+      : label + ' vs ' + baselineLabel + '. Deltas: ' + (detail || 'no indicators available')
+  })
+  const opening = language === 'vi'
+    ? context + ', nhận xét nhóm chỉ số ' + categoryLabel + ' khi so sánh từng phương án với ' + baselineLabel + '.'
+    : context + ', an assessment of ' + categoryLabel + ' indicators comparing each alternative with ' + baselineLabel + '.'
+  return opening + ' ' + descriptions.join(' ')
+}
+
+const copy = {
+  vi: {
+    informationTitle: 'Bảng thông tin Scenario 3', comparisonTitle: 'Bảng so sánh Scenario 3',
+    description: 'So sánh canh tác BAU hai vụ, lúa–tôm–dừa và lúa–tôm–khóm tại An Giang, Vĩnh Long trong điều kiện thời tiết cơ sở và cú sốc xâm nhập mặn.',
+    analysisScope: 'Phạm vi phân tích', annualAverage: 'Trung bình năm', bySeason: 'Theo từng vụ',
+    seasonView: 'Cách xem theo vụ', betweenSeasons: 'Giữa các vụ', acrossYears: 'Qua các năm', provinceScope: 'Phạm vi tỉnh', selectedYear: 'Năm mô phỏng',
+    filters: 'Bộ lọc điều kiện',
+    province: 'Tỉnh', weather: 'Điều kiện thời tiết', baseline: 'Thời tiết cơ sở', salineShock: 'Cú sốc xâm nhập mặn',
+    system: 'Hệ canh tác', bau: 'BAU hai vụ', ricePrawnCoconut: 'Lúa–tôm–dừa', riceShrimpPineapple: 'Lúa–tôm–khóm',
+    economyCategory: 'Kinh tế', resourcesCategory: 'Tài nguyên', environmentCategory: 'Môi trường',
+    metricCategory: 'Danh mục chỉ số', loading: 'Đang tải dữ liệu Scenario 3…', error: 'Không tải được dữ liệu Scenario 3.', retry: 'Thử lại', empty: 'Không có dữ liệu cho lựa chọn này.',
+    tableCaption: 'Các chỉ số Scenario 3 theo hệ canh tác', scenarioTableGroup: 'Hệ canh tác', scenarioGroupHeader: 'Hệ canh tác', cropSeasonHeader: 'Mùa vụ',
+    configurations: 'cấu hình', averageScopeNote: 'Giá trị là trung bình có trọng số theo số quan sát mô phỏng.',
+    comparisonTitleSuffix: 'so với BAU cùng điều kiện thời tiết', chartTitle: 'Kết quả mô phỏng theo hệ canh tác',
+    selectedSeason: 'Mùa vụ', comparisonLegend: 'Chú giải hệ canh tác',
+    summary: 'Nhận xét tổng hợp',
+    noComparison: 'Chưa đủ dữ liệu chung để tổng hợp so sánh trong phạm vi này.',
+    comparisonSummary: (category: Scenario1AnalysisCategory, comparisons: Scenario3SummaryComparison[], context: string, baselineLabel: string) => comparisonSummary('vi', category, comparisons, context, baselineLabel),
+  },
+  en: {
+    informationTitle: 'Scenario 3 information', comparisonTitle: 'Scenario 3 comparison',
+    description: 'Compare two-season BAU, rice–prawn–coconut, and rice–shrimp–pineapple farming in An Giang and Vinh Long under baseline weather and a saline intrusion shock.',
+    analysisScope: 'Analysis scope', annualAverage: 'Annual average', bySeason: 'By crop season',
+    seasonView: 'Season view', betweenSeasons: 'Between seasons', acrossYears: 'Across years', provinceScope: 'Province scope', selectedYear: 'Simulation year',
+    filters: 'Condition filters',
+    province: 'Province', weather: 'Weather condition', baseline: 'Baseline weather', salineShock: 'Saline intrusion shock',
+    system: 'Farming system', bau: 'Two-season BAU', ricePrawnCoconut: 'Rice–prawn–coconut', riceShrimpPineapple: 'Rice–shrimp–pineapple',
+    economyCategory: 'Economy', resourcesCategory: 'Resources', environmentCategory: 'Environment',
+    metricCategory: 'Indicator category', loading: 'Loading Scenario 3 data…', error: 'Scenario 3 data could not be loaded.', retry: 'Retry', empty: 'No data is available for this selection.',
+    tableCaption: 'Scenario 3 indicators by farming system', scenarioTableGroup: 'Farming system', scenarioGroupHeader: 'Farming system', cropSeasonHeader: 'Crop season',
+    configurations: 'configurations', averageScopeNote: 'Values are weighted means based on the number of simulation observations.',
+    comparisonTitleSuffix: 'compared with BAU under the same weather condition', chartTitle: 'Simulation results by farming system',
+    selectedSeason: 'Crop season', comparisonLegend: 'Farming system legend',
+    summary: 'Overall assessment',
+    noComparison: 'There is not enough shared data to summarize this comparison scope.',
+    comparisonSummary: (category: Scenario1AnalysisCategory, comparisons: Scenario3SummaryComparison[], context: string, baselineLabel: string) => comparisonSummary('en', category, comparisons, context, baselineLabel),
+  },
+} as const
+
+const systemLabels: Record<Scenario3SystemId, 'bau' | 'ricePrawnCoconut' | 'riceShrimpPineapple'> = { bau: 'bau', ricePrawnCoconut: 'ricePrawnCoconut', riceShrimpPineapple: 'riceShrimpPineapple' }
+const weatherLabels: Record<Scenario3WeatherId, 'baseline' | 'salineShock'> = { baseline: 'baseline', salineShock: 'salineShock' }
+export const scenario3DataText = (language: Language) => ({ ...copy[language], systemLabel: (id: Scenario3SystemId) => copy[language][systemLabels[id]], weatherLabel: (id: Scenario3WeatherId) => copy[language][weatherLabels[id]] })

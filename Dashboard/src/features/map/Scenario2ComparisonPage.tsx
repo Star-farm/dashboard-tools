@@ -12,12 +12,14 @@ import type { MapCurrency } from './mapTypes'
 import { modelSeasonsMapText } from './modelSeasonsMapText'
 import type { ModelSeasonsAnalysisMetric, ModelSeasonsProvinceData } from './modelSeasonsMapData'
 import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
+import { mobileScenarioLabel } from '../../components/mobileScenarioLabel'
 import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, preferredDirection, scenario1AnalysisCategories, summarizeScenario1Comparisons } from './scenario1Analysis'
 import { scenario2DataText } from './scenario2DataText'
 import { seasonalChartUnit, seasonalLabel } from '../economics/seasonalFormatting'
 import '../../styles/economic-comparison.css'
 import '../../styles/analysis-view.css'
 import '../../styles/scenario1-data.css'
+import '../../styles/scenario2-data.css'
 
 type Scope = 'annual' | 'season'
 type SeasonView = 'seasons' | 'trend'
@@ -171,7 +173,7 @@ export default function Scenario2ComparisonPage({ language }: { language: Langua
                 <Line dataKey="adaptationPlottedValue" name={t.adaptationScenarioGroup} stroke={scenarioColors.adaptation} strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} connectNulls={false} isAnimationActive={false} />
               </LineChart> : <BarChart data={chartData} accessibilityLayer margin={{ top: 28, right: 20, bottom: 24, left: 0 }} barCategoryGap="30%">
                 <CartesianGrid vertical={false} stroke="#b5c2aa" />
-                <XAxis dataKey="label" axisLine={{ stroke: '#819275' }} tickLine={false} tick={CHART_TICK} interval={0} height={48} />
+                <XAxis dataKey="label" axisLine={{ stroke: '#819275' }} tickLine={false} tick={scope === 'annual' ? (props) => <g transform={`translate(${props.x},${props.y})`}><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario2-annual-tick-desktop">{props.payload.value}</text><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario2-annual-tick-mobile">{mobileScenarioLabel(String(props.payload.value))}</text></g> : CHART_TICK} interval={0} height={48} />
                 <YAxis width={68} tickFormatter={(value) => plotNumber.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} />
                 <Tooltip isAnimationActive={false} cursor={{ fill: '#254f3d0a' }} content={(props) => <ChartInfo {...props} format={(value) => plotNumber.format(value)} unit={plotUnit(metric)} language={language} />} />
                 <Bar dataKey="bauPlottedValue" name={t.bauScenarioGroup} stackId={scope === 'annual' ? 'scenario' : undefined} fill={scenarioColors.bau} maxBarSize={84} radius={[4, 4, 0, 0]} isAnimationActive={false}>

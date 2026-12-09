@@ -323,10 +323,10 @@ const requireStickyEconomicGroupHeadings = {
 const requireFittingScenario1OverviewTable = {
   meta: {
     type: 'problem',
-    docs: { description: 'keep scenario 1 annual facets and grouped crop seasons readable without inherited sticky offsets' },
+    docs: { description: 'keep scenario 1 annual weather facets pinned and grouped crop seasons readable' },
     schema: [],
     messages: {
-      fitScenarioOverview: 'Keep .scenario1-overview-table at a 1700px minimum width, size its scenario group and weather columns to 245px and 155px, and reset the weather column to position: static and left: auto in both header and body.',
+      fitScenarioOverview: 'Keep .scenario1-overview-table at a 1700px minimum width, size its scenario group and weather columns to 245px and 155px, pin the annual weather column after the 245px scenario group, and reset the seasonal second column to position: static and left: auto in both header and body.',
       fitScenarioSeasons: 'Give .scenario1-season-table a 1500px minimum width and its single .scenario1-season-column a 200px width; render one crop-season column in seasonal mode and two scenario facets in annual mode.',
       groupScenarioSeasons: 'Group seasonal rows by both groupId and weatherId, render names with modelSeasonsMapText.cropSeason, and average analysisRecords without a year argument.',
     },
@@ -338,14 +338,16 @@ const requireFittingScenario1OverviewTable = {
     const weatherColumnRule = stylesheet.match(/\.economics-page\s+\.scenario1-overview-table\s+col\.scenario1-weather-column\s*\{([^}]*)\}/)?.[1] ?? ''
     const seasonTableRule = stylesheet.match(/\.economics-page\s+\.scenario1-overview-table\.scenario1-season-table\s*\{([^}]*)\}/)?.[1] ?? ''
     const seasonColumnRule = stylesheet.match(/\.economics-page\s+\.scenario1-overview-table\s+col\.scenario1-season-column\s*\{([^}]*)\}/)?.[1] ?? ''
-    const weatherColumnPositionRule = stylesheet.match(/\.economics-page\s+\.scenario1-overview-table\s+thead\s+tr:last-child\s*>\s*th:nth-child\(2\)\s*,\s*\.economics-page\s+\.scenario1-overview-table\s+tbody\s+tr:not\(\.economic-group-heading\):not\(\.economic-baseline-label\)\s*>\s*:nth-child\(2\)\s*\{([^}]*)\}/)?.[1] ?? ''
+    const annualTableRule = stylesheet.match(/\.economics-page\s+\.scenario1-overview-table:not\(\.scenario1-season-table\)\s*\{([^}]*)\}/)?.[1] ?? ''
+    const seasonColumnPositionRule = stylesheet.match(/\.economics-page\s+\.scenario1-overview-table\.scenario1-season-table\s+thead\s+tr:last-child\s*>\s*th:nth-child\(2\)\s*,\s*\.economics-page\s+\.scenario1-overview-table\.scenario1-season-table\s+tbody\s+tr:not\(\.economic-group-heading\):not\(\.economic-baseline-label\)\s*>\s*:nth-child\(2\)\s*\{([^}]*)\}/)?.[1] ?? ''
     const hasWideTable = /\bwidth:\s*max\(100%,\s*1700px\)\s*;/.test(tableRule)
       && /\bmin-width:\s*1700px\s*;/.test(tableRule)
       && /\btable-layout:\s*fixed\s*;/.test(tableRule)
     const hasFacetColumnWidths = /\bwidth:\s*245px\s*;/.test(groupColumnRule)
       && /\bwidth:\s*155px\s*;/.test(weatherColumnRule)
-    const hasStaticWeatherColumn = /\bposition:\s*static\s*;/.test(weatherColumnPositionRule)
-      && /\bleft:\s*auto\s*;/.test(weatherColumnPositionRule)
+    const hasPinnedAnnualWeatherColumn = /--economic-climate-column-width:\s*245px\s*;/.test(annualTableRule)
+    const hasStaticSeasonColumn = /\bposition:\s*static\s*;/.test(seasonColumnPositionRule)
+      && /\bleft:\s*auto\s*;/.test(seasonColumnPositionRule)
     const hasSeasonColumnWidths = /\bwidth:\s*max\(100%,\s*1500px\)\s*;/.test(seasonTableRule)
       && /\bmin-width:\s*1500px\s*;/.test(seasonTableRule)
       && /\bwidth:\s*200px\s*;/.test(seasonColumnRule)
@@ -370,7 +372,7 @@ const requireFittingScenario1OverviewTable = {
         }
       },
       'Program:exit'(node) {
-        if (!hasWideTable || !hasFacetColumnWidths || !hasStaticWeatherColumn) {
+        if (!hasWideTable || !hasFacetColumnWidths || !hasPinnedAnnualWeatherColumn || !hasStaticSeasonColumn) {
           context.report({ node, messageId: 'fitScenarioOverview' })
         }
         if (!hasSeasonColumnWidths || !hasScopeColumnCount) context.report({ node, messageId: 'fitScenarioSeasons' })

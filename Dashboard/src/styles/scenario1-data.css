@@ -16,12 +16,13 @@
 .scenario1-overview-region { overflow-x: auto; }
 .scenario1-overview-caption { position: sticky; left: 0; z-index: 4; display: flex; justify-content: center; box-sizing: border-box; width: 100%; padding: 8px; color: var(--forest); background: #fffefa; text-align: center; white-space: nowrap; }
 .economics-page .scenario1-overview-table { width: max(100%, 2000px); min-width: 2000px; table-layout: fixed; }
+.economics-page .scenario1-overview-table:not(.scenario1-season-table) { --economic-climate-column-width: 245px; }
 .economics-page .scenario1-overview-table col.scenario1-group-column { width: 245px; }
 .economics-page .scenario1-overview-table col.scenario1-weather-column { width: 155px; }
 .economics-page .scenario1-overview-table.scenario1-season-table { width: max(100%, 1900px); min-width: 1900px; }
 .economics-page .scenario1-overview-table col.scenario1-season-column { width: 200px; }
-.economics-page .scenario1-overview-table thead tr:last-child > th:nth-child(2),
-.economics-page .scenario1-overview-table tbody tr:not(.economic-group-heading):not(.economic-baseline-label) > :nth-child(2) { position: static; left: auto; z-index: auto; }
+.economics-page .scenario1-overview-table.scenario1-season-table thead tr:last-child > th:nth-child(2),
+.economics-page .scenario1-overview-table.scenario1-season-table tbody tr:not(.economic-group-heading):not(.economic-baseline-label) > :nth-child(2) { position: static; left: auto; z-index: auto; }
 .economics-page .scenario1-overview-table .economic-group-heading > th { padding: 8px; }
 .scenario1-overview-table .scenario1-baseline-label { position: sticky; left: 8px; z-index: 2; display: inline-block; }
 .scenario1-overview-table .economic-group-heading button > .economic-pivot-group-title { position: sticky; left: 16px; z-index: 3; flex-shrink: 0; white-space: nowrap; background: var(--economic-row-bg, #fffefa); }

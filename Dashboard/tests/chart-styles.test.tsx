@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { CONDITION_MARKERS, scenarioLineStyle } from '../src/components/chartStyles'
 import { render } from '@testing-library/react'
 import { ConditionLegend } from '../src/components/ConditionFilters'
-import { bau3Conditions } from '../src/features/economics/bau3Types'
+import { bau3Conditions } from '../src/shared/bau3Types'
 
 describe('scenario chart encodings', () => {
   it('uses scenario colors, climate line patterns, and resource marker shapes', () => {

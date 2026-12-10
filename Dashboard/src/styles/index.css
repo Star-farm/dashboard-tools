@@ -130,9 +130,9 @@ h1 { font-size: var(--page-title-size); font-weight: 600; line-height: 1.3; lett
 .primary-button:hover { background: #1e4331; }
 .error-state { max-width: 640px; margin: 12vh auto; padding: 24px; }
 .error-state > p:not(.eyebrow) { line-height: 1.7; color: var(--muted); }
-.future-loading { padding-block: 45px; min-height: 70dvh; }
-.future-loading p { color: var(--muted); font-size: var(--text-body); }
-.future-loading > div { height: 280px; margin-top: 24px; background: #e9eddf; border-radius: 10px; }
+.page-loading { padding-block: 45px; min-height: 70dvh; }
+.page-loading p { color: var(--muted); font-size: var(--text-body); }
+.page-loading > div { height: 280px; margin-top: 24px; background: #e9eddf; border-radius: 10px; }
 
 @media (min-width: 1600px) {
   .intro { padding-top: 28px; padding-bottom: 32px; }
@@ -206,7 +206,7 @@ h1 { font-size: var(--page-title-size); font-weight: 600; line-height: 1.3; lett
 
 #main-content { word-break: normal; hyphens: none; }
 #main-content p .scenario-change, .seasonal-insight .scenario-change { font-size: inherit; font-variant-numeric: proportional-nums; letter-spacing: normal; word-spacing: normal; white-space: nowrap; }
-.bau3-plot, .comparison-plot, .timeseries-plot, .seasonal-plot, .soil-chart-figure { position: relative; }
+.bau3-plot, .comparison-plot, .timeseries-plot, .seasonal-plot { position: relative; }
 .chart-unit-label { position: absolute; z-index: 2; top: 2px; right: 12px; color: #526847; font-size: var(--text-small); font-weight: 600; line-height: 1.4; pointer-events: none; }
 @media (max-width: 767px) {
   .scenario-dot circle { r: 2.5px; }

@@ -1,6 +1,6 @@
 import type { Language } from '../../i18n'
-import { scenarioMetrics } from './scenarioTypes'
-import type { ScenarioMetric, ScenarioSnapshot } from './scenarioTypes'
+import { scenarioMetrics } from '../../shared/scenarioTypes'
+import type { ScenarioMetric, ScenarioSnapshot } from '../../shared/scenarioTypes'
 
 export interface ScenarioSummaryPart { text: string; tone?: 'good' | 'bad' | 'neutral'; metric?: ScenarioMetric }
 

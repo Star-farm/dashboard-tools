@@ -1,9 +1,9 @@
 
 import '../styles/chart-info.css'
 import { CONDITION_COLORS, scenarioColor } from './chartStyles'
-import type { Bau3Condition } from '../features/economics/bau3Types'
+import type { Bau3Condition } from '../shared/bau3Types'
 import type { Language } from '../i18n'
-import { bau3Text } from '../features/economics/bau3Text'
+import { bau3Text } from '../shared/bau3Text'
 import ScenarioAbbreviations from './ScenarioAbbreviations'
 import { mobileScenarioLabel } from './mobileScenarioLabel'
 

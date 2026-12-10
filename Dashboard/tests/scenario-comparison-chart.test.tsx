@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import ScenarioComparisonChart from '../src/components/ScenarioComparisonChart'
-import { bau3Text } from '../src/features/economics/bau3Text'
+import { bau3Text } from '../src/shared/bau3Text'
 
 const point = (year: number, value: number) => ({ year, severeShortage: value, severeNormal: value + 1, mildShortage: value + 2, mildNormal: value + 3 })
 const props = {

@@ -1,23 +1,13 @@
 
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Language } from '../../i18n'
-import { colorFor, mapColors  } from './mapData'
+import { colorFor, mapColors } from './mapData'
 import { mapText } from './mapText'
 import type { AdminBoundaryData, PlotGeometry, MapMetric } from './mapTypes'
 import { DEFAULT_MAP_ZOOM, MAX_MAP_ZOOM, MIN_MAP_ZOOM, zoomViewport } from './mapViewport'
-import { soilText } from './soilText'
-import { soilUnknownColor } from './soilTypes'
-import type { SoilLayer } from './soilTypes'
 import PlotMapPopup from './PlotMapPopup'
 import MapBasemap, { MapGeographicLabels } from './MapBasemap'
 import { formatQuantity } from '../../utils/formatQuantity'
-
-const ThematicOverlay = memo(function ThematicOverlay({ paths, outlines }: { paths: ReactNode; outlines: ReactNode }) {
-  return <g pointerEvents="none" aria-hidden="true">{paths}{outlines}</g>
-})
-
-
 
 function incomePlotColor(
   value: number | null,
@@ -76,9 +66,7 @@ export default function PlotMap({
   language,
   yieldValues,
   incomeValues,
-  thematic,
   onSelectionChange,
-  rasterFile,
 }: {
   geometry: PlotGeometry
   adminBoundaries?: AdminBoundaryData
@@ -90,16 +78,13 @@ export default function PlotMap({
   language: Language
   yieldValues: (number | null)[]
   incomeValues: (number | null)[]
-  thematic?: SoilLayer
   onSelectionChange?: (id: number | null) => void
-  rasterFile?: string
   colors?: readonly string[]
 }) {
   const t = mapText[language]
-  const st = soilText[language]
-  const plotLabel = thematic ? st.plot : t.plot
-  const mapLabel = mapLabelText ?? (thematic ? st.map : t.mapLabel)
-  const helpId = thematic ? undefined : 'map-interaction-help'
+  const plotLabel = t.plot
+  const mapLabel = mapLabelText ?? t.mapLabel
+  const helpId = 'map-interaction-help'
 
   const svgRef = useRef<SVGSVGElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
@@ -158,8 +143,6 @@ export default function PlotMap({
 
   const [hover, setHover] = useState<number | null>(null)
   const [selected, setSelected] = useState<number | null>(null)
-  const [failedRaster, setFailedRaster] = useState<string | null>(null)
-  const rasterFailed = !!rasterFile && failedRaster === rasterFile
   useEffect(() => { onSelectionChange?.(selected) }, [selected, onSelectionChange])
 
 
@@ -328,7 +311,7 @@ export default function PlotMap({
 
 
   useEffect(() => {
-    if (selected === null || thematic) return
+    if (selected === null) return
 
     closeRef.current?.focus({
       preventScroll: true,
@@ -356,7 +339,7 @@ export default function PlotMap({
         outside
       )
     }
-  }, [selected, thematic])
+  }, [selected])
 
 
 
@@ -379,23 +362,6 @@ export default function PlotMap({
   }, [geometry])
 
   const paths = useMemo(() => {
-    if (thematic) return geometry.plots.map((plot) => (
-      <path
-        key={plot.id}
-        data-plot={plot.id}
-        d={plot.path}
-        tabIndex={plot.id === 0 ? 0 : -1}
-        role="button"
-        aria-label={`${plotLabel} ${plot.id}`}
-        fill={soilUnknownColor}
-        fillRule="evenodd"
-        stroke="#254f3d"
-        strokeOpacity={0.6}
-        strokeWidth={0.5}
-        vectorEffect="non-scaling-stroke"
-      />
-    ))
-
     const grouped = new Map<string, string[]>()
     for (const plot of geometry.plots) {
       const value = values[plot.id] ?? null
@@ -416,7 +382,7 @@ export default function PlotMap({
         vectorEffect="non-scaling-stroke"
       />
     ))
-  }, [geometry, values, breaks, metric, colors, thematic, plotLabel])
+  }, [geometry, values, breaks, metric, colors])
 
   function plotIdAtPoint(point: { x: number; y: number }): number | null {
     if (typeof Path2D === 'undefined') return null
@@ -537,17 +503,6 @@ export default function PlotMap({
     })?.properties.fullName
   }, [plot, validAdminBoundaries, geometry])
 
-  const thematicOutlines = useMemo(() => geometry.plots.map((shape) => <path key={shape.id} d={shape.path} fill="none" stroke="#254f3d" strokeOpacity={0.6} strokeWidth={0.5} vectorEffect="non-scaling-stroke" />), [geometry])
-  const thematicPaths = useMemo(() => {
-    if (!thematic || rasterFile) return null
-    const colors = new Map(thematic.categories.map((category) => [category.id, category.color]))
-    return thematic.features.map((feature, index) => <path
-      key={`${feature.plotId}-${index}`}
-      d={feature.path}
-      fill={colors.get(feature.categoryId) ?? soilUnknownColor}
-      fillRule="evenodd"
-    />)
-  }, [thematic, rasterFile])
   const adminBoundaryGeometry = useMemo(() => {
     if (!validAdminBoundaries) return null
     const toMap = ([x, y]: number[]): [number, number] => [
@@ -712,7 +667,6 @@ export default function PlotMap({
         >
           {t.resetView}
         </button>
-        {thematic && selected !== null && <button type="button" className="map-fit" onClick={() => setSelected(null)}>{language === 'vi' ? 'Bỏ chọn vùng' : 'Clear selection'}</button>}
       </div>
 
 
@@ -746,7 +700,7 @@ export default function PlotMap({
           }
         }}
         onKeyDown={(event) => {
-          const plotId = plotIdFromTarget(event.target) ?? (!thematic ? hover ?? 0 : null)
+          const plotId = plotIdFromTarget(event.target) ?? hover ?? 0
           if (plotId !== null && (event.key === 'Enter' || event.key === ' ')) {
             event.preventDefault()
             event.stopPropagation()
@@ -935,7 +889,6 @@ export default function PlotMap({
         {adminPaths?.boundaries}
         {provinceSummaryPaths}
         <g>{paths}</g>
-        {thematic && <ThematicOverlay paths={rasterFile ? !rasterFailed && <image href={`${import.meta.env.BASE_URL}map-data/${rasterFile}`} x={0} y={0} width={geometry.width} height={geometry.height} preserveAspectRatio="none" onError={() => setFailedRaster(rasterFile)} /> : thematicPaths} outlines={thematicOutlines} />}
         <MapGeographicLabels bounds={geometry.bounds} metersPerUnit={geometry.metersPerUnit} language={language} labelSize={Math.max(2.4, width * 0.012)} />
         {adminPaths?.labels}
 
@@ -952,10 +905,9 @@ export default function PlotMap({
         )}
       </svg>
 
-      {!thematic && <canvas ref={plotHitCanvasRef} aria-hidden="true" style={{ display: 'none' }} />}
+      <canvas ref={plotHitCanvasRef} aria-hidden="true" style={{ display: 'none' }} />
 
 
-      {rasterFailed && <div className="map-loading-overlay"><div className="map-error" role="alert"><p>{st.error}</p><button type="button" className="primary-button" onClick={() => setFailedRaster(null)}>{st.retry}</button></div></div>}
 
       <div className="map-basemap-credit" aria-label="Map attribution">
         <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/" target="_blank" rel="noreferrer">{t.basemapCredit}</a>
@@ -991,7 +943,6 @@ export default function PlotMap({
       {plot && showPopup && <PlotMapPopup
         plot={plot}
         wardName={plotWardName}
-        thematic={!!thematic}
         placement={`${plot.center[1] <= view.y ? 'bottom' : 'top'}-${plot.center[0] <= view.x ? 'right' : 'left'}`}
         language={language}
         metric={metric}
@@ -1006,7 +957,7 @@ export default function PlotMap({
       <div className="plot-map-caption">
         {hover !== null
           ? `${plotLabel} ${hover}${hoveredPlot ? ` · ${number.format(hoveredPlot.areaHa)} ha` : ''}${
-              !thematic && values[hover] != null
+              values[hover] != null
                 ? ` · ${formatQuantity(metricNumber.format(
                     values[hover]!
                   ), unit)}`

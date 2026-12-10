@@ -1,6 +1,3 @@
-.scenario2-data-overview-table .economic-metric-display { min-width: 0; white-space: normal; }
-.scenario2-data-overview-table .economic-metric-display > * { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
-.scenario2-data-overview-table .economic-comparison-change { text-align: right; }
 .economics-page .scenario2-data-overview-table col.scenario2-configuration-column { width: 245px; }
 #scenario-2-data-overview .scenario2-data-overview-table .scenario2-configuration-header { position: sticky; left: 0; z-index: 6; box-shadow: 1px 0 0 #ffffff30; }
 #scenario-2-data-overview .scenario2-data-overview-table thead tr:last-child > th,

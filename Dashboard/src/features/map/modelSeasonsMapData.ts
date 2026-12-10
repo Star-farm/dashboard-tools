@@ -1,5 +1,5 @@
 import type { MapMetric } from './mapTypes'
-import type { ScenarioMetric } from '../scenarios/scenarioTypes'
+import type { ScenarioMetric } from '../../shared/scenarioTypes'
 
 export type ModelSeasonsProvince = 'an-giang' | 'dong-thap' | 'vinh-long'
 export type ModelSeasonsScenario = 'scenario-1' | 'scenario-2' | 'scenario-3' | 'scenario-4'

@@ -7,7 +7,7 @@ import type { ModelSeasonsAnalysisMetric, ModelSeasonsProvinceData } from './mod
 import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
 import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, compareMetric, preferredDirection, scenario1AnalysisCategories } from './scenario1Analysis'
 import { scenario2DataText } from './scenario2DataText'
-import { seasonalLabel, seasonalNumber, seasonalUnit } from '../economics/seasonalFormatting'
+import { seasonalLabel, seasonalNumber, seasonalUnit } from '../../shared/seasonalFormatting'
 import '../../styles/economic-comparison.css'
 import '../../styles/economics.css'
 import '../../styles/analysis-view.css'

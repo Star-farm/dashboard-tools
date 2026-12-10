@@ -4,12 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "data:future": "node scripts/build-future-data.mjs",
     "data:scenarios": "node scripts/build-scenario-data.mjs",
     "data:model-seasons-map": "node scripts/build-model-seasons-map-data.mjs && node scripts/build-model-seasons-map-geometry.mjs",
-    "data:map-aggregates": "node scripts/build-map-aggregates.mjs",
-    "data:soil": "node scripts/build-soil-assets.mjs",
-    "data:all": "npm run data:future && npm run data:scenarios && npm run data:map-aggregates && npm run data:soil",
+    "data:all": "npm run data:scenarios && npm run data:model-seasons-map",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "format:check": "node scripts/check-format.mjs",

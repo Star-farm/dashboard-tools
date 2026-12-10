@@ -95,7 +95,7 @@ describe('bilingual glossary and navigation', () => {
     expect(within(screen.getByRole('navigation', { name: 'Main menu' })).queryByRole('link', { name: 'Data' })).not.toBeInTheDocument()
     expect(within(menu).getAllByRole('link').map((link) => link.textContent)).toEqual(['Home', 'Projections', 'Scenario details'])
     expect(within(menu).getAllByRole('button').map((button) => button.textContent?.trim())).toContain('Map')
-    expect(within(menu).getAllByRole('button').map((button) => button.textContent?.trim())).toContain('Economics')
+    expect(within(menu).getAllByRole('button').map((button) => button.textContent?.trim())).toContain('Scenario 1')
     expect(screen.getByRole('button', { name: 'Look up terms' })).toBeInTheDocument()
     expect(within(menu).queryByRole('link', { name: 'Glossary' })).not.toBeInTheDocument()
   })

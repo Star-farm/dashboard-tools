@@ -9,7 +9,7 @@ import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, 
 import { scenario1DataText } from './scenario1DataText'
 import { scenario4DataText } from './scenario4DataText'
 import { scenario4InputLevels, scenario4Markets, scenario4Provinces, scenario4Variant, scenario4Variants } from './scenario4Configuration'
-import { seasonalLabel, seasonalNumber, seasonalUnit } from '../economics/seasonalFormatting'
+import { seasonalLabel, seasonalNumber, seasonalUnit } from '../../shared/seasonalFormatting'
 import '../../styles/economic-comparison.css'
 import '../../styles/economics.css'
 import '../../styles/analysis-view.css'

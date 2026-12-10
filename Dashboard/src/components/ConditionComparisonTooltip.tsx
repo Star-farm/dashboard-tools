@@ -1,6 +1,6 @@
 import type { Language } from '../i18n'
-import { bau3Conditions, type Bau3Condition } from '../features/economics/bau3Types'
-import { bau3Text } from '../features/economics/bau3Text'
+import { bau3Conditions, type Bau3Condition } from '../shared/bau3Types'
+import { bau3Text } from '../shared/bau3Text'
 import { CONDITION_MARKERS, SCENARIO_COLORS } from './chartStyles'
 import ChartMarker from './ChartMarker'
 import '../styles/chart-info.css'

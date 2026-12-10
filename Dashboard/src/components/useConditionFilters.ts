@@ -1,4 +1,4 @@
-import { bau3Conditions } from '../features/economics/bau3Types'
+import { bau3Conditions } from '../shared/bau3Types'
 import { useChartSelection } from './chartSelectionContext'
 
 type Weather = 'all' | 'mild' | 'severe'

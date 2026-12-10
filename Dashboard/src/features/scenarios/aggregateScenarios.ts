@@ -1,6 +1,6 @@
 import { parseCsv } from '../../utils/csv.ts'
-import { scenarioMetrics } from './scenarioTypes.ts'
-import type { ScenarioData, ScenarioFamily, ScenarioMetric, ScenarioSnapshot } from './scenarioTypes.ts'
+import { scenarioMetrics } from '../../shared/scenarioTypes.ts'
+import type { ScenarioData, ScenarioFamily, ScenarioMetric, ScenarioSnapshot } from '../../shared/scenarioTypes.ts'
 
 interface Bucket {
   name: string

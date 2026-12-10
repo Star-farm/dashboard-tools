@@ -3,35 +3,18 @@ import { categoryLabels, translations } from '../src/i18n'
 import type { Language } from '../src/i18n'
 import { CATEGORIES } from '../src/features/glossary/glossaryData'
 import type { CategoryFilter } from '../src/features/glossary/glossaryData'
-import { bau3Text } from '../src/features/economics/bau3Text'
-import { bauFarmingText } from '../src/features/economics/bauFarmingText'
-import { comparisonText } from '../src/features/economics/comparisonText'
-import { economicsText } from '../src/features/economics/economicsText'
-import { seasonalText } from '../src/features/economics/seasonalText'
-import { environmentText } from '../src/features/environment/environmentText'
-import { futureText } from '../src/features/future/futureText'
+import { bau3Text } from '../src/shared/bau3Text'
+import { economicsText } from '../src/shared/economicsText'
+import { seasonalText } from '../src/shared/seasonalText'
 import { mapText } from '../src/features/map/mapText'
-import { soilText } from '../src/features/map/soilText'
-import { resourceText } from '../src/features/resources/resourceText'
-import { scenarioMetricLabels, scenarioText } from '../src/features/scenarios/scenarioText'
-import { scenarioMetrics } from '../src/features/scenarios/scenarioTypes'
-import { cropPeriods } from '../src/features/economics/seasonalData'
+import { scenarioMetricLabels, scenarioText } from '../src/shared/scenarioText'
+import { scenarioMetrics } from '../src/shared/scenarioTypes'
+import { cropPeriods } from '../src/shared/seasonalData'
 
 const dictionaries: Record<string, { vi: Record<string, string>; en: Record<string, string> }> = {
-  common: translations,
-  bau3: bau3Text,
-  bauFarming: bauFarmingText,
-  comparison: comparisonText,
-  economics: economicsText,
-  seasonal: seasonalText,
-  environment: environmentText,
-  future: futureText,
-  map: mapText,
-  soil: soilText,
-  resources: resourceText,
-  scenarios: scenarioText,
+  common: translations, scenarioConditions: bau3Text, mapScenarioFilters: economicsText,
+  seasonal: seasonalText, map: mapText, scenarios: scenarioText,
 }
-
 describe('bilingual translation coverage', () => {
   it.each(Object.entries(dictionaries))('%s has matching nonempty English and Vietnamese keys', (_, dictionary) => {
     const viKeys = Object.keys(dictionary.vi).sort()

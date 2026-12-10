@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { annualSeasonalValue, seasonalComposition } from '../src/features/economics/seasonalComposition'
+import { annualSeasonalValue, seasonalComposition } from '../src/shared/seasonalComposition'
 
 describe('seasonal annual composition', () => {
   it('normalizes all cultivated crops including zero values', () => {

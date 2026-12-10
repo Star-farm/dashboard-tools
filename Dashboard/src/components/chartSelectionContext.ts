@@ -1,7 +1,7 @@
 import { createContext, useContext, useState } from 'react'
 
 export type Selection = 'all' | 'bau' | 'oneMha' | 'mild' | 'severe' | 'normal' | 'shortage' | 'bau3s' | 'bau2s' | 'bauss' | 'first' | 'second'
-export type Scope = 'weather' | 'resource' | 'model' | 'seasonalModel' | 'futureModel' | 'futureAwd'
+export type Scope = 'weather' | 'resource' | 'model' | 'seasonalModel'
 export type ContextValue = { selections: Record<Scope, Selection>; setSelection: (scope: Scope, value: Selection) => void }
 export const ChartSelectionContext = createContext<ContextValue | null>(null)
 

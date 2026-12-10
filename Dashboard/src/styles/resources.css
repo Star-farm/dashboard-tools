@@ -1,9 +1,0 @@
-.economic-table.resource-table { min-width: 0; }
-.resource-table .resource-group-column { width: 18%; }
-.resource-table .resource-season-column { width: 13%; }
-.resource-table .resource-climate-column { width: 12%; }
-.resource-table .resource-resource-column { width: 15%; }
-.resource-table .resource-awd-column { width: 12%; }
-.resource-table .resource-number-column { width: 10%; }
-.resource-kpis.scenario-kpis { grid-template-columns: repeat(auto-fit, minmax(0, min(100%, 300px))); }
-.resource-bar-grid { margin-top: 26px; }

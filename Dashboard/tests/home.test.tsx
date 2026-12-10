@@ -37,7 +37,10 @@ describe('home page', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: /Tác động của đề án/ })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Khám phá' })).toHaveAttribute('href', '#home-about')
-    for (const name of ['Dự báo', 'Kinh tế', 'Tài nguyên', 'Môi trường']) expect(within(screen.getByRole('main')).getByRole('heading', { name })).toBeInTheDocument()
+    expect(within(screen.getByRole('main')).getByRole('heading', { name: 'Chi tiết kịch bản' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Dự báo' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Bản đồ vùng canh tác' })).not.toBeInTheDocument()
+    for (const name of ['Kinh tế', 'Tài nguyên', 'Môi trường']) expect(within(screen.getByRole('main')).queryByRole('heading', { name })).not.toBeInTheDocument()
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
     expect(screen.queryByText('Thư viện dữ liệu')).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Tải CSV/ })).not.toBeInTheDocument()
@@ -50,7 +53,10 @@ describe('home page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'English' }))
     expect(screen.getByRole('heading', { name: /The impact of the/ })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Explore' })).toHaveAttribute('href', '#home-about')
-    for (const name of ['Projections', 'Economics', 'Resources', 'Environment']) expect(within(screen.getByRole('main')).getByRole('heading', { name })).toBeInTheDocument()
+    expect(within(screen.getByRole('main')).getByRole('heading', { name: 'Scenario details' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Projections' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Farming area map' })).not.toBeInTheDocument()
+    for (const name of ['Economics', 'Resources', 'Environment']) expect(within(screen.getByRole('main')).queryByRole('heading', { name })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Download CSV/ })).not.toBeInTheDocument()
     expect(screen.queryByText('Data for sustainable growing seasons.')).not.toBeInTheDocument()
     expect(within(screen.getByRole('contentinfo')).getByText('© 2026 STAR-FARM')).toBeInTheDocument()
@@ -74,9 +80,9 @@ describe('home page', () => {
     render(<App />)
     expect(screen.getByRole('region', { name: 'Khám phá nội dung' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'English' }))
-    fireEvent.click(screen.getByRole('link', { name: 'Explore the environment' }))
-    expect(await screen.findByRole('heading', { level: 1, name: 'Environment overview' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Environment' })).toHaveAttribute('aria-expanded', 'false')
+    window.history.replaceState(null, '', '#scenario-details')
+    fireEvent(window, new HashChangeEvent('hashchange'))
+    expect(await screen.findByRole('heading', { level: 1, name: 'Scenario details' })).toBeInTheDocument()
     const menu = screen.getByRole('navigation', { name: 'Main menu' })
     expect(within(menu).queryByRole('link', { name: 'Glossary' })).not.toBeInTheDocument()
     window.history.replaceState(null, '', '#glossary')
@@ -93,21 +99,15 @@ describe('home page', () => {
     expect(await screen.findByRole('table')).toBeInTheDocument()
   })
 
-  it('opens the economics overview directly from one homepage link', async () => {
+  it('sends removed topic links to not found', async () => {
     window.history.replaceState(null, '', '#home')
     render(<App />)
-    const economicCard = screen.getByRole('complementary', { name: 'Kinh tế' })
-    const link = within(economicCard).getByRole('link', { name: 'Khám phá Kinh tế' })
-    expect(link).toHaveAttribute('href', '#economics-overview')
-    expect(within(economicCard).getAllByRole('link')).toHaveLength(1)
-    expect(screen.queryByRole('button', { name: 'Xem menu: Kinh tế' })).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'English' }))
-    const englishLink = screen.getByRole('link', { name: 'Explore economics' })
-    expect(englishLink).toHaveAttribute('href', '#economics-overview')
-    fireEvent.click(englishLink)
-    expect(await screen.findByRole('heading', { level: 1, name: 'Economic viability overview' })).toBeInTheDocument()
-    expect(window.location.hash).toBe('#economics-overview')
-    expect(screen.getByRole('button', { name: 'Economics' })).toHaveAttribute('aria-expanded', 'false')
+    for (const name of ['Kinh tế', 'Tài nguyên', 'Môi trường']) {
+      expect(screen.queryByRole('complementary', { name })).not.toBeInTheDocument()
+    }
+    window.history.replaceState(null, '', '#economics-overview')
+    fireEvent(window, new HashChangeEvent('hashchange'))
+    expect(await screen.findByRole('heading', { level: 1, name: '404' })).toBeInTheDocument()
   })
 
   it('smoothly scrolls from the hero to the project section while staying on the homepage', async () => {
@@ -123,7 +123,7 @@ describe('home page', () => {
     expect(screen.getByRole('heading', { name: /Tác động của đề án/ })).toBeInTheDocument()
   })
 
-  it.each(['#home', '#glossary', '#future-labor', '#scenario-resources'])('scrolls to the top without leaving %s', async (hash) => {
+  it.each(['#home', '#glossary', '#scenario-details', '#scenario-resources'])('scrolls to the top without leaving %s', async (hash) => {
     window.history.replaceState(null, '', hash)
     vi.spyOn(window, 'scrollY', 'get').mockReturnValue(0)
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})

@@ -1,5 +1,5 @@
 import { createElement } from 'react'
-import type { Bau3Condition } from '../features/economics/bau3Types'
+import type { Bau3Condition } from '../shared/bau3Types'
 import ChartMarker from './ChartMarker'
 
 

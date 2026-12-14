@@ -43,3 +43,23 @@ test('accepts valid root and sibling skill references', () => {
     cleanupFixture(root)
   }
 })
+
+test('accepts a repository without a local skills directory', () => {
+  const root = mkdtempSync(join(tmpdir(), 'agent-text-'))
+  try {
+    writeFileSync(join(root, 'AGENTS.md'), 'Workspace guidance.')
+    assert.deepEqual(checkInstructionReferences(root), [])
+  } finally {
+    cleanupFixture(root)
+  }
+})
+
+test('does not treat installed plugin paths as repository-local references', () => {
+  const root = mkdtempSync(join(tmpdir(), 'agent-text-'))
+  try {
+    writeFileSync(join(root, 'AGENTS.md'), 'Read `skills/poteto-mode/playbooks/investigation.md`.')
+    assert.deepEqual(checkInstructionReferences(root), [])
+  } finally {
+    cleanupFixture(root)
+  }
+})

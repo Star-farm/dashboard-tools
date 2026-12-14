@@ -1,9 +1,8 @@
 
 import '../styles/chart-info.css'
 import { CONDITION_COLORS, scenarioColor } from './chartStyles'
-import type { Bau3Condition } from '../shared/bau3Types'
-import type { Language } from '../i18n'
-import { bau3Text } from '../shared/bau3Text'
+import type { Bau3Condition } from './chartStyles'
+import { bau3ConditionLabel, type Language } from '../i18n'
 import ScenarioAbbreviations from './ScenarioAbbreviations'
 import { mobileScenarioLabel } from './mobileScenarioLabel'
 
@@ -60,7 +59,7 @@ export default function ChartInfo({
           const conditionKey = String(entry.dataKey ?? '').split('_').at(-1) as Bau3Condition
           const conditionColor = CONDITION_COLORS[conditionKey]
           const resourceMarker = conditionKey.endsWith('Shortage') ? 'triangle' : 'circle'
-          const conditionLabel = conditionColor && language ? bau3Text[language][conditionKey].split(' · ')[0] : ''
+          const conditionLabel = conditionColor && language ? bau3ConditionLabel(language, conditionKey).split(' · ')[0] : ''
           const compactName = group && conditionColor && language
             ? `${group === 'bau' ? 'BAU' : '1Mha'} · ${conditionLabel}`
             : String(name ?? '')

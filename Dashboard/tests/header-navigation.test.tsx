@@ -8,7 +8,7 @@ describe('supported header navigation', () => {
     const navigation = screen.getByRole('navigation', { name: 'Main menu' })
     for (const name of ['Scenario 1', 'Scenario 2', 'Scenario 3', 'Scenario 4']) expect(within(navigation).getByRole('button', { name })).toBeInTheDocument()
     for (const name of ['Economics', 'Resources', 'Environment']) expect(within(navigation).queryByRole('button', { name })).not.toBeInTheDocument()
-    expect(within(navigation).getByRole('link', { name: 'Scenario details' })).toHaveAttribute('href', '#scenario-details')
+    expect(within(navigation).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '#home')
     expect(within(navigation).getByRole('link', { name: 'Province KPIs' })).toHaveAttribute('href', '#province-kpis')
   })
 

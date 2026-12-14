@@ -26,7 +26,7 @@ npm run e2e
 npm run e2e -- --grep "#map-scenario-1"
 ~~~
 
-The responsive suite covers home, glossary, scenario details, province KPIs, and the four scenario maps in English and Vietnamese. It checks horizontal overflow at 320, 375, 390, 430, 768, 1024, and 1440 pixels, language changes, page errors, and failed requests. Screenshots at 375 pixels go to ignored `test-results/responsive/`.
+The responsive suite covers home, glossary, Scenario 1 information, province KPIs, and the four scenario maps in English and Vietnamese. It checks horizontal overflow at 320, 375, 390, 430, 768, 1024, and 1440 pixels, language changes, page errors, and failed requests. Screenshots at 375 pixels go to ignored `test-results/responsive/`.
 
 The map component tests cover plot selection, keyboard behavior, and popups. Translation key and dataset-label coverage is checked by `tests/i18n-coverage.test.ts`; see [internationalization](INTERNATIONALIZATION.md) for the locale workflow. Viewport emulation is not a physical-device test.
 

@@ -33,6 +33,7 @@ export default function ModelSeasonsMapPage({ language, scenarioId }: { language
   const variantsByProvince = Object.fromEntries(provinces.map((key) => [key, mapManifest.data?.provinces[key].filter((item) => item.scenarioId === scenarioId) ?? []])) as Record<ModelSeasonsProvince, ModelSeasonsMapManifest['provinces'][ModelSeasonsProvince]>
   const availableProvinces = provinces.filter((key) => variantsByProvince[key].length > 0)
   const selectedProvince = availableProvinces.includes(province) ? province : availableProvinces[0]
+  const selectedProvinceCode = selectedProvince ? modelSeasonsProvinceInfo[selectedProvince].code : undefined
   const provinceName = selectedProvince ? modelSeasonsMapText.province(selectedProvince, language) : ''
   const variants = selectedProvince ? variantsByProvince[selectedProvince] : []
   const scenarioGroups = [...new Set(variants.map((item) => scenario1FacetsForVariant(item.variantId).groupId))]
@@ -49,13 +50,12 @@ export default function ModelSeasonsMapPage({ language, scenarioId }: { language
   const geometry = useMapFile<PlotGeometry>(selectedProvince ? `model-seasons/geometry/${selectedProvince}.json` : undefined)
   const boundaries = useMapFile<AdminBoundaryData>('admin-boundaries.json')
   const visibleBoundaries = useMemo(() => {
-    if (!boundaries.data || !selectedProvince) return undefined
-    const selectedProvinceCode = modelSeasonsProvinceInfo[selectedProvince].code
+    if (!boundaries.data || !selectedProvinceCode) return undefined
     return {
       ...boundaries.data,
       features: boundaries.data.features.filter((feature) => feature.properties.kind === 'province' || feature.properties.provinceCode === selectedProvinceCode),
     }
-  }, [boundaries.data, selectedProvince])
+  }, [boundaries.data, selectedProvinceCode])
   const currency = useMapFile<MapCurrency>('currency.json')
   const selectedYear = variant ? Math.min(Math.max(year, variant.yearStart), variant.yearEnd) : year
   const currencyCode = language === 'vi' ? 'VND' : 'USD'

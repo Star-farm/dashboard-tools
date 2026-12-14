@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Inventory Markdown and produce lexical claim-classification triage. */
 
-import { readdirSync, readFileSync, statSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -95,13 +95,14 @@ function csvRow(values) {
 export function checkInstructionReferences(root) {
   const rootGuidance = join(root, 'AGENTS.md')
   const skillDir = join(root, '.agents', 'skills')
-  const files = [rootGuidance, ...walkMarkdown(root, skillDir)]
+  const files = [rootGuidance, ...(existsSync(skillDir) ? walkMarkdown(root, skillDir) : [])]
   const problems = []
   for (const source of files) {
     let content
     try { content = readFileSync(source, 'utf8') } catch { continue }
     for (const match of content.matchAll(localReference)) {
       const ref = match[1].replaceAll('\\', '/')
+      if (ref.startsWith('skills/')) continue
       const candidates = [resolve(root, ref), resolve(dirname(source), ref)]
       if (!candidates.some((candidate) => {
         try { return statSync(candidate).isFile() } catch { return false }

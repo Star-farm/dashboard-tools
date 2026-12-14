@@ -1,9 +1,41 @@
 import type { CategoryFilter } from '../features/glossary/glossaryData'
+import type { ScenarioMetric } from '../shared/scenarioTypes'
 
 export type Language = 'vi' | 'en'
 export const LANGUAGE_STORAGE_KEY = 'star-farm-glossary.language'
 
 const vi = {
+  scenarioEconomics: 'Kinh t\u1ebf',
+  scenarioResources: 'T\u00e0i nguy\u00ean',
+  scenarioSustainability: 'M\u00f4i tr\u01b0\u1eddng',
+  scenarioAwd: '\u00c1p d\u1ee5ng AWD',
+  scenarioRoiNote: 'ROI l\u00e0 trung b\u00ecnh c\u1ee7a thu nh\u1eadp r\u00f2ng / chi ph\u00ed s\u1ea3n xu\u1ea5t \u00d7 100% tr\u00ean t\u1eebng b\u1ea3n ghi c\u00f3 chi ph\u00ed l\u1edbn h\u01a1n 0.',
+  scenarioLaborUnit: 'gi\u1edd/ha',
+  scenarioYieldUnit: 't\u1ea5n/ha',
+  scenarioWaterUnit: 'mm',
+  scenarioFertilizerUnit: 'kg nito/ha',
+  scenarioPesticidesUnit: 'l\u1ea7n',
+  scenarioMethaneUnit: 'kg metan/ha',
+  scenarioIntensityUnit: 'kg metan/t\u1ea5n g\u1ea1o',
+  scenarioMetricIncome: 'Thu nh\u1eadp r\u00f2ng tr\u00ean hecta',
+  scenarioMetricStraw: 'Gi\u00e1 tr\u1ecb r\u01a1m tr\u00ean hecta',
+  scenarioMetricCost: 'Chi ph\u00ed s\u1ea3n xu\u1ea5t',
+  scenarioMetricLabor: 'Th\u1eddi gian lao \u0111\u1ed9ng',
+  scenarioMetricYield: 'N\u0103ng su\u1ea5t trung b\u00ecnh',
+  scenarioMetricMargin: 'T\u1ef7 su\u1ea5t l\u1ee3i nhu\u1eadn',
+  scenarioMetricRoi: 'T\u1ef7 su\u1ea5t ho\u00e0n v\u1ed1n (ROI)',
+  scenarioMetricWater: 'S\u1eed d\u1ee5ng n\u01b0\u1edbc',
+  scenarioMetricFertilizer: 'S\u1eed d\u1ee5ng ph\u00e2n b\u00f3n g\u1ed1c nito',
+  scenarioMetricPesticides: 'S\u1eed d\u1ee5ng thu\u1ed1c tr\u1eeb s\u00e2u',
+  scenarioMetricMethane: 'Ph\u00e1t th\u1ea3i kh\u00ed metan',
+  scenarioMetricIntensity: 'C\u01b0\u1eddng \u0111\u1ed9 ph\u00e1t th\u1ea3i',
+  bau3ConditionColumn: '\u0110i\u1ec1u ki\u1ec7n',
+  bau3Year: 'N\u0103m',
+  bau3NoData: 'Ch\u01b0a \u0111\u1ee7 s\u1ed1 li\u1ec7u \u0111\u1ec3 so s\u00e1nh.',
+  bau3SevereShortage: 'Kh\u1eafc nghi\u1ec7t \u00b7 Khan hi\u1ebfm t\u00e0i nguy\u00ean',
+  bau3SevereNormal: 'Kh\u1eafc nghi\u1ec7t \u00b7 B\u00ecnh th\u01b0\u1eddng',
+  bau3MildShortage: 'B\u00ecnh th\u01b0\u1eddng \u00b7 Khan hi\u1ebfm t\u00e0i nguy\u00ean',
+  bau3MildNormal: 'B\u00ecnh th\u01b0\u1eddng \u00b7 B\u00ecnh th\u01b0\u1eddng',
   chartLegend: 'Chú giải:',
   pageTitle: 'Bảng định nghĩa | STAR FARM',
   pageDescription: 'Tra cứu các thuật ngữ về kinh tế, khí hậu, phát thải, canh tác và kịch bản trong mô hình STAR FARM.',
@@ -37,10 +69,6 @@ const vi = {
   navScenario3Data: 'Dữ liệu Scenario 3',
   navScenario4: 'Thị trường & hợp đồng',
   navScenario4Data: 'Dữ liệu Scenario 4',
-  navScenarioDetails: 'Chi tiết kịch bản',
-  scenarioPageTitle: 'Chi tiết kịch bản | STAR FARM',
-  scenarioPageDescription: 'Khám phá các chỉ số kinh tế, nguồn lực và bền vững của 16 kịch bản canh tác lúa giai đoạn 2027–2050, so với giai đoạn 2016–2022.',
-  scenarioLoading: 'Đang tải chi tiết kịch bản…',
   navGlossary: 'Bảng định nghĩa',
   skipContent: 'Đến nội dung chính',
   homePageTitle: 'STAR FARM | Kịch bản lúa gạo Đồng Tháp',
@@ -90,6 +118,37 @@ const vi = {
 }
 
 const en: Record<keyof typeof vi, string> = {
+  scenarioEconomics: 'Economics',
+  scenarioResources: 'Resources',
+  scenarioSustainability: 'Environment',
+  scenarioAwd: 'AWD adoption',
+  scenarioRoiNote: 'ROI is the average of net income / production cost \u00d7 100% for individual records with positive production costs.',
+  scenarioLaborUnit: 'hours/ha',
+  scenarioYieldUnit: 'ton/ha',
+  scenarioWaterUnit: 'mm',
+  scenarioFertilizerUnit: 'kg nitrogen/ha',
+  scenarioPesticidesUnit: 'applications',
+  scenarioMethaneUnit: 'kg methane/ha',
+  scenarioIntensityUnit: 'kg methane/ton rice',
+  scenarioMetricIncome: 'Net income per hectare',
+  scenarioMetricStraw: 'Straw value per hectare',
+  scenarioMetricCost: 'Production cost',
+  scenarioMetricLabor: 'Labor requirements',
+  scenarioMetricYield: 'Average yield',
+  scenarioMetricMargin: 'Profit margin',
+  scenarioMetricRoi: 'Return on investment (ROI)',
+  scenarioMetricWater: 'Water usage',
+  scenarioMetricFertilizer: 'Nitrogen-based fertilizer usage',
+  scenarioMetricPesticides: 'Pesticide usage',
+  scenarioMetricMethane: 'Methane emissions',
+  scenarioMetricIntensity: 'Emission intensity',
+  bau3ConditionColumn: 'Condition',
+  bau3Year: 'Year',
+  bau3NoData: 'Not enough data to compare.',
+  bau3SevereShortage: 'Severe weather \u00b7 Resource shortage',
+  bau3SevereNormal: 'Severe weather \u00b7 Normal resources',
+  bau3MildShortage: 'Normal weather \u00b7 Resource shortage',
+  bau3MildNormal: 'Normal weather \u00b7 Normal resources',
   chartLegend: 'Legend:',
   pageTitle: 'Glossary | STAR FARM',
   pageDescription: 'Explore terms covering economics, climate, emissions, farming practices and scenarios in the STAR FARM model.',
@@ -123,10 +182,6 @@ const en: Record<keyof typeof vi, string> = {
   navScenario3Data: 'Scenario 3 data',
   navScenario4: 'Scenario 4',
   navScenario4Data: 'Scenario 4 data',
-  navScenarioDetails: 'Scenario details',
-  scenarioPageTitle: 'Scenario details | STAR FARM',
-  scenarioPageDescription: 'Explore economic, resource and sustainability indicators for 16 rice-farming scenarios over 2027–2050 against the 2016–2022 baseline.',
-  scenarioLoading: 'Loading scenario details…',
   navGlossary: 'Glossary',
   skipContent: 'Skip to main content',
   homePageTitle: 'STAR FARM | Rice farming scenarios in Dong Thap',
@@ -176,6 +231,60 @@ const en: Record<keyof typeof vi, string> = {
 }
 
 export const translations = { vi, en }
+
+const bau3ConditionKeys = {
+  severeShortage: 'bau3SevereShortage',
+  severeNormal: 'bau3SevereNormal',
+  mildShortage: 'bau3MildShortage',
+  mildNormal: 'bau3MildNormal',
+} as const satisfies Record<string, keyof typeof vi>
+
+export function bau3ConditionLabel(language: Language, condition: keyof typeof bau3ConditionKeys): string {
+  return translations[language][bau3ConditionKeys[condition]]
+}
+
+const scenarioMetricKeys: Record<ScenarioMetric, keyof typeof vi> = {
+  income: 'scenarioMetricIncome',
+  straw: 'scenarioMetricStraw',
+  cost: 'scenarioMetricCost',
+  labor: 'scenarioMetricLabor',
+  yield: 'scenarioMetricYield',
+  margin: 'scenarioMetricMargin',
+  roi: 'scenarioMetricRoi',
+  water: 'scenarioMetricWater',
+  fertilizer: 'scenarioMetricFertilizer',
+  pesticides: 'scenarioMetricPesticides',
+  methane: 'scenarioMetricMethane',
+  intensity: 'scenarioMetricIntensity',
+}
+
+const scenarioUnitKeys = {
+  labor: 'scenarioLaborUnit',
+  yield: 'scenarioYieldUnit',
+  water: 'scenarioWaterUnit',
+  fertilizer: 'scenarioFertilizerUnit',
+  pesticides: 'scenarioPesticidesUnit',
+  methane: 'scenarioMethaneUnit',
+  intensity: 'scenarioIntensityUnit',
+} as const
+
+const scenarioSectionKeys = {
+  economics: 'scenarioEconomics',
+  resources: 'scenarioResources',
+  environment: 'scenarioSustainability',
+} as const
+
+export function scenarioMetricLabel(language: Language, metric: ScenarioMetric): string {
+  return translations[language][scenarioMetricKeys[metric]]
+}
+
+export function scenarioUnitLabel(language: Language, kind: keyof typeof scenarioUnitKeys): string {
+  return translations[language][scenarioUnitKeys[kind]]
+}
+
+export function scenarioSectionLabel(language: Language, section: keyof typeof scenarioSectionKeys): string {
+  return translations[language][scenarioSectionKeys[section]]
+}
 
 export const categoryLabels: Record<Language, Record<CategoryFilter, string>> = {
   vi: { 'Tất cả': 'Tất cả', 'Kinh tế': 'Kinh tế', 'Khí hậu': 'Khí hậu', 'Phát thải': 'Phát thải', 'Canh tác': 'Canh tác', 'Kịch bản': 'Kịch bản' },

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import App from '../src/app/App'
 import { ErrorBoundary } from '../src/app/ErrorBoundary'
-import { getInitialLanguage, LANGUAGE_STORAGE_KEY } from '../src/i18n'
+import { getInitialLanguage, LANGUAGE_STORAGE_KEY, translations } from '../src/i18n'
 
 describe('browser language and saved preference', () => {
   it.each([
@@ -45,7 +45,7 @@ describe('bilingual glossary and navigation', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: 'Glossary' })).toBeInTheDocument()
     expect(screen.getByLabelText('Find a term')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Economics5' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Economics6' })).toBeInTheDocument()
     expect(screen.getByText(/^Total profit earned per hectare/)).toBeInTheDocument()
     const names = screen.getAllByRole('rowheader').map((row) => row.querySelector('.term-name')?.textContent ?? '')
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en')))
@@ -55,13 +55,13 @@ describe('bilingual glossary and navigation', () => {
 
   it('preserves filters and sort on switch, and remembers the choice after remount', () => {
     const app = render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: 'Kinh tế5' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Kinh tế6' }))
     fireEvent.change(screen.getByLabelText('Tìm thuật ngữ'), { target: { value: 'thu nhap rong' } })
     fireEvent.click(screen.getByRole('button', { name: 'Sắp xếp tên giảm dần' }))
     fireEvent.click(screen.getByRole('button', { name: 'English' }))
-    expect(screen.getByRole('status')).toHaveTextContent('1 / 31 terms')
+    expect(screen.getByRole('status')).toHaveTextContent('2 / 43 terms')
     expect(screen.getByRole('rowheader', { name: /Net Income/ })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Economics5' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Economics6' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('columnheader', { name: /Term/ })).toHaveAttribute('aria-sort', 'descending')
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en')
     app.unmount()
@@ -80,21 +80,21 @@ describe('bilingual glossary and navigation', () => {
     expect(screen.getByText('No terms found')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Reset filters' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Clear search' }))
-    expect(screen.getByRole('status')).toHaveTextContent('31 / 31 terms')
+    expect(screen.getByRole('status')).toHaveTextContent('43 / 43 terms')
   })
 
   it('provides translated menu links between home and glossary', async () => {
     render(<App />)
     const menu = screen.getByRole('navigation', { name: 'Menu chính' })
-    expect(within(menu).getAllByRole('link').map((link) => link.textContent)).toEqual(['Trang chủ', 'Dự báo', 'Chi tiết kịch bản'])
-    expect(within(menu).getAllByRole('button').map((button) => button.textContent?.trim())).toContain('Bản đồ')
-    expect(within(menu).getAllByRole('button').map((button) => button.textContent?.trim())).toContain('Kinh tế')
+    expect(within(menu).getAllByRole('link').map((link) => link.textContent)).toEqual(['Trang chủ', 'KPI theo tỉnh'])
+    expect(within(menu).getByRole('button', { name: translations.vi.navScenario1 })).toBeInTheDocument()
+    expect(within(menu).getByRole('button', { name: translations.vi.navScenario2 })).toBeInTheDocument()
     fireEvent.click(within(menu).getByRole('link', { name: 'Trang chủ' }))
     expect(await screen.findByRole('heading', { name: /Tác động của đề án/ })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'English' }))
     expect(within(screen.getByRole('navigation', { name: 'Main menu' })).queryByRole('link', { name: 'Data' })).not.toBeInTheDocument()
-    expect(within(menu).getAllByRole('link').map((link) => link.textContent)).toEqual(['Home', 'Projections', 'Scenario details'])
-    expect(within(menu).getAllByRole('button').map((button) => button.textContent?.trim())).toContain('Map')
+    expect(within(menu).getAllByRole('link').map((link) => link.textContent)).toEqual(['Home', 'Province KPIs'])
+    expect(within(menu).getByRole('button', { name: 'Scenario 1' })).toBeInTheDocument()
     expect(within(menu).getAllByRole('button').map((button) => button.textContent?.trim())).toContain('Scenario 1')
     expect(screen.getByRole('button', { name: 'Look up terms' })).toBeInTheDocument()
     expect(within(menu).queryByRole('link', { name: 'Glossary' })).not.toBeInTheDocument()

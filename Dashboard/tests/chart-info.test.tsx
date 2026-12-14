@@ -49,7 +49,7 @@ describe('chart tooltip display', () => {
   it('renders the supplied unit with tooltip values', () => {
     render(<ChartInfo active label={2030} yearLabel="Year" format={(value) => value.toFixed(2)} unit="t/ha" payload={[{ name: 'Yield', value: 4.25, color: '#217348' }]} />)
 
-    expect(screen.getByText('Year 2030')).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('Year 2030')
     expect(screen.getByText('4.25')).toBeInTheDocument()
     expect(screen.getByText('t/ha')).toHaveClass('chart-info-unit')
   })

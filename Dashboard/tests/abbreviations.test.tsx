@@ -9,7 +9,7 @@ describe('scenario names in insights', () => {
   it('spells out BAU and 1Mha without scenario colors in both languages', () => {
     document.documentElement.lang = 'vi'
     const { container, rerender } = render(<EmphasizedNumbers text="BAU compared with 1Mha" />)
-    expect(container.textContent).toBe('canh tác như thường lệ compared with đề án một triệu hecta lúa chất lượng cao, phát thải thấp')
+    expect(container.textContent).toBe('canh tác như thường lệ compared with Đề án một triệu héc ta lúa chất lượng cao, phát thải thấp')
     expect(container.querySelectorAll('abbr')).toHaveLength(0)
     expect(container.querySelector('.scenario-insight-model')).not.toHaveClass('scenario-model-bau')
     expect(container.querySelector('.scenario-insight-model')).not.toHaveClass('scenario-model-one-mha')

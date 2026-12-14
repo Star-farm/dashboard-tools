@@ -86,3 +86,6 @@ Thumbs.db
 .ipynb_checkpoints/
 docs/_build/
 site/
+
+# Local maintenance decision trails
+/Dashboard/.audit/

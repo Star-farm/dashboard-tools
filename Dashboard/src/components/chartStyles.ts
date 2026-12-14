@@ -1,7 +1,9 @@
 import { createElement } from 'react'
-import type { Bau3Condition } from '../shared/bau3Types'
 import ChartMarker from './ChartMarker'
 
+
+export const bau3Conditions = ['severeShortage', 'severeNormal', 'mildShortage', 'mildNormal'] as const
+export type Bau3Condition = typeof bau3Conditions[number]
 
 export const SCENARIO_COLORS = { bau: '#b8322b', oneMha: '#217348' } as const
 export const CHART_TICK = { fill: '#30452e', fontSize: 'var(--chart-axis-size)', fontWeight: 500 } as const

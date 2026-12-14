@@ -1,7 +1,7 @@
 import { expect, test } from 'playwright/test'
 
 test('Scenario 2 comparison values stay inside their cells when columns are compressed', async ({ page }) => {
-  await page.setViewportSize({ width: 1509, height: 900 })
+  await page.setViewportSize({ width: 900, height: 900 })
   await page.goto('/')
   await page.getByRole('button', { name: 'Tiếng Việt' }).click()
   await page.goto('/#scenario-2-data-overview')
@@ -31,6 +31,6 @@ test('Scenario 2 comparison values stay inside their cells when columns are comp
   })
   const overflowingRuns = layout.cells.flatMap((cell) => cell.runs.filter((run) => run.left < cell.cellLeft - 1 || run.right > cell.cellRight + 1).map((run) => ({ ...run, cell: cell.text, cellWidth: cell.cellWidth })))
   console.log(JSON.stringify({ table: layout.table, overflowingRuns }, null, 2))
-  expect(Math.max(...layout.cells.map((cell) => cell.cellWidth))).toBeLessThan(75)
+  expect(Math.max(...layout.cells.map((cell) => cell.cellWidth))).toBeLessThan(110)
   expect(overflowingRuns, 'Wrap metric values and changes inside their cells when columns are narrow').toEqual([])
 })

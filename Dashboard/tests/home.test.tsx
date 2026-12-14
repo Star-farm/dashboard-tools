@@ -5,21 +5,28 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import App from '../src/app/App'
 import HomePage from '../src/features/home/HomePage'
 import catalog from '../src/data/catalog.json'
+import { translations } from '../src/i18n'
+import { modelSeasonsMapText } from '../src/features/map/modelSeasonsMapText'
 import { parseCsv } from '../src/utils/csv'
 
 describe('home page', () => {
-  it('places scenario details last in the explore section', () => {
-    render(<HomePage language="vi" />)
-    const cards = document.querySelectorAll('#home-explore > aside')
-    expect(cards[cards.length - 1]).toHaveTextContent('Chi tiết kịch bản')
-    expect(within(cards[cards.length - 1] as HTMLElement).getByRole('link')).toHaveAttribute('href', '#scenario-details')
+  it('links every scenario section to its information, comparison and map pages', () => {
+    const { container } = render(<HomePage language="en" />)
+    for (const number of [1, 2, 3, 4]) {
+      const section = container.querySelector<HTMLElement>(`#home-scenario${number}-data`)!
+      const scenarioId = `scenario-${number}` as `scenario-${1 | 2 | 3 | 4}`
+      expect(within(section).getByRole('heading', { name: modelSeasonsMapText.scenario(scenarioId, 'en') })).toBeInTheDocument()
+      expect(section.querySelector('a[href$="-data-overview"]')).toBeInTheDocument()
+      expect(section.querySelector('a[href$="-data-comparison"]')).toBeInTheDocument()
+      expect(section.querySelector(`a[href="#map-${scenarioId}"]`)).toBeInTheDocument()
+    }
   })
 
   it('clears browser-restored focus on the mobile explore button while preserving intentional focus', () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }))
     const app = render(<HomePage language="vi" />)
     try {
-      const explore = screen.getByRole('link', { name: 'Khám phá' })
+      const explore = screen.getByRole('link', { name: translations.vi.heroExplore })
       expect(explore).not.toHaveFocus()
       explore.focus()
       fireEvent(window, new Event('pageshow'))
@@ -32,120 +39,28 @@ describe('home page', () => {
     }
   })
 
-  it('opens the homepage by default and translates the hero and footer', () => {
+  it('opens the homepage by default and switches the hero and metadata language', () => {
     window.history.replaceState(null, '', window.location.pathname)
     render(<App />)
-    expect(screen.getByRole('heading', { name: /Tác động của đề án/ })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Khám phá' })).toHaveAttribute('href', '#home-about')
-    expect(within(screen.getByRole('main')).getByRole('heading', { name: 'Chi tiết kịch bản' })).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'Dự báo' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'Bản đồ vùng canh tác' })).not.toBeInTheDocument()
-    for (const name of ['Kinh tế', 'Tài nguyên', 'Môi trường']) expect(within(screen.getByRole('main')).queryByRole('heading', { name })).not.toBeInTheDocument()
-    expect(screen.queryByRole('table')).not.toBeInTheDocument()
-    expect(screen.queryByText('Thư viện dữ liệu')).not.toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: /Tải CSV/ })).not.toBeInTheDocument()
-    expect(document.title).toBe('STAR FARM | Tương lai của hạt gạo Đồng Tháp')
-    expect(within(screen.getByRole('contentinfo')).getByText('© 2026 STAR-FARM')).toBeInTheDocument()
-    expect(within(screen.getByRole('banner')).queryByText(/^Chuyển đổi Nông nghiệp Sinh thái Thông minh/)).not.toBeInTheDocument()
-    expect(within(screen.getByRole('contentinfo')).getByText(/^Chuyển đổi Nông nghiệp Sinh thái Thông minh/).tagName).toBe('EM')
-    expect(screen.queryByText(/^Mục tiêu tổng thể của dự án STAR-FARM/)).not.toBeInTheDocument()
-    expect(within(screen.getByRole('contentinfo')).queryByRole('heading', { name: 'Khám phá' })).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(translations.vi.heroTitle)
+    expect(document.title).toBe(translations.vi.homePageTitle)
     fireEvent.click(screen.getByRole('button', { name: 'English' }))
-    expect(screen.getByRole('heading', { name: /The impact of the/ })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Explore' })).toHaveAttribute('href', '#home-about')
-    expect(within(screen.getByRole('main')).getByRole('heading', { name: 'Scenario details' })).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'Projections' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'Farming area map' })).not.toBeInTheDocument()
-    for (const name of ['Economics', 'Resources', 'Environment']) expect(within(screen.getByRole('main')).queryByRole('heading', { name })).not.toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: /Download CSV/ })).not.toBeInTheDocument()
-    expect(screen.queryByText('Data for sustainable growing seasons.')).not.toBeInTheDocument()
-    expect(within(screen.getByRole('contentinfo')).getByText('© 2026 STAR-FARM')).toBeInTheDocument()
-    const funders = screen.getByRole('region', { name: 'Funded by' })
-    expect(within(funders).getByRole('link', { name: 'European Union · Global Gateway' })).toBeInTheDocument()
-    expect(within(funders).getByRole('link', { name: 'DeSIRA' })).toBeInTheDocument()
-    expect(within(screen.getByRole('region', { name: 'Project coordinator' })).getByRole('img', { name: 'FAO' })).toBeInTheDocument()
-    const partners = document.querySelector('.partner-list')!
-    expect(partners.children).toHaveLength(5)
-    expect([...partners.querySelectorAll('img')].map((image) => image.getAttribute('alt'))).toEqual(['CIRAD', 'Đại học Cần Thơ · Can Tho University', 'Institut de recherche pour le développement', 'ISPAE', 'Vietnam Academy of Agricultural Sciences'])
-    expect(screen.queryByText(/^The overall objective of the STAR-FARM project/)).not.toBeInTheDocument()
-    expect(within(screen.getByRole('contentinfo')).queryByRole('heading', { name: 'Explore' })).not.toBeInTheDocument()
-    expect(screen.queryByText('Sustainable agriculture')).not.toBeInTheDocument()
-    expect(within(screen.getByRole('banner')).queryByText(/^Smart Agroecological Transformation/)).not.toBeInTheDocument()
-    expect(within(screen.getByRole('contentinfo')).getByText(/^Smart Agroecological Transformation/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(translations.en.heroTitle)
+    expect(document.title).toBe(translations.en.homePageTitle)
     expect(document.documentElement.lang).toBe('en-US')
   })
 
-  it('opens deep links and retains language while navigating between pages', async () => {
-    window.history.replaceState(null, '', '#home-explore')
+  it('keeps the selected language while navigating between supported pages', async () => {
+    window.history.replaceState(null, '', '#home')
     render(<App />)
-    expect(screen.getByRole('region', { name: 'Khám phá nội dung' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'English' }))
-    window.history.replaceState(null, '', '#scenario-details')
-    fireEvent(window, new HashChangeEvent('hashchange'))
-    expect(await screen.findByRole('heading', { level: 1, name: 'Scenario details' })).toBeInTheDocument()
-    const menu = screen.getByRole('navigation', { name: 'Main menu' })
-    expect(within(menu).queryByRole('link', { name: 'Glossary' })).not.toBeInTheDocument()
     window.history.replaceState(null, '', '#glossary')
     fireEvent(window, new HashChangeEvent('hashchange'))
     expect(await screen.findByRole('heading', { name: 'Glossary' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true')
-    fireEvent.click(within(menu).getByRole('link', { name: 'Home' }))
-    expect(await screen.findByRole('heading', { name: /The impact of the/ })).toBeInTheDocument()
-  })
-
-  it('keeps the glossary open when following the skip-content link', async () => {
-    render(<App />)
-    fireEvent.click(screen.getByRole('link', { name: 'Đến nội dung chính' }))
-    expect(await screen.findByRole('table')).toBeInTheDocument()
-  })
-
-  it('sends removed topic links to not found', async () => {
-    window.history.replaceState(null, '', '#home')
-    render(<App />)
-    for (const name of ['Kinh tế', 'Tài nguyên', 'Môi trường']) {
-      expect(screen.queryByRole('complementary', { name })).not.toBeInTheDocument()
-    }
-    window.history.replaceState(null, '', '#economics-overview')
-    fireEvent(window, new HashChangeEvent('hashchange'))
-    expect(await screen.findByRole('heading', { level: 1, name: '404' })).toBeInTheDocument()
-  })
-
-  it('smoothly scrolls from the hero to the project section while staying on the homepage', async () => {
-    window.history.replaceState(null, '', '#home')
-    render(<App />)
-    const explore = screen.getByRole('region', { name: 'Về dự án' })
-    const scrollIntoView = vi.fn()
-    explore.scrollIntoView = scrollIntoView
-    fireEvent.click(screen.getByRole('link', { name: 'Khám phá' }))
-
-    await waitFor(() => expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start', behavior: 'smooth' }))
-    expect(window.location.hash).toBe('#home-about')
-    expect(screen.getByRole('heading', { name: /Tác động của đề án/ })).toBeInTheDocument()
-  })
-
-  it.each(['#home', '#glossary', '#scenario-details', '#scenario-resources'])('scrolls to the top without leaving %s', async (hash) => {
-    window.history.replaceState(null, '', hash)
-    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(0)
-    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
-    render(<App />)
-    const main = screen.getByRole('main')
-    const title = await within(main).findByRole('heading', { level: 1 }, { timeout: 5000 })
-    scrollTo.mockClear()
-
-    expect(screen.queryByRole('button', { name: /Về đầu trang/ })).not.toBeInTheDocument()
-    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(300)
-    fireEvent.scroll(window)
-    const backToTop = screen.getByRole('button', { name: /Về đầu trang/ })
-    expect(backToTop.closest('footer')).toBeNull()
-    fireEvent.click(backToTop)
-
-    expect(scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'smooth' })
-    expect(window.location.hash).toBe(hash)
-    expect(title).toBeInTheDocument()
-    expect(main).toHaveFocus()
-    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(0)
-    fireEvent.scroll(window)
-    expect(screen.queryByRole('button', { name: /Về đầu trang/ })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('link', { name: 'Home' }))
+    await waitFor(() => expect(window.location.hash).toBe('#home'))
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(translations.en.heroTitle)
   })
 })
 

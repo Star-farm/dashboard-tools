@@ -1,15 +1,14 @@
 import { parseCsv } from '../utils/csv.ts'
-import { bau3Conditions } from './bau3Types.ts'
-import type { Bau3Condition } from './bau3Types.ts'
-import type { Bau3Family } from './bau3Types.ts'
 import { scenarioMetrics } from './scenarioTypes'
 import type { ScenarioMetric } from './scenarioTypes'
 import type { EconomicRow, EconomicFilters } from './economicsData.ts'
 
 export const cropPeriods = ['early', 'middle', 'late'] as const
 export type CropPeriod = typeof cropPeriods[number]
+const bau3Conditions = ['severeShortage', 'severeNormal', 'mildShortage', 'mildNormal'] as const
+type Bau3Condition = typeof bau3Conditions[number]
+export type SeasonalFamily = 'bau3s' | 'bau2s' | 'bauss' | 'oneMha' | 'bau'
 export type SeasonalMetric = ScenarioMetric | 'awd'
-export type SeasonalFamily = Bau3Family | 'bau'
 export type SeasonalTopic = 'economics' | 'resources' | 'environment' | 'all'
 export interface SeasonalConfig { topic: SeasonalTopic; kind: 'overview' | 'comparison' | 'family'; family?: SeasonalFamily; scenarioCode?: string; metrics?: SeasonalMetric[] }
 export const seasonalMetricGroups: Record<SeasonalTopic, SeasonalMetric[]> = {

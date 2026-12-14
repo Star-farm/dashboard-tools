@@ -6,11 +6,9 @@
 
 `src/app/usePageNavigation.ts` is the route table. When a new page is added, add its hash mapping and `Page` type, lazy-load its component in `App.tsx`, add page metadata in `src/i18n/useLanguage.ts`, and add its user-facing navigation link.
 
-## Scenario details
+## Scenario analyses
 
-`src/features/scenarios/ScenarioDetailsPage.tsx` owns the scenario detail page. It loads packed `src/data/scenario-details.json` and shared seasonal data, then applies scenario and province filters before presenting metrics.
-
-`src/components/AnalysisView.tsx` lets scenario pages switch between annual and seasonal analyses. It lazy-loads `src/shared/SeasonalComparison.tsx`; seasonal records are unpacked by `src/shared/seasonalData.ts`. Reused filters and display labels live in `src/shared/`.
+The scenario 1–4 data and comparison pages implement annual and crop-season scopes directly. Shared labels and units live in `src/shared/seasonalFormatting.ts`; CSV aggregation and packed seasonal data live in `src/shared/seasonalData.ts` and `scripts/build-scenario-data.mjs`.
 
 ## Scenario tables and maps
 
@@ -20,4 +18,4 @@ Scenario information and comparison pages live under `src/features/map/Scenario*
 
 ## Prepared data
 
-`scripts/build-scenario-data.mjs` reads the paired Dashboard CSV sources and produces scenario details and packed seasonal rows. `scripts/build-model-seasons-map-data.mjs` and `scripts/build-model-seasons-map-geometry.mjs` produce the map summaries, plot arrays, and geometry. See [data pipeline](DATA_PIPELINE.md) for source definitions, counts, and validation requirements.
+`scripts/build-scenario-data.mjs` reads the paired Dashboard CSV sources and produces packed seasonal rows. `scripts/build-model-seasons-map-data.mjs` and `scripts/build-model-seasons-map-geometry.mjs` produce the map summaries, plot arrays, and geometry. See [data pipeline](DATA_PIPELINE.md) for source definitions, counts, and validation requirements.

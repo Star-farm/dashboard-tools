@@ -13,8 +13,9 @@ describe('shared chart series legend', () => {
     ]} />)
 
     expect(screen.getByRole('group', { name: label })).toBeInTheDocument()
-    expect(screen.getByText('Series A')).toBeInTheDocument()
-    expect(screen.getByText('Series B')).toBeInTheDocument()
+    const entries = container.querySelectorAll('li')
+    expect(entries[0]).toHaveTextContent('Series A')
+    expect(entries[1]).toHaveTextContent('Series B')
     expect(container.querySelectorAll('.chart-legend-swatch')).toHaveLength(2)
     expect(container.querySelector('.chart-legend-swatch--bar')).toBeInTheDocument()
   })

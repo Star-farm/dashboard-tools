@@ -358,7 +358,7 @@ export default function PlotMap({
         vectorEffect="non-scaling-stroke"
       />
     ))
-  }, [geometry, values, breaks, metric, colors])
+  }, [geometry, values, breaks, colors])
 
   function plotIdAtPoint(point: { x: number; y: number }): number | null {
     if (typeof Path2D === 'undefined') return null
@@ -538,7 +538,7 @@ export default function PlotMap({
         return <path key={`province-summary-${feature.properties.provinceCode}`} d={path} fill={fill} fillOpacity={0.78} fillRule="evenodd" stroke="#526b55" strokeWidth={1.6} vectorEffect="non-scaling-stroke"><title>{feature.properties.provinceName}</title></path>
       })}
     </g>
-  }, [provinceValues, adminBoundaryGeometry, metric, breaks, colors])
+  }, [provinceValues, adminBoundaryGeometry, breaks, colors])
   const adminPaths = useMemo(() => {
     if (!adminBoundaryGeometry) return null
     const { provinces, wards } = adminBoundaryGeometry

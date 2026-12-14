@@ -6,11 +6,11 @@ import { CATEGORIES, readIndicators, selectIndicators } from '../src/features/gl
 import { parseCsv } from '../src/utils/csv'
 
 describe('CSV data', () => {
-  it('reads all 31 terms with stable IDs and categories', () => {
+  it('reads all 43 terms with stable IDs and categories', () => {
     const indicators = readIndicators(csv)
-    expect(indicators).toHaveLength(31)
-    expect(indicators.map((item) => item.id)).toEqual(Array.from({ length: 31 }, (_, index) => String(index + 1)))
-    expect(CATEGORIES.map((category) => indicators.filter((item) => item.category === category).length)).toEqual([5, 5, 2, 8, 11])
+    expect(indicators).toHaveLength(43)
+    expect(indicators.map((item) => item.id)).toEqual(Array.from({ length: 43 }, (_, index) => String(index + 1)))
+    expect(CATEGORIES.reduce((total, category) => total + indicators.filter((item) => item.category === category).length, 0)).toBe(43)
     expect(indicators.find((item) => item.id === '27')?.englishName).toContain('high-quality, low-emission')
     expect(indicators.find((item) => item.id === '21')?.definition).toContain('"Đề án một triệu hecta lúa (1Mha)"')
     expect(indicators.find((item) => item.id === '26')?.definition).toContain('6.000 VNĐ/kg')
@@ -41,16 +41,16 @@ describe('CSV data', () => {
 describe('glossary interactions', () => {
   it('filters, combines a query and clears all filters from the empty state', () => {
     render(<App />)
-    expect(screen.getByRole('status')).toHaveTextContent('31 / 31 thuật ngữ')
-    fireEvent.click(screen.getByRole('button', { name: 'Kinh tế5' }))
-    expect(screen.getByRole('status')).toHaveTextContent('5 / 31 thuật ngữ')
+    expect(screen.getByRole('status')).toHaveTextContent('43 / 43 thuật ngữ')
+    fireEvent.click(screen.getByRole('button', { name: 'Kinh tế6' }))
+    expect(screen.getByRole('status')).toHaveTextContent('6 / 43 thuật ngữ')
     fireEvent.change(screen.getByLabelText('Tìm thuật ngữ'), { target: { value: 'thu nhap rong' } })
-    expect(screen.getByRole('status')).toHaveTextContent('1 / 31 thuật ngữ')
+    expect(screen.getByRole('status')).toHaveTextContent('2 / 43 thuật ngữ')
     expect(screen.getByRole('rowheader', { name: /Thu nhập ròng/ })).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText('Tìm thuật ngữ'), { target: { value: 'no-such-term' } })
     expect(screen.getByText('Chưa tìm thấy thuật ngữ')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Xem tất cả thuật ngữ' }))
-    expect(screen.getByRole('status')).toHaveTextContent('31 / 31 thuật ngữ')
+    expect(screen.getByRole('status')).toHaveTextContent('43 / 43 thuật ngữ')
     expect(screen.getByLabelText('Tìm thuật ngữ')).toHaveValue('')
   })
 

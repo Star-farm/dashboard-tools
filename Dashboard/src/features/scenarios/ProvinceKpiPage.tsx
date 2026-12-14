@@ -1,12 +1,11 @@
 import { useState } from 'react'
-import type { Language } from '../../i18n'
+import { scenarioMetricLabel, scenarioSectionLabel, scenarioUnitLabel, translations, type Language } from '../../i18n'
 import { useMapFile, useMapFiles } from '../map/useMapFile'
 import type { MapCurrency } from '../map/mapTypes'
 import { modelSeasonsMapText } from '../map/modelSeasonsMapText'
 import type { ModelSeasonsAnalysisMetric, ModelSeasonsProvince, ModelSeasonsProvinceData, ModelSeasonsScenario } from '../map/modelSeasonsMapData'
 import { modelSeasonsProvinceInfo } from '../map/modelSeasonsMapData'
 import { analysisMeanByVariant } from '../map/scenario1Analysis'
-import { scenarioMetricLabels, scenarioText } from '../../shared/scenarioText'
 import { scenarioMetrics } from '../../shared/scenarioTypes'
 import '../../styles/scenarios.css'
 import '../../styles/province-kpis.css'
@@ -34,7 +33,7 @@ const sections: { id: 'economics' | 'resources' | 'environment'; metrics: ModelS
 const metricKinds = Object.fromEntries(scenarioMetrics.map(({ id, kind }) => [id, kind])) as Record<(typeof scenarioMetrics)[number]['id'], (typeof scenarioMetrics)[number]['kind']>
 
 export default function ProvinceKpiPage({ language }: { language: Language }) {
-  const t = scenarioText[language]
+  const t = translations[language]
   const [scenarioId, setScenarioId] = useState<ModelSeasonsScenario>('scenario-1')
   const [province, setProvince] = useState<ModelSeasonsProvince>('dong-thap')
   const [variantId, setVariantId] = useState('')
@@ -79,14 +78,15 @@ export default function ProvinceKpiPage({ language }: { language: Language }) {
       : number.format(displayValue)
   }
   const unit = (metric: ModelSeasonsAnalysisMetric) => {
-    if (metric === 'awd' || metricKinds[metric] === 'percentage') return '%'
-    if (metricKinds[metric] === 'money') return language === 'vi' ? 'VND/ha' : 'USD/ha'
+    if (metric === 'awd') return '%'
     const kind = metricKinds[metric]
-    return t[`${kind}Unit`]
+    if (kind === 'percentage') return '%'
+    if (kind === 'money') return language === 'vi' ? 'VND/ha' : 'USD/ha'
+    return scenarioUnitLabel(language, kind)
   }
   const metricLabel = (metric: ModelSeasonsAnalysisMetric) => metric === 'awd'
     ? language === 'vi' ? 'Tỷ lệ áp dụng AWD' : 'AWD adoption rate'
-    : scenarioMetricLabels[language][metric]
+    : scenarioMetricLabel(language, metric)
 
   return (
     <div className="scenario-page province-kpi-page page-shell" id="province-kpis">
@@ -124,7 +124,7 @@ export default function ProvinceKpiPage({ language }: { language: Language }) {
                   {sections.map((section) => {
                     const available = section.metrics.filter((metric) => metricValue(metric) !== null)
                     if (!available.length) return null
-                    const sectionLabel = section.id === 'environment' ? t.sustainability : t[section.id]
+                    const sectionLabel = scenarioSectionLabel(language, section.id)
                     return <span key={section.id}> {language === 'vi' ? 'Nhóm chỉ số' : 'Indicators'} {sectionLabel.toLocaleLowerCase(language)}: {available.map((metric, index) => <span key={metric}>{index > 0 ? '; ' : ''}{metricLabel(metric)}: <strong>{formatValue(metricValue(metric), metric)} {unit(metric)}</strong></span>)}.</span>
                   })}
                 </p>
@@ -154,12 +154,12 @@ export default function ProvinceKpiPage({ language }: { language: Language }) {
               </div>
               {sections.map((section, index) => (
                 <section className="scenario-section" id={`province-kpi-${section.id}`} aria-labelledby={`province-kpi-${section.id}-title`} key={section.id}>
-                  <h2 id={`province-kpi-${section.id}-title`}><span>{index + 1}.</span> {section.id === 'environment' ? t.sustainability : t[section.id]}</h2>
+                  <h2 id={`province-kpi-${section.id}-title`}><span>{index + 1}.</span> {scenarioSectionLabel(language, section.id)}</h2>
                   <dl className={`scenario-kpis ${section.id === 'economics' ? 'economic-kpis' : ''}`}>
                     {section.metrics.map((metric) => {
                       const value = metricValue(metric)
                       return <div className="scenario-kpi" key={metric}>
-                        <dt title={metric === 'roi' ? t.roiNote : undefined}>{metricLabel(metric)}</dt>
+                        <dt title={metric === 'roi' ? t.scenarioRoiNote : undefined}>{metricLabel(metric)}</dt>
                         <dd className={`scenario-kpi-value${unit(metric) === '%' ? ' scenario-kpi-value--percent' : ''}`}><strong>{formatValue(value, metric)}</strong><span>{unit(metric)}</span></dd>
                         <dd className="scenario-kpi-change">{periodLabel} · {selectedVariant.yearStart}–{selectedVariant.yearEnd}</dd>
                       </div>

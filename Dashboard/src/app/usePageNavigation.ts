@@ -22,9 +22,8 @@ function pageForHash(hash: string, previous: Page = 'home'): Page {
   if (hash === '#scenario-4-data-comparison') return 'scenario4Comparison'
   if (hash === '#province-kpis') return 'provinceKpis'
   if (['#glossary', '#search-panel', '#definitions'].includes(hash)) return 'glossary'
-  if (['', '#home', '#home-about', '#home-explore', '#datasets'].includes(hash)) return 'home'
+  if (['', '#home', '#home-about'].includes(hash)) return 'home'
   if (hash === '#main-content') return previous
-  if (hash === '#partners') return 'home'
   return 'notFound'
 }
 

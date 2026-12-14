@@ -95,7 +95,9 @@ describe('interactive plot map', () => {
 
   it('opens a plot popup with plot values only and closes with Escape', () => {
     const { rerender } = render(<PlotMap {...props} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Area 0' }))
+    const map = document.querySelector<SVGSVGElement>('.plot-map-svg')!
+    map.focus()
+    fireEvent.keyDown(map, { key: 'Enter' })
     const popup = screen.getByRole('dialog', { name: 'Area 0' })
     expect(within(popup).getByText('52.5')).toBeInTheDocument()
     expect(within(popup).getByText('6.5')).toBeInTheDocument()
@@ -103,33 +105,29 @@ describe('interactive plot map', () => {
     rerender(<PlotMap {...props} yieldValues={[7]} incomeValues={[100]} />)
     expect(within(popup).getByText('7')).toBeInTheDocument()
     expect(popup).not.toHaveTextContent('100')
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Close plot information' }), { key: 'Escape' })
+    fireEvent.keyDown(map, { key: 'Escape' })
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it.each(['Enter', ' '])('opens a plot popup with %s from the keyboard', (key) => {
-    render(<PlotMap {...props} />)
-    const plot = screen.getByRole('button', { name: 'Area 0' })
-    plot.focus()
-    fireEvent.keyDown(plot, { key })
+    const { container } = render(<PlotMap {...props} />)
+    const map = container.querySelector<SVGSVGElement>('.plot-map-svg')!
+    map.focus()
+    fireEvent.keyDown(map, { key })
     expect(screen.getByRole('dialog', { name: 'Area 0' })).toBeInTheDocument()
   })
 
-  it('distinguishes dragging from clicking a plot and supports pointer capture selection', () => {
+  it('does not open a popup for a drag and supports keyboard selection', () => {
     vi.stubGlobal('PointerEvent', MouseEvent)
     const { container } = render(<PlotMap {...props} />)
-    const svg = container.querySelector('.plot-map-svg')!
+    const svg = container.querySelector<SVGSVGElement>('.plot-map-svg')!
     Object.assign(svg, { setPointerCapture: vi.fn(), hasPointerCapture: () => false })
-    const plot = screen.getByRole('button', { name: 'Area 0' })
-    fireEvent.pointerDown(plot, { button: 0, clientX: 50, clientY: 50 })
+    fireEvent.pointerDown(svg, { button: 0, clientX: 50, clientY: 50 })
     fireEvent.pointerMove(svg, { clientX: 80, clientY: 80 })
     fireEvent.pointerUp(svg, { clientX: 80, clientY: 80 })
-    fireEvent.click(plot, { detail: 1 })
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    fireEvent.pointerDown(plot, { button: 0, clientX: 50, clientY: 50 })
-    fireEvent.pointerUp(svg, { clientX: 50, clientY: 50 })
+    svg.focus()
+    fireEvent.keyDown(svg, { key: 'Enter' })
     expect(screen.getByRole('dialog', { name: 'Area 0' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Close plot information' }))
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 })

@@ -1,6 +1,6 @@
 # STAR-FARM Dashboard
 
-The Dashboard is a static, bilingual (Vietnamese and English) React application for exploring prepared STAR-FARM rice-farming scenario results in Dong Thap, Vietnam. It presents scenario details, seasonal indicators, province KPIs, scenario maps, and a glossary. It does not run the simulation or call a live model API.
+The Dashboard is a static, bilingual (Vietnamese and English) React application for exploring prepared STAR-FARM rice-farming scenario results in Dong Thap, Vietnam. It presents scenario tables and charts, province KPIs, scenario maps, and a glossary. It does not run the simulation or call a live model API.
 
 ## Features
 
@@ -12,7 +12,7 @@ The Dashboard is a static, bilingual (Vietnamese and English) React application 
 
 The Dashboard presents prepared outputs from STAR-FARM rice-farming simulations. BAU means Business As Usual. 1M_HA is the modeled one-million-hectare program scenario. Comparison pages also distinguish modeled climate and resource conditions, such as severe or mild weather and water shortage or normal supply. These labels describe model configurations. Attribute a difference to one practice only when the comparison controls for the other conditions. See [data and GIS](docs/DATA_PIPELINE.md) for periods, populations, and interpretation limits.
 
-Scenario details group financial, resource, and environmental indicators and compare modeled outcomes. Scenario maps display plot-level yield and income for the selected province, year, and harvest.
+Scenario information and comparison pages group financial, resource, and environmental indicators. Scenario maps display plot-level yield and income for the selected province, year, and harvest.
 
 See [Internationalization](docs/INTERNATIONALIZATION.md) for locale dictionaries, dynamic display labels, and bilingual regression checks.
 
@@ -71,7 +71,7 @@ Run from Dashboard/.
 | npm run test:coverage | Run Vitest coverage. |
 | npm run e2e | Start local Vite on 4174, run Playwright in Microsoft Edge, then stop Vite. |
 | npm run quality:check | Run format, lint, typecheck, tests, and build. |
-| npm run data:scenarios | Regenerate scenario details and seasonal JSON. |
+| npm run data:scenarios | Regenerate packed seasonal JSON. |
 | npm run data:model-seasons-map | Rebuild scenario map values and geometry. |
 | npm run data:all | Run scenario and scenario-map data generators. |
 | npm run images:optimize | Generate hero image variants. |

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import ScenarioComparisonChart from '../src/components/ScenarioComparisonChart'
-import { bau3Text } from '../src/shared/bau3Text'
+import { translations } from '../src/i18n'
 
 const point = (year: number, value: number) => ({ year, severeShortage: value, severeNormal: value + 1, mildShortage: value + 2, mildNormal: value + 3 })
 const props = {
@@ -50,7 +50,7 @@ describe('combined scenario chart', () => {
 
   it('does not invent values when no condition has data', () => {
     const { container } = render(<ScenarioComparisonChart {...props} baseline={[]} oneMha={[]} />)
-    expect(screen.getByText(bau3Text.en.noData)).toBeInTheDocument()
+    expect(screen.getByText(translations.en.bau3NoData)).toBeInTheDocument()
     expect(container.querySelectorAll('path.recharts-line-curve')).toHaveLength(0)
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
   })

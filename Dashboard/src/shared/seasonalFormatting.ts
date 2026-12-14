@@ -1,13 +1,12 @@
-import type { Language } from '../i18n'
-import { scenarioMetricLabels, scenarioText } from './scenarioText'
+import { scenarioMetricLabel, scenarioUnitLabel, translations, type Language } from '../i18n'
 import { scenarioMetrics } from './scenarioTypes'
 import type { SeasonalMetric } from './seasonalData'
 import { formatQuantity } from '../utils/formatQuantity'
 
-export const seasonalLabel = (metric: SeasonalMetric, language: Language) => metric === 'awd' ? scenarioText[language].awd : metric === 'fertilizer' && language === 'vi' ? 'Sử dụng phân bón' : scenarioMetricLabels[language][metric]
+export const seasonalLabel = (metric: SeasonalMetric, language: Language) => metric === 'awd' ? translations[language].scenarioAwd : metric === 'fertilizer' && language === 'vi' ? 'Sử dụng phân bón' : scenarioMetricLabel(language, metric)
 export function seasonalUnit(metric: SeasonalMetric, language: Language) {
   const kind = metric === 'awd' ? 'percentage' : scenarioMetrics.find((item) => item.id === metric)!.kind
-  return kind === 'money' ? language === 'vi' ? 'VNĐ/ha' : 'USD/ha' : kind === 'percentage' ? '%' : scenarioText[language][`${kind}Unit`]
+  return kind === 'money' ? language === 'vi' ? 'VNĐ/ha' : 'USD/ha' : kind === 'percentage' ? '%' : scenarioUnitLabel(language, kind)
 }
 export function seasonalChartUnit(metric: SeasonalMetric, language: Language) {
   const unit = seasonalUnit(metric, language)

@@ -3,14 +3,12 @@ import ChartUnitLabel from './ChartUnitLabel'
 import { CHART_TICK, scenarioColor, scenarioLineStyle } from './chartStyles'
 import { useId, useState } from 'react'
 import { Bar, CartesianGrid, LabelList, Line, ComposedChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import type { Language } from '../i18n'
+import { bau3ConditionLabel, translations, type Language } from '../i18n'
 import { yearTicks } from '../utils/yearTicks'
 import { lineAxisScale } from '../utils/lineAxisScale'
 import { distinctAxisFormatter } from '../utils/distinctAxisFormatter'
 import { zeroBasedAxisScale } from '../utils/zeroBasedAxisScale'
-import { bau3Conditions } from '../shared/bau3Types'
-import type { Bau3Condition } from '../shared/bau3Types'
-import { bau3Text } from '../shared/bau3Text'
+import { bau3Conditions, type Bau3Condition } from './chartStyles'
 import ConditionFilters, { ConditionLegend } from './ConditionFilters'
 import { useConditionFilters } from './useConditionFilters'
 import '../styles/scenario-comparison-chart.css'
@@ -44,7 +42,7 @@ export default function ScenarioComparisonChart({ language, title, baselineLabel
   const filters = useConditionFilters()
   const [model, setModel] = useChartSelection<'all' | 'bau' | 'oneMha'>('model', 'all')
   const [year, setYear] = useState(startYear)
-  const t = bau3Text[language]
+  const t = translations[language]
   const vi = language === 'vi'
   const visible = filters.visible
   const visibleModels = (['bau', 'oneMha'] as const).filter((key) => model === 'all' || model === key)
@@ -95,17 +93,17 @@ export default function ScenarioComparisonChart({ language, title, baselineLabel
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 620, height: 340 }} onResize={setWidth}>
           <ComposedChart barGap={1} barCategoryGap="10%" data={points} accessibilityLayer margin={{ top: 30, right: 18, left: 0, bottom: 24 }} onClick={selectYear}>
             <CartesianGrid stroke="#b5c2aa" strokeWidth={1} />
-            <XAxis dataKey="year" type={bars ? 'category' : 'number'} domain={bars ? undefined : [startYear, endYear]} ticks={yearTicks(startYear, endYear, width, 88)} interval={0} allowDecimals={false} tickLine={false} tickMargin={10} axisLine={{ stroke: '#819275' }} tick={CHART_TICK} label={{ value: t.year, position: 'insideBottom', offset: -18, fill: CHART_TICK.fill, fontSize: CHART_TICK.fontSize, fontWeight: CHART_TICK.fontWeight }} />
+            <XAxis dataKey="year" type={bars ? 'category' : 'number'} domain={bars ? undefined : [startYear, endYear]} ticks={yearTicks(startYear, endYear, width, 88)} interval={0} allowDecimals={false} tickLine={false} tickMargin={10} axisLine={{ stroke: '#819275' }} tick={CHART_TICK} label={{ value: t.bau3Year, position: 'insideBottom', offset: -18, fill: CHART_TICK.fill, fontSize: CHART_TICK.fontSize, fontWeight: CHART_TICK.fontWeight }} />
             <YAxis width={width < 420 ? 46 : 68} domain={bars ? barScale.domain : lineScale.domain} ticks={bars ? barScale.ticks : lineScale.ticks} allowDataOverflow tickFormatter={(value) => bars ? barAxisNumber(Number(value)) : formatAxis ? formatAxis(Number(value), lineScale.ticks) : axisNumber(Number(value))} tickLine={false} tickMargin={width < 420 ? 4 : 6} axisLine={{ stroke: '#819275' }} tick={CHART_TICK} />
             {domain[0] <= 0 && domain[1] >= 0 && <ReferenceLine y={0} stroke="#819275" />}
-            <Tooltip shared isAnimationActive={false} content={(tooltipProps) => <ConditionComparisonTooltip {...tooltipProps} language={language} yearLabel={t.year} format={(value) => formatValue(displayChartValue(value))} unit={unit} normalResourceLabel={normalResourceLabel} />} cursor={{ stroke: '#819275', strokeDasharray: '3 3' }} wrapperStyle={{ pointerEvents: 'none', zIndex: 10 }} />
+            <Tooltip shared isAnimationActive={false} content={(tooltipProps) => <ConditionComparisonTooltip {...tooltipProps} language={language} yearLabel={t.bau3Year} format={(value) => formatValue(displayChartValue(value))} unit={unit} normalResourceLabel={normalResourceLabel} />} cursor={{ stroke: '#819275', strokeDasharray: '3 3' }} wrapperStyle={{ pointerEvents: 'none', zIndex: 10 }} />
             <ReferenceLine x={selectedYear} stroke="#687a5c" strokeWidth={1} />
-            {bars ? visibleModels.flatMap((group) => visible.map((key) => <Bar key={group+'_'+key} dataKey={group+'_'+key} name={(group === 'bau' ? baselineLabel : '1Mha')+' · '+t[key]} fill={scenarioColor(group)} stroke={scenarioColor(group)} maxBarSize={20} isAnimationActive={false}><LabelList dataKey={group+'_'+key} position="top" formatter={(amount) => amount == null ? '' : formatValue(displayChartValue(Number(amount)))} style={{ fill: '#30472d', fontSize: 13, fontWeight: 700 }} /></Bar>)) : visibleModels.flatMap((group) => visible.map((key) => <Line key={`${group}_${key}`} type="linear" dataKey={`${group}_${key}`} name={`${group === 'bau' ? baselineLabel : '1Mha'} · ${t[key]}`} {...scenarioLineStyle(group, key)} connectNulls={false} isAnimationActive={false} />))}
+            {bars ? visibleModels.flatMap((group) => visible.map((key) => <Bar key={group+'_'+key} dataKey={group+'_'+key} name={(group === 'bau' ? baselineLabel : '1Mha')+' · '+bau3ConditionLabel(language, key)} fill={scenarioColor(group)} stroke={scenarioColor(group)} maxBarSize={20} isAnimationActive={false}><LabelList dataKey={group+'_'+key} position="top" formatter={(amount) => amount == null ? '' : formatValue(displayChartValue(Number(amount)))} style={{ fill: '#30472d', fontSize: 13, fontWeight: 700 }} /></Bar>)) : visibleModels.flatMap((group) => visible.map((key) => <Line key={`${group}_${key}`} type="linear" dataKey={`${group}_${key}`} name={`${group === 'bau' ? baselineLabel : '1Mha'} · ${bau3ConditionLabel(language, key)}`} {...scenarioLineStyle(group, key)} connectNulls={false} isAnimationActive={false} />))}
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-      {visible.length * visibleModels.length === 1 && <p className="sr-only" aria-live="polite">{t.year} {selectedYear} · {t[visible[0]]} · {visibleModels[0] === 'bau' ? baselineLabel : '1Mha'}: {formatQuantity(display((visibleModels[0] === 'bau' ? baselineYears : oneMhaYears).get(selectedYear)?.[visible[0]]), unit)}</p>}
-    </> : <p className="bau3-no-data">{t.noData}</p>}
+      {visible.length * visibleModels.length === 1 && <p className="sr-only" aria-live="polite">{t.bau3Year} {selectedYear} · {bau3ConditionLabel(language, visible[0])} · {visibleModels[0] === 'bau' ? baselineLabel : '1Mha'}: {formatQuantity(display((visibleModels[0] === 'bau' ? baselineYears : oneMhaYears).get(selectedYear)?.[visible[0]]), unit)}</p>}
+    </> : <p className="bau3-no-data">{t.bau3NoData}</p>}
     {hasData && <section className="scenario-encoding-legend" aria-label={vi ? 'Chú giải biểu đồ' : 'Chart legend'}>
       <p className="chart-legend-caption">{vi ? 'Chú giải:' : 'Legend:'}</p>
       <div className="scenario-encoding-legend-groups">

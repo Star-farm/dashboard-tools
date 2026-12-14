@@ -110,12 +110,7 @@ export default function Scenario1DataPage({ language }: { language: Language }) 
       <button type="button" title={t.annualAverage} aria-pressed={scope === 'annual'} onClick={() => setScope('annual')}>{t.annualAverage}</button>
       <button type="button" title={t.bySeason} aria-pressed={scope === 'season'} onClick={() => setScope('season')}>{t.bySeason}</button>
     </div>
-    <section className="scenario1-filters comparison-filters" aria-label={t.filters}>
-      <h2 className="filter-group-title">{t.filters}</h2>
-      <fieldset><legend>{t.province}</legend><select className="comparison-select" value={province} onChange={(event) => setProvince(event.target.value as ModelSeasonsProvince)}>
-        {provinces.map((item) => <option key={item} value={item}>{modelSeasonsMapText.province(item, language)}</option>)}
-      </select></fieldset>
-    </section>
+    <section className="scenario1-province-selector" aria-labelledby="scenario1-province-title"><h2 className="filter-group-title" id="scenario1-province-title">{t.provinceScope}</h2><div className="scenario1-province-tabs" role="group" aria-labelledby="scenario1-province-title">{provinces.map((item) => <button type="button" key={item} aria-pressed={province === item} onClick={() => setProvince(item)}>{modelSeasonsMapText.province(item, language)}</button>)}</div></section>
     <div className="economic-results-toolbar"><p role="status"><strong>{variants.length}</strong> {t.configurations}</p></div>
     {error ? <div className="economic-empty" role="alert"><h2>{t.error}</h2><button type="button" className="primary-button" onClick={retry}>{t.retry}</button></div> : loading ? <p className="scenario1-loading" role="status">{t.loading}</p> : variants.length === 0 ? <div className="economic-empty"><h2>{t.empty}</h2></div> : <>
       <div className="economic-pivot"><div className="economic-table-region scenario1-overview-region" role="region" aria-label={t.tableCaption} tabIndex={0}>
@@ -184,7 +179,6 @@ export default function Scenario1DataPage({ language }: { language: Language }) 
           })}</dl>
         </article>
       })}</section>
-      <p className="scenario1-data-note">{scope === 'season' && `${t.averageAcrossYears} `}{t.aggregationNote} {economicsText[language].roiNote}</p>
     </>}
   </div>
 }

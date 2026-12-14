@@ -25,13 +25,13 @@ describe('desktop header scrolling', () => {
   })
 
   it('keeps a content page header solid while scrolling and navigating by keyboard', () => {
-    render(<SiteHeader language="en" page="scenario" changeLanguage={() => {}} />)
+    render(<SiteHeader language="en" page="provinceKpis" changeLanguage={() => {}} />)
     const header = screen.getByRole('banner')
     expect(header).not.toHaveClass('header-home')
     scrollTo(300)
     expect(header).not.toHaveClass('header-home')
     scrollTo(400)
     fireEvent(window, new HashChangeEvent('hashchange'))
-    expect(within(header).getByRole('link', { name: 'Scenario details' })).toHaveAttribute('aria-current', 'page')
+    expect(within(header).getByRole('link', { name: 'Province KPIs' })).toHaveAttribute('aria-current', 'page')
   })
 })

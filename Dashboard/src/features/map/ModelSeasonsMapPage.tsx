@@ -6,7 +6,7 @@ import { incomeMapColors, mapColors } from './mapData'
 import PlotMap from './PlotMap'
 import { mapText } from './mapText'
 import { modelSeasonsMapText } from './modelSeasonsMapText'
-import { modelSeasonsProvinceInfo, plotValueBreaks } from './modelSeasonsMapData'
+import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
 import type { ModelSeasonsMapManifest, ModelSeasonsPlotData, ModelSeasonsProvince, ModelSeasonsScenario } from './modelSeasonsMapData'
 import { scenario1FacetsForVariant, type Scenario1WeatherId } from './scenario1ConfigurationFacets'
 import { scenario1DataText } from './scenario1DataText'
@@ -60,9 +60,10 @@ export default function ModelSeasonsMapPage({ language, scenarioId }: { language
   const selectedYear = variant ? Math.min(Math.max(year, variant.yearStart), variant.yearEnd) : year
   const currencyCode = language === 'vi' ? 'VND' : 'USD'
   const conversionRate = currency.data?.vndPerUsd ?? 0
-  const displayFactor = metric === 'income' && currencyCode === 'VND' ? conversionRate : 1
-  const rawBreaks = useMemo(() => plotValueBreaks(plotData.data, metric), [plotData.data, metric])
-  const breaks = displayFactor === 1 ? rawBreaks : rawBreaks.map((breakValue) => breakValue * displayFactor)
+  const incomeStep = currencyCode === 'VND' ? 10_000_000 : 10_000_000 / conversionRate
+  const breaks = metric === 'yield'
+    ? Array.from({ length: 9 }, (_, index) => index)
+    : [-Infinity, ...Array.from({ length: 8 }, (_, index) => index * incomeStep)]
   const colors = metric === 'income' ? incomeMapColors : mapColors
   const selectedPlotRecord = plotData.data?.records.find((record) => record.year === selectedYear && record.season === season)
   const yieldValues = selectedPlotRecord?.plotValues.yield ?? emptyValues
@@ -73,11 +74,9 @@ export default function ModelSeasonsMapPage({ language, scenarioId }: { language
   const loading = !mapManifest.data || !plotData.data || !mapGeometry || !currency.data
   const maxYear = variant?.yearEnd ?? 2029
   const isPlaying = playing && selectedYear < maxYear
-  const unit = metric === 'yield' ? t.yieldUnit : t.incomeUnit
-  const legendNumber = metric === 'income' && currencyCode === 'VND'
-    ? new Intl.NumberFormat(language, { notation: 'compact', maximumFractionDigits: 1 })
-    : new Intl.NumberFormat(language, { maximumFractionDigits: language === 'vi' ? 0 : 2 })
-  const formatValue = (numberValue: number) => legendNumber.format(metric === 'income' && currencyCode === 'USD' ? Math.round(numberValue / 100) * 100 : numberValue)
+  const unit = metric === 'yield' ? t.yieldUnit : language === 'vi' ? 'tri\u1ec7u VND/ha' : t.incomeUnit
+  const legendNumber = new Intl.NumberFormat(language, { maximumFractionDigits: 0 })
+  const formatValue = (value: number) => legendNumber.format(value)
 
   useEffect(() => {
     if (!isPlaying || loading || hasError) return
@@ -154,6 +153,7 @@ export default function ModelSeasonsMapPage({ language, scenarioId }: { language
         <div className="map-year-control">
           <label htmlFor={`model-seasons-year-${scenarioId}`}>{t.year} <strong>{selectedYear}</strong></label>
           <input id={`model-seasons-year-${scenarioId}`} type="range" min={variant?.yearStart ?? 2029} max={maxYear} step={1} value={selectedYear} onChange={(event) => { setYear(Number(event.target.value)); setPlaying(false) }} />
+          <div className="map-year-ticks" aria-hidden="true">{Array.from({ length: maxYear - (variant?.yearStart ?? 2029) + 1 }, (_, index) => <span key={index} />)}</div>
           <div className="map-year-labels" aria-hidden="true"><span>{variant?.yearStart ?? 2029}</span><span>{Math.round(((variant?.yearStart ?? 2029) + maxYear) / 2)}</span><span>{maxYear}</span></div>
         </div>
         <div className="map-season-control">
@@ -185,7 +185,17 @@ export default function ModelSeasonsMapPage({ language, scenarioId }: { language
           </div>
           <div className="map-legend" aria-label={`${t.legendTitle} ${t[metric]} (${unit})`}>
             <div className="map-legend-title"><strong>{t.legendTitle}</strong><span><strong>{copy.plotValue}</strong> · {provinceName} · {t[metric]} ({unit})</span></div>
-            <div className="map-legend-steps">{colors.map((color, index) => <div key={color}><span style={{ background: color }} /><small title={breaks.length ? `${formatValue(breaks[index])} – ${formatValue(breaks[index + 1])}` : undefined}>{breaks.length === 6 ? `${formatValue(breaks[index])} – ${formatValue(breaks[index + 1])}` : '-'}</small></div>)}</div>
+            <div className="map-legend-steps" style={{ gridTemplateColumns: `repeat(${colors.length}, minmax(0, 1fr))` }}>
+              {colors.map((color, index) => {
+                const factor = metric === 'income' && language === 'vi' ? 1_000_000 : 1
+                const negative = metric === 'income' && index === 0
+                return <div key={index} className="map-legend-step">
+                  <span style={{ background: color }} />
+                  {negative ? <small className="map-legend-negative">&lt; 0</small> : <small className={index === 0 ? 'map-legend-first' : 'map-legend-boundary'}>{formatValue(breaks[index] / factor)}</small>}
+                  {index === colors.length - 1 && <small className="map-legend-last">{formatValue(breaks[index + 1] / factor)}</small>}
+                </div>
+              })}
+            </div>
             <p>{copy.legendNote}</p>
           </div>
           <p className="map-interaction-help" id="map-interaction-help">{copy.instructions}</p>

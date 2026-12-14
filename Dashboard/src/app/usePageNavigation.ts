@@ -2,7 +2,7 @@ import { startTransition, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { getScrollBehavior } from './scrollBehavior'
 
-export type Page = 'home' | 'modelScenario1Map' | 'modelScenario2Map' | 'modelScenario3Map' | 'modelScenario4Map' | 'scenario1Data' | 'scenario1Information' | 'scenario1Comparison' | 'scenario2Data' | 'scenario2Information' | 'scenario2Comparison' | 'scenario3Data' | 'scenario3Information' | 'scenario3Comparison' | 'scenario4Data' | 'scenario4Information' | 'scenario4Comparison' | 'glossary' | 'scenario' | 'provinceKpis' | 'notFound'
+export type Page = 'home' | 'modelScenario1Map' | 'modelScenario2Map' | 'modelScenario3Map' | 'modelScenario4Map' | 'scenario1Data' | 'scenario1Information' | 'scenario1Comparison' | 'scenario2Data' | 'scenario2Information' | 'scenario2Comparison' | 'scenario3Data' | 'scenario3Information' | 'scenario3Comparison' | 'scenario4Data' | 'scenario4Information' | 'scenario4Comparison' | 'glossary' | 'provinceKpis' | 'notFound'
 
 function pageForHash(hash: string, previous: Page = 'home'): Page {
   hash = hash.split('?')[0]
@@ -20,7 +20,6 @@ function pageForHash(hash: string, previous: Page = 'home'): Page {
   if (hash === '#scenario-3-data-comparison') return 'scenario3Comparison'
   if (hash === '#scenario-4-data' || hash === '#scenario-4-data-overview') return 'scenario4Information'
   if (hash === '#scenario-4-data-comparison') return 'scenario4Comparison'
-  if (['#scenario-details', '#scenario-economics', '#scenario-resources', '#scenario-sustainability'].includes(hash)) return 'scenario'
   if (hash === '#province-kpis') return 'provinceKpis'
   if (['#glossary', '#search-panel', '#definitions'].includes(hash)) return 'glossary'
   if (['', '#home', '#home-about', '#home-explore', '#datasets'].includes(hash)) return 'home'

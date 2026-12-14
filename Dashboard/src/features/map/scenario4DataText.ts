@@ -16,7 +16,7 @@ const copy = {
     averageScopeNote: 'Giá trị là trung bình có trọng số theo số quan sát mô phỏng. Các mức đầu vào được so sánh trong cùng kênh thị trường.',
     comparisonLegend: 'Chú giải mức đầu vào', summary: 'Nhận xét tổng hợp', selectedSeason: 'Mùa vụ', selectedYear: 'Năm mô phỏng',
     noComparison: 'Chưa đủ dữ liệu chung để so sánh trong phạm vi này.',
-    marketLabel: (id: Scenario4MarketId) => ({ middlemen: 'Thương lái', cooperative: 'Hợp đồng hợp tác xã', combined: 'Thương lái và hợp tác xã' })[id],
+    marketLabel: (id: Scenario4MarketId) => ({ middlemen: 'Thương lái', cooperative: 'Hợp đồng hợp tác xã', combined: 'Kết hợp 2 kênh' })[id],
     inputLabel: (id: Scenario4InputLevel) => id === 'standard' ? 'Đầu vào cơ sở' : 'Đầu vào tăng 30%',
     comparisonSummary: (category: Scenario1AnalysisCategory, rows: { label: string; metric: ModelSeasonsAnalysisMetric; value: number | null; baseline: number | null }[], context: string) => {
       const categoryLabel = category === 'economy' ? 'kinh tế' : category === 'resources' ? 'tài nguyên' : 'môi trường'

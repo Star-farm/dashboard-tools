@@ -1,6 +1,4 @@
 .scenario1-loading { min-height: 180px; display: grid; place-items: center; margin: 0; color: var(--muted); }
-.scenario1-data-note { margin: 0; padding: 14px 24px; background: #f5ecd8; color: #79532f; font-size: var(--text-small); line-height: 1.7; }
-.scenario1-filters { padding-block: 24px; }
 .scenario1-province-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
 .scenario1-province-selector .scenario1-province-tabs { margin-top: 0; }
 #scenario-1-data-comparison .comparison-filters { border-top: 0; }
@@ -16,7 +14,9 @@
 #scenario1-category-panel { margin-top: 20px; }
 .economics-page .economic-pivot .scenario1-overview-region { overflow-x: auto; overflow-y: auto; }
 .scenario1-overview-caption { position: sticky; left: 0; z-index: 4; display: flex; justify-content: center; box-sizing: border-box; width: 100%; padding: 8px; color: var(--forest); background: #fffefa; text-align: center; white-space: nowrap; }
-.economics-page .scenario1-overview-table { width: max-content; min-width: 100%; table-layout: auto; }
+.economics-page .economic-pivot .scenario1-overview-table { width: max-content; min-width: 100%; table-layout: auto; }
+#scenario-1-data-overview .scenario1-province-selector,
+#scenario-3-data-overview .scenario1-province-selector,
 #scenario-4-data-overview .scenario1-province-selector { margin-bottom: 20px; }
 .economics-page .scenario1-overview-table:not(.scenario1-season-table) { --economic-climate-column-width: 245px; }
 .economics-page .scenario1-overview-table col.scenario1-group-column { width: 245px; }
@@ -33,6 +33,7 @@
 #scenario-4-data-overview .scenario1-overview-table .economic-group-heading > th > span { position: sticky; left: 16px; z-index: 3; display: inline-block; white-space: nowrap; background: var(--economic-row-bg, #fffefa); }
 #scenario-3-data-overview .scenario1-overview-table .economic-group-heading .scenario3-pivot-group-title { position: sticky; left: 16px; z-index: 3; display: inline-block; white-space: nowrap; background: var(--economic-row-bg, #fffefa); }
 #scenario-3-data-comparison .scenario3-comparison-values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#scenario-4-data-comparison .comparison-values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .economics-page .scenario1-overview-table .economic-group-heading > th { padding: 8px; }
 .scenario1-overview-table .scenario1-baseline-label { position: sticky; left: 8px; z-index: 2; display: inline-block; }
 .scenario1-overview-table .economic-group-heading button > .economic-pivot-group-title { position: sticky; left: 16px; z-index: 3; flex-shrink: 0; white-space: nowrap; background: var(--economic-row-bg, #fffefa); }
@@ -54,21 +55,25 @@
 .scenario1-chart-tick-mobile { display: none; }
 .scenario3-annual-tick-mobile { display: none; }
 .scenario3-system-label-mobile { display: none; }
+.scenario4-market-label-mobile { display: none; }
 .scenario4-annual-tick-mobile { display: none; }
 .scenario1-comparison-legend { order: 3; display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 0 24px 12px; color: var(--forest); font-size: var(--text-small); line-height: 1.5; }
 .scenario1-comparison-legend span { display: inline-flex; align-items: flex-start; gap: 7px; min-width: 0; }
 .scenario1-comparison-legend i { display: inline-block; flex: 0 0 9px; width: 9px; height: 9px; margin-top: 5px; border-radius: 2px; }
 @media (max-width: 767px) {
-  .scenario1-data-note { padding: 12px 18px; }
   .scenario1-comparison-legend { padding-inline: 17px; }
   #scenario-3-data-comparison .scenario3-comparison-values { grid-template-columns: minmax(0, 1fr); }
   #scenario-3-data-comparison .scenario3-comparison-values > div + div { padding: 10px 0 0; border-top: 1px solid #d5dfcc; border-left: 0; }
+  #scenario-4-data-comparison .comparison-values { grid-template-columns: minmax(0, 1fr); }
+  #scenario-4-data-comparison .comparison-values > div + div { padding: 10px 0 0; border-top: 1px solid #d5dfcc; border-left: 0; }
   .scenario1-chart-tick-desktop { display: none; }
   .scenario1-chart-tick-mobile { display: inline; }
   .scenario3-annual-tick-desktop { display: none; }
   .scenario3-annual-tick-mobile { display: inline; }
   .scenario3-system-label-desktop { display: none; }
   .scenario3-system-label-mobile { display: inline; }
+  .scenario4-market-label-desktop { display: none; }
+  .scenario4-market-label-mobile { display: inline; }
   .scenario4-annual-tick-desktop { display: none; }
   .scenario4-annual-tick-mobile { display: inline; }
 }

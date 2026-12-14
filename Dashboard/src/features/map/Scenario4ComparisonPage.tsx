@@ -3,6 +3,7 @@ import { Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, Respons
 import ChartInfo from '../../components/ChartInfo'
 import ChartSeriesLegend from '../../components/ChartSeriesLegend'
 import ChartUnitLabel from '../../components/ChartUnitLabel'
+import { mobileScenarioLabel } from '../../components/mobileScenarioLabel'
 import EmphasizedNumbers from '../../components/EmphasizedNumbers'
 import { CHART_TICK, SCENARIO_COLORS } from '../../components/chartStyles'
 import { yearTicks } from '../../utils/yearTicks'
@@ -12,7 +13,7 @@ import type { MapCurrency } from './mapTypes'
 import { modelSeasonsMapText } from './modelSeasonsMapText'
 import type { ModelSeasonsAnalysisMetric, ModelSeasonsProvince, ModelSeasonsProvinceData, ModelSeasonsVariant } from './modelSeasonsMapData'
 import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
-import { analysisMean, analysisRecords, analysisSeasons, analysisYears, compareMetric, scenario1AnalysisCategories } from './scenario1Analysis'
+import { analysisMean, analysisRecords, analysisSeasons, analysisYears, scenario1AnalysisCategories } from './scenario1Analysis'
 import { scenario4DataText } from './scenario4DataText'
 import { scenario4InputLevels, scenario4Markets, scenario4Provinces, scenario4Variant, scenario4Variants, type Scenario4InputLevel } from './scenario4Configuration'
 import { seasonalChartUnit, seasonalLabel, seasonalNumber, seasonalUnit } from '../../shared/seasonalFormatting'
@@ -23,6 +24,11 @@ import '../../styles/scenario1-data.css'
 type Scope = 'annual' | 'season'
 type SeasonView = 'seasons' | 'trend'
 const marketColors = { middlemen: SCENARIO_COLORS.bau, cooperative: SCENARIO_COLORS.oneMha, combined: '#58779a' } as const
+const wrapTickLabel = (label: string, maxCharacters: number) => label.split(' ').reduce<string[]>((lines, word) => {
+  const lastLine = lines.at(-1)
+  if (!lastLine || `${lastLine} ${word}`.length > maxCharacters) return [...lines, word]
+  return [...lines.slice(0, -1), `${lastLine} ${word}`]
+}, [])
 
 export default function Scenario4ComparisonPage({ language }: { language: Language }) {
   const t = scenario4DataText(language)
@@ -74,6 +80,12 @@ export default function Scenario4ComparisonPage({ language }: { language: Langua
       ? `${label} · ${t.bySeason.toLocaleLowerCase(language)} ${years[0] ?? ''}–${years.at(-1) ?? ''}`
       : `${label} · ${modelSeasonsMapText.cropSeason(selectedHarvest, language)}`
   const shortLabel = (text: string) => text.length > 22 ? `${text.slice(0, 20)}…` : text
+  const shortMarketLabel = (label: string) => {
+    const market = scenario4Markets.find(({ id }) => t.marketLabel(id) === label)
+    if (!market) return shortLabel(label)
+    if (language === 'vi') return { middlemen: 'Thương lái', cooperative: 'Hợp đồng HTX', combined: 'Kết hợp' }[market.id]
+    return { middlemen: 'Middlemen', cooperative: 'Co-op contract', combined: 'Combined' }[market.id]
+  }
   const marketSeries = scenario4Markets.map(({ id }) => ({ key: id, label: t.marketLabel(id), color: marketColors[id] }))
 
   return <div className="economic-comparison-page page-shell scenario1-comparison-page" id="scenario-4-data-comparison">
@@ -97,7 +109,7 @@ export default function Scenario4ComparisonPage({ language }: { language: Langua
       <aside className="comparison-summary"><h2>{t.summary}</h2><p><EmphasizedNumbers text={summary} emphasisTerms={[...scenario4Markets.map(({ id }) => t.marketLabel(id)), t.inputLabel(inputLevel)]} /></p></aside>
       <div className="comparison-grid">{selectedCategory.metrics.map((metric) => {
         const label = seasonalLabel(metric, language)
-        const title = chartTitle(label)
+        const title = metric === 'income' && scope === 'annual' && language === 'vi' ? 'Thu nhập ròng trên héc ta trung bình năm' : chartTitle(label)
         const points = scope === 'annual'
           ? scenario4Markets.map(({ id }) => ({ label: t.marketLabel(id), value: valueFor(selectedMarkets.find((item) => item.id === id)?.variant, metric) })).map((point) => ({ ...point, value: point.value === null ? null : point.value * plotFactor(metric) }))
           : seasonView === 'seasons'
@@ -115,7 +127,11 @@ export default function Scenario4ComparisonPage({ language }: { language: Langua
                 <YAxis width={68} tickFormatter={(value) => plotNumber.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} /><Tooltip isAnimationActive={false} content={(props) => <ChartInfo {...props} yearLabel={t.selectedYear} format={(value) => plotNumber.format(value)} unit={plotUnit(metric)} language={language} />} />
                 {marketSeries.map(({ key, label: seriesLabel, color }) => <Line key={key} dataKey={key} name={seriesLabel} stroke={color} strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} connectNulls={false} isAnimationActive={false} />)}
               </LineChart> : <BarChart data={points as never[]} accessibilityLayer margin={{ top: 28, right: 16, bottom: 24, left: 0 }} barCategoryGap="25%">
-                <CartesianGrid vertical={false} stroke="#b5c2aa" /><XAxis dataKey="label" axisLine={{ stroke: '#819275' }} tickLine={false} tick={scope === 'annual' ? (props) => { const label = String(props.payload?.value ?? ''); return <g transform={`translate(${props.x},${props.y})`}><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario4-annual-tick-desktop">{label}</text><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario4-annual-tick-mobile">{shortLabel(label)}</text></g> } : (props) => <g transform={`translate(${props.x},${props.y})`}><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight}>{shortLabel(String(props.payload?.value ?? ''))}</text></g>} interval={0} height={54} />
+                <CartesianGrid vertical={false} stroke="#b5c2aa" /><XAxis dataKey="label" axisLine={{ stroke: '#819275' }} tickLine={false} tick={scope === 'annual' ? (props) => {
+                  const label = String(props.payload?.value ?? '')
+                  const renderLabelLines = (lines: string[], className: string) => <text textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className={className}>{lines.map((line, index) => <tspan key={`${line}-${index}`} x="0" dy={index === 0 ? '0.71em' : '1.1em'}>{line}</tspan>)}</text>
+                  return <g transform={`translate(${props.x},${props.y})`}>{renderLabelLines(wrapTickLabel(label, 18), 'scenario4-annual-tick-desktop')}{renderLabelLines(wrapTickLabel(shortMarketLabel(label), 12), 'scenario4-annual-tick-mobile')}</g>
+                } : (props) => <g transform={`translate(${props.x},${props.y})`}><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight}>{shortLabel(String(props.payload?.value ?? ''))}</text></g>} interval={0} height={54} />
                 <YAxis width={68} tickFormatter={(value) => plotNumber.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} /><Tooltip isAnimationActive={false} content={(props) => <ChartInfo {...props} hideEntryName={scope === 'annual'} format={(value) => plotNumber.format(value)} unit={plotUnit(metric)} language={language} />} />
                 {scope === 'annual' ? <Bar dataKey="value" name={t.market} maxBarSize={70} radius={[4, 4, 0, 0]} isAnimationActive={false}>{points.map((_, index) => <Cell key={index} fill={marketColors[scenario4Markets[index].id]} />)}<LabelList dataKey="value" position="top" formatter={(value) => value === null ? '' : plotNumber.format(Number(value))} style={{ fontFamily: 'inherit', fontSize: 'var(--chart-axis-size)', fontWeight: 700, fill: '#30472d' }} /></Bar> : marketSeries.map(({ key, label: seriesLabel, color }) => <Bar key={key} dataKey={key} name={seriesLabel} fill={color} maxBarSize={42} radius={[4, 4, 0, 0]} isAnimationActive={false}><LabelList dataKey={key} position="top" formatter={(value) => value === null ? '' : plotNumber.format(Number(value))} style={{ fontFamily: 'inherit', fontSize: 'var(--chart-axis-size)', fontWeight: 700, fill: '#30472d' }} /></Bar>)}
               </BarChart>}
@@ -124,13 +140,10 @@ export default function Scenario4ComparisonPage({ language }: { language: Langua
           <ChartSeriesLegend language={language} legendTitle={language === 'vi' ? 'Chú giải:' : 'Legend:'} label={t.market} items={marketSeries.map(({ key, label: seriesLabel, color }) => ({ key, label: seriesLabel, color, kind: scope === 'season' && seasonView === 'trend' ? 'line' as const : 'bar' as const }))} />
           {scope === 'annual' && <dl className="comparison-values">{scenario4Markets.map(({ id }) => {
             const value = valueFor(selectedMarkets.find((item) => item.id === id)?.variant, metric)
-            const reference = valueFor(baseline, metric)
-            const change = id === 'middlemen' ? null : compareMetric(value, reference, metric, language, unit(metric))
-            return <div key={id}><dt><span className="comparison-swatch" style={{ backgroundColor: marketColors[id] }} aria-hidden="true" />{t.marketLabel(id)}</dt><dd>{value === null ? '—' : <><strong>{seasonalNumber(value * factor(metric), metric, language)}</strong> <span>{unit(metric)}</span>{change && <small className="economic-comparison-change">({change})</small>}</>}</dd></div>
+            return <div key={id}><dt><span className="comparison-swatch" style={{ backgroundColor: marketColors[id] }} aria-hidden="true" /><span className="scenario4-market-label-desktop">{t.marketLabel(id)}</span><span className="scenario4-market-label-mobile">{mobileScenarioLabel(t.marketLabel(id))}</span></dt><dd>{value === null ? '—' : <><strong>{seasonalNumber(value * factor(metric), metric, language)}</strong> <span>{unit(metric)}</span></>}</dd></div>
           })}</dl>}
         </article>
       })}</div>
-      <p className="scenario1-data-note">{t.averageScopeNote} {t.inputLabel(inputLevel)}.</p>
     </div>}
   </div>
 }

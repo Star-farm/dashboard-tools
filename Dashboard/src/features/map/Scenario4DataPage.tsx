@@ -102,7 +102,6 @@ export default function Scenario4DataPage({ language }: { language: Language }) 
           })}</dl>
         </article>
       })}</section>
-      <p className="scenario1-data-note">{scope === 'season' ? `${t.betweenSeasons} · ` : ''}{t.averageScopeNote}</p>
     </>}
   </div>
 }

@@ -1,7 +1,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Language } from '../../i18n'
-import { colorFor, mapColors } from './mapData'
+import { mapColors } from './mapData'
 import { mapText } from './mapText'
 import type { AdminBoundaryData, PlotGeometry, MapMetric } from './mapTypes'
 import { DEFAULT_MAP_ZOOM, MAX_MAP_ZOOM, MIN_MAP_ZOOM, zoomViewport } from './mapViewport'
@@ -9,34 +9,10 @@ import PlotMapPopup from './PlotMapPopup'
 import MapBasemap, { MapGeographicLabels } from './MapBasemap'
 import { formatQuantity } from '../../utils/formatQuantity'
 
-function incomePlotColor(
-  value: number | null,
-  breaks: number[],
-  colors: readonly string[]
-): string {
-
-  if (value === null || !Number.isFinite(value)) {
-    return colorFor(null, breaks)
-  }
-
-  if (breaks.length !== colors.length + 1) {
-    return colorFor(value, breaks)
-  }
-
-
-  if (value < 0) {
-    return colors[0]
-  }
-
-
-  for (let i = 1; i < colors.length - 1; i++) {
-    if (value < breaks[i + 1]) {
-      return colors[i]
-    }
-  }
-
-
-  return colors[colors.length - 1]
+function plotColor(value: number | null, breaks: number[], colors: readonly string[]): string {
+  if (value === null || !Number.isFinite(value) || breaks.length !== colors.length + 1 || !colors.length) return '#dce1d8'
+  const index = breaks.slice(1, -1).findIndex((limit) => value < limit)
+  return colors[index < 0 ? colors.length - 1 : index]
 }
 
 function plotIdFromTarget(target: EventTarget): number | null {
@@ -365,7 +341,7 @@ export default function PlotMap({
     const grouped = new Map<string, string[]>()
     for (const plot of geometry.plots) {
       const value = values[plot.id] ?? null
-      const color = metric === 'income' ? incomePlotColor(value, breaks, colors) : colorFor(value, breaks)
+      const color = plotColor(value, breaks, colors)
       const group = grouped.get(color)
       if (group) group.push(plot.path)
       else grouped.set(color, [plot.path])
@@ -558,9 +534,7 @@ export default function PlotMap({
         const value = provinceValues[feature.properties.provinceCode]
         const fill = value == null
           ? '#dce1d8'
-          : metric === 'income'
-            ? incomePlotColor(value, breaks, colors)
-            : colorFor(value, breaks)
+          : plotColor(value, breaks, colors)
         return <path key={`province-summary-${feature.properties.provinceCode}`} d={path} fill={fill} fillOpacity={0.78} fillRule="evenodd" stroke="#526b55" strokeWidth={1.6} vectorEffect="non-scaling-stroke"><title>{feature.properties.provinceName}</title></path>
       })}
     </g>

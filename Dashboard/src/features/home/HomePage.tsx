@@ -9,6 +9,7 @@ import aboutIllustration from '../../assets/lotus-harvest.webp'
 import scenario1Illustration from '../../assets/farmer-3.webp'
 import scenario2Illustration from '../../assets/drone-control.webp'
 import scenario3Illustration from '../../assets/tom-om-lua.png'
+import scenario4Illustration from '../../assets/group-activity.png'
 import { translations } from '../../i18n'
 import type { Language } from '../../i18n'
 import { modelSeasonsMapText } from '../map/modelSeasonsMapText'
@@ -71,7 +72,7 @@ export default function HomePage({ language }: { language: Language }) {
       <section className="home-scenario1-data" id="home-scenario1-data" aria-labelledby="home-scenario1-data-title">
         <div className="home-scenario1-data-inner content-width">
           <p className="eyebrow">{t.scenarioCtaEyebrow}</p>
-          <h2 id="home-scenario1-data-title">{language === 'vi' ? 'Kịch bản 1: ' : 'Scenario 1: '}{modelSeasonsMapText.scenario('scenario-1', language)}</h2>
+          <h2 id="home-scenario1-data-title">{modelSeasonsMapText.scenario('scenario-1', language)}</h2>
           <p>{scenario1DataText(language).description}</p>
           <div className="home-scenario1-actions">
             <a href="#scenario-1-data-overview">{language === 'vi' ? 'Bảng thông tin' : 'Information table'}<span aria-hidden="true">{'>'}</span></a>
@@ -85,7 +86,7 @@ export default function HomePage({ language }: { language: Language }) {
       <section className="home-scenario2-data" id="home-scenario2-data" aria-labelledby="home-scenario2-data-title">
         <div className="home-scenario2-data-inner content-width">
           <p className="eyebrow">{t.scenarioCtaEyebrow}</p>
-          <h2 id="home-scenario2-data-title">{language === 'vi' ? 'Kịch bản 2: ' : 'Scenario 2: '}{modelSeasonsMapText.scenario('scenario-2', language)}</h2>
+          <h2 id="home-scenario2-data-title">{modelSeasonsMapText.scenario('scenario-2', language)}</h2>
           <p>{scenario2DataText(language).description}</p>
           <div className="home-scenario2-actions">
             <a href="#scenario-2-data-overview">{language === 'vi' ? 'Bảng thông tin' : 'Information table'}<span aria-hidden="true">{'>'}</span></a>
@@ -99,7 +100,7 @@ export default function HomePage({ language }: { language: Language }) {
       <section className="home-scenario3-data" id="home-scenario3-data" aria-labelledby="home-scenario3-data-title">
         <div className="home-scenario3-data-inner content-width">
           <p className="eyebrow">{t.scenarioCtaEyebrow}</p>
-          <h2 id="home-scenario3-data-title">{language === 'vi' ? 'Kịch bản 3: ' : 'Scenario 3: '}{modelSeasonsMapText.scenario('scenario-3', language)}</h2>
+          <h2 id="home-scenario3-data-title">{modelSeasonsMapText.scenario('scenario-3', language)}</h2>
           <p>{scenario3DataText(language).description}</p>
           <div className="home-scenario3-actions">
             <a href="#scenario-3-data-overview">{language === 'vi' ? 'Bảng thông tin' : 'Information table'}<span aria-hidden="true">{'>'}</span></a>
@@ -113,7 +114,7 @@ export default function HomePage({ language }: { language: Language }) {
       <section className="home-scenario4-data" id="home-scenario4-data" aria-labelledby="home-scenario4-data-title">
         <div className="home-scenario4-data-inner content-width">
           <p className="eyebrow">{t.scenarioCtaEyebrow}</p>
-          <h2 id="home-scenario4-data-title">{language === 'vi' ? 'Kịch bản 4: ' : 'Scenario 4: '}{modelSeasonsMapText.scenario('scenario-4', language)}</h2>
+          <h2 id="home-scenario4-data-title">{modelSeasonsMapText.scenario('scenario-4', language)}</h2>
           <p>{scenario4DataText(language).description}</p>
           <div className="home-scenario4-actions">
             <a href="#scenario-4-data-overview">{language === 'vi' ? 'Bảng thông tin' : 'Information table'}<span aria-hidden="true">{'>'}</span></a>
@@ -121,14 +122,7 @@ export default function HomePage({ language }: { language: Language }) {
             <a href="#map-scenario-4">{language === 'vi' ? 'Bản đồ' : 'Map'}<span aria-hidden="true">{'>'}</span></a>
           </div>
         </div>
-        <img className="home-scenario4-illustration" src={scenario1Illustration} alt="" loading="lazy" decoding="async" />
-      </section>
-
-      <section className="home-explore content-width" id="home-explore" aria-label={t.homeExplore}>
-        <aside className="glossary-callout" aria-labelledby="scenario-callout-title">
-          <div><p className="eyebrow">{t.scenarioCtaEyebrow}</p><h2 id="scenario-callout-title">{t.navScenarioDetails}</h2><p>{t.scenarioCtaDescription}</p></div>
-          <a href="#scenario-details">{t.navScenarioDetails}<span aria-hidden="true">{'>'}</span></a>
-        </aside>
+        <img className="home-scenario4-illustration" src={scenario4Illustration} alt="" loading="lazy" decoding="async" />
       </section>
     </>
   )

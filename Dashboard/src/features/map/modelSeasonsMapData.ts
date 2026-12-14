@@ -78,13 +78,3 @@ export const modelSeasonsProvinceInfo: Record<ModelSeasonsProvince, { code: stri
 export function provinceMeasure(variant: Pick<ModelSeasonsVariant, 'records'>, year: number, season: number, metric: MapMetric): ModelSeasonsMeasure {
   return variant.records.find((record) => record.year === year && record.season === season)?.[metric] ?? { value: null, count: 0 }
 }
-
-export function plotValueBreaks(data: ModelSeasonsPlotData | undefined, metric: MapMetric): number[] {
-  const values: number[] = (data?.records ?? [])
-    .filter((record) => record.season > 0)
-    .flatMap((record) => record.plotValues[metric])
-    .filter((value): value is number => value !== null && Number.isFinite(value))
-    .sort((a, b) => a - b)
-  if (!values.length) return []
-  return [0, 0.2, 0.4, 0.6, 0.8, 1].map((quantile) => values[Math.min(values.length - 1, Math.floor(quantile * (values.length - 1)))])
-}

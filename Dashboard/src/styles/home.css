@@ -107,11 +107,11 @@
   right: clamp(72px, 10vw, 180px);
   top: 50%;
   display: block;
-  width: min(24vw, 480px);
-  max-height: 68%;
+  width: min(44vw, 880px);
+  max-height: 100%;
   object-fit: contain;
   object-position: right center;
-  transform: translateY(-50%);
+  transform: translate(20%, -50%);
   pointer-events: none;
 }
 .home-scenario1-data-inner { position: relative; z-index: 1; width: min(calc(100% - 96px), 760px); margin-left: clamp(32px, 5vw, 96px); margin-right: auto; }
@@ -219,7 +219,7 @@
   .home-scenario1-illustration { width: 20vw; }
   .home-scenario2-illustration { width: 25vw; }
   .home-scenario3-illustration { width: 25vw; }
-  .home-scenario4-illustration { width: 20vw; }
+  .home-scenario4-illustration { width: 40vw; }
   .partner-list { gap: 10px 18px; }
   .footer-content { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
   .footer-about { grid-row: auto; }

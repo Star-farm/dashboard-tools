@@ -22,7 +22,6 @@ const Scenario3DataPage = lazy(() => import('../features/map/Scenario3DataPage')
 const Scenario3ComparisonPage = lazy(() => import('../features/map/Scenario3ComparisonPage'))
 const Scenario4DataPage = lazy(() => import('../features/map/Scenario4DataPage'))
 const Scenario4ComparisonPage = lazy(() => import('../features/map/Scenario4ComparisonPage'))
-const ScenarioDetailsPage = lazy(() => import('../features/scenarios/ScenarioDetailsPage'))
 const ProvinceKpiPage = lazy(() => import('../features/scenarios/ProvinceKpiPage'))
 
 export default function App() {
@@ -47,7 +46,6 @@ export default function App() {
     scenario4Information: <Scenario4DataPage language={language} />,
     scenario4Comparison: <Scenario4ComparisonPage language={language} />,
     glossary: <Glossary language={language} />,
-    scenario: <ScenarioDetailsPage language={language} />,
     provinceKpis: <ProvinceKpiPage language={language} />,
     notFound: <NotFoundPage language={language} />,
   }
@@ -57,14 +55,14 @@ export default function App() {
     scenario2Data: 'Loading Scenario 2 data…', scenario2Information: 'Loading Scenario 2 information…', scenario2Comparison: 'Loading Scenario 2 comparison…',
     scenario3Data: 'Loading Scenario 3 data…', scenario3Information: 'Loading Scenario 3 information…', scenario3Comparison: 'Loading Scenario 3 comparison…',
     scenario4Data: 'Loading Scenario 4 data…', scenario4Information: 'Loading Scenario 4 information…', scenario4Comparison: 'Loading Scenario 4 comparison…',
-    home: '', glossary: '', scenario: t.scenarioLoading, provinceKpis: language === 'vi' ? 'Đang tải KPI theo tỉnh…' : 'Loading provincial KPIs…', notFound: '',
+    home: '', glossary: '', provinceKpis: language === 'vi' ? 'Đang tải KPI theo tỉnh…' : 'Loading provincial KPIs…', notFound: '',
   }
   return <>
     <a className="skip-link" href="#main-content">{t.skipContent}</a>
     <SiteHeader language={language} page={page} changeLanguage={changeLanguage} />
     <main id="main-content" tabIndex={-1}>
       <div className="page-transition" key={`${page}-${hash.split('?')[1] ?? ''}`}>
-        <ChartSelectionProvider><Suspense fallback={<div className="page-loading page-shell" role="status"><p>{loadingText[page]}</p>{(page === 'scenario' || page === 'provinceKpis') && <><div /><div /><div /></>}</div>}>{pages[page]}</Suspense></ChartSelectionProvider>
+        <ChartSelectionProvider><Suspense fallback={<div className="page-loading page-shell" role="status"><p>{loadingText[page]}</p>{page === 'provinceKpis' && <><div /><div /><div /></>}</div>}>{pages[page]}</Suspense></ChartSelectionProvider>
       </div>
     </main>
     <SiteFooter language={language} />

@@ -13,7 +13,7 @@ import type { MapCurrency } from './mapTypes'
 import { modelSeasonsMapText } from './modelSeasonsMapText'
 import type { ModelSeasonsAnalysisMetric, ModelSeasonsProvinceData } from './modelSeasonsMapData'
 import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
-import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, compareMetric, preferredDirection, scenario1AnalysisCategories } from './scenario1Analysis'
+import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, scenario1AnalysisCategories } from './scenario1Analysis'
 import { scenario3DataText } from './scenario3DataText'
 import { scenario3Provinces, scenario3Systems, scenario3Variant, scenario3Variants, scenario3Weather, type Scenario3WeatherId } from './scenario3Configuration'
 import { seasonalChartUnit, seasonalLabel, seasonalNumber, seasonalUnit } from '../../shared/seasonalFormatting'
@@ -54,6 +54,11 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
   const systemChartLabel = (id: (typeof scenario3Systems)[number]['id']) => id === 'bau'
     ? language === 'vi' ? 'Canh tác như thường lệ' : 'Business as usual'
     : t.systemLabel(id)
+  const mobileSystemLabel = (id: (typeof scenario3Systems)[number]['id']) => id === 'bau'
+    ? 'BAU'
+    : id === 'ricePrawnCoconut'
+      ? language === 'vi' ? 'Tôm–dừa' : 'Prawn–coconut'
+      : language === 'vi' ? 'Tôm–khóm' : 'Shrimp–pineapple'
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 2 })
   const valueForSeason = (variant: NonNullable<typeof baseline>, metric: ModelSeasonsAnalysisMetric, season: number) => analysisMean(analysisRecords(variant, season), metric)
   const valueForYear = (variant: NonNullable<typeof baseline>, metric: ModelSeasonsAnalysisMetric, year: number) => analysisMean(analysisRecords(variant, selectedHarvest, year), metric)
@@ -131,7 +136,8 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
                   <CartesianGrid vertical={false} stroke="#b5c2aa" />
                   <XAxis dataKey="label" axisLine={{ stroke: '#819275' }} tickLine={false} tick={scope === 'annual' ? (props) => {
                     const label = String(props.payload?.value ?? '')
-                    const shortLabel = label === systemChartLabel('bau') ? 'BAU' : mobileScenarioLabel(label)
+                    const system = scenario3Systems.find(({ id }) => systemChartLabel(id) === label)
+                    const shortLabel = system ? mobileSystemLabel(system.id) : mobileScenarioLabel(label)
                     return <g transform={`translate(${props.x},${props.y})`}><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario3-annual-tick-desktop">{label}</text><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario3-annual-tick-mobile">{shortLabel}</text></g>
                   } : CHART_TICK} interval={0} height={54} />
                   <YAxis width={68} tickFormatter={(value) => number.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} />
@@ -148,17 +154,11 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
             <ChartSeriesLegend language={language} legendTitle={language === 'vi' ? 'Chú giải:' : 'Legend:'} label={t.system} items={systems.map(({ id }) => ({ key: id, label: systemChartLabel(id), color: colors[id], kind: scope === 'season' && seasonView === 'trend' ? 'line' as const : 'bar' as const }))} />
             {scope === 'annual' && <dl className="comparison-values scenario3-comparison-values">{systems.map(({ id, variant }) => {
               const current = variant ? value(variant, metric, null) : null
-              const reference = value(baseline, metric, null)
-              const change = id === 'bau' ? null : compareMetric(current, reference, metric, language, unit(metric))
-              const preferred = preferredDirection(metric)
-              const above = current !== null && reference !== null && current !== reference && ((current > reference) === (preferred === 'higher'))
-              const tone = current === null || reference === null || current === reference ? '' : above ? 'above' : 'below'
-              return <div key={id}><dt><span className="comparison-swatch" style={{ backgroundColor: colors[id] }} aria-hidden="true" /><span className="scenario3-system-label-desktop">{systemChartLabel(id)}</span><span className="scenario3-system-label-mobile">{mobileScenarioLabel(systemChartLabel(id))}</span></dt><dd>{current === null ? '—' : <><strong>{seasonalNumber(current * factor(metric), metric, language)}</strong> <span>{unit(metric)}</span>{change && <small className={`economic-comparison-change ${tone}`}>({change})</small>}</>}</dd></div>
+              return <div key={id}><dt><span className="comparison-swatch" style={{ backgroundColor: colors[id] }} aria-hidden="true" /><span className="scenario3-system-label-desktop">{systemChartLabel(id)}</span><span className="scenario3-system-label-mobile">{mobileScenarioLabel(systemChartLabel(id))}</span></dt><dd>{current === null ? '—' : <><strong>{seasonalNumber(current * factor(metric), metric, language)}</strong> <span>{unit(metric)}</span></>}</dd></div>
             })}</dl>}
           </article>
         })}</div>
         </section>
-      <p className="scenario1-data-note">{t.averageScopeNote} {language === 'vi' ? 'Mỗi phương án đa dạng hóa được đối chiếu với BAU trong cùng điều kiện thời tiết.' : 'Each diversification option is compared with BAU under the same weather condition.'}</p>
       </div>
     </>}
   </div>

@@ -62,9 +62,8 @@ export default function Scenario3DataPage({ language }: { language: Language }) 
           <thead><tr className="economic-column-groups"><th scope="colgroup" colSpan={scope === 'annual' ? 1 : 1}>{t.scenarioTableGroup}</th>{scenario1AnalysisCategories.map((group) => <th key={group.id} scope="colgroup" colSpan={group.metrics.length}>{categoryLabel(group.id)}</th>)}</tr>
             <tr><th scope="col">{scope === 'annual' ? t.weather : t.cropSeasonHeader}</th>{metrics.map((metric) => <th className="economic-numeric" scope="col" key={metric}><span>{seasonalLabel(metric, language)}</span><small>{unit(metric)}</small></th>)}</tr></thead>
           {scenario3Systems.map(({ id }) => {
-            const baseline = scenario3Variant(variants, id, 'baseline')
             return <tbody className={id === 'bau' ? 'economic-baseline' : 'economic-scenario-group'} key={id}>
-              <tr className="economic-group-heading"><th scope="rowgroup" colSpan={metrics.length + 1}><span className="scenario3-pivot-group-title">{t.systemLabel(id)}</span></th></tr>
+              <tr className="economic-group-heading"><th scope="rowgroup" colSpan={metrics.length + 1}><span className="scenario3-pivot-group-title">{t.systemLabel(id)}{id === 'bau' ? ` · ${t.referenceSetup}` : ''}</span></th></tr>
               {scenario3Weather.map((weather) => {
                 const variant = scenario3Variant(variants, id, weather)
                 if (!variant) return null
@@ -74,9 +73,10 @@ export default function Scenario3DataPage({ language }: { language: Language }) 
                     <th scope="row">{season === null ? t.weatherLabel(weather) : modelSeasonsMapText.cropSeason(season, language)}</th>
                     {metrics.map((metric) => {
                       const value = valuesFor(variant, metric, season)
-                      const reference = baseline ? valuesFor(baseline, metric, season) : null
-                      const tone = weather === 'baseline' ? '' : comparisonTone(value, reference, metric)
-                      return <td className={`economic-numeric${tone ? ` economic-comparison-value ${tone}` : ''}`} key={metric}><span className="economic-metric-display"><span>{format(value, metric)}</span>{weather !== 'baseline' && <small className="economic-comparison-change">({compareMetric(value, reference, metric, language, unit(metric))})</small>}</span></td>
+                      const referenceVariant = id === 'bau' ? null : scenario3Variant(variants, 'bau', weather)
+                      const reference = referenceVariant ? valuesFor(referenceVariant, metric, season) : null
+                      const tone = comparisonTone(value, reference, metric)
+                      return <td className={`economic-numeric${tone ? ` economic-comparison-value ${tone}` : ''}`} key={metric}><span className="economic-metric-display"><span>{format(value, metric)}</span>{referenceVariant && <small className="economic-comparison-change">({compareMetric(value, reference, metric, language, unit(metric))})</small>}</span></td>
                     })}
                   </tr>)}
                 </Fragment>
@@ -85,8 +85,9 @@ export default function Scenario3DataPage({ language }: { language: Language }) 
           })}
         </table>
       </div></div>
+      <div className="economic-income-legend" role="group" aria-label={t.comparisonLegend}><strong>{t.changeFromReference}</strong><span><i className="economic-legend-swatch above" aria-hidden="true" />{t.favorable}</span><span><i className="economic-legend-swatch below" aria-hidden="true" />{t.unfavorable}</span></div>
       <section className="economic-cards" aria-label={tableCaption}>{selectedVariants.flatMap(({ system, weather, variant }) => (scope === 'annual' ? [null] : seasons).map((season) => {
-        const baseline = scenario3Variant(variants, system, 'baseline')
+        const referenceVariant = system === 'bau' ? null : scenario3Variant(variants, 'bau', weather)
         const periodLabel = scope === 'annual'
           ? `${t.annualAverage} ${years[0] ?? ''}–${years.at(-1) ?? ''}`
           : modelSeasonsMapText.cropSeason(season!, language)
@@ -95,11 +96,11 @@ export default function Scenario3DataPage({ language }: { language: Language }) 
           <dl className="economic-card-facets"><div><dt>{t.weather}</dt><dd>{t.weatherLabel(weather)}</dd></div></dl>
           <dl className="economic-card-values">{metrics.map((metric) => {
             const value = valuesFor(variant, metric, season)
-            const reference = baseline ? valuesFor(baseline, metric, season) : null
+            const reference = referenceVariant ? valuesFor(referenceVariant, metric, season) : null
             const tone = comparisonTone(value, reference, metric)
             return <div className={metric === 'income' ? 'economic-card-income' : undefined} key={metric}>
             <dt>{seasonalLabel(metric, language)}</dt>
-            <dd><strong>{format(value, metric)}</strong><span>{unit(metric)}</span>{weather !== 'baseline' && <small className={`economic-comparison-change${tone ? ` ${tone}` : ''}`}>({compareMetric(value, reference, metric, language, unit(metric))})</small>}</dd>
+            <dd><strong>{format(value, metric)}</strong><span>{unit(metric)}</span>{referenceVariant && <small className={`economic-comparison-change${tone ? ` ${tone}` : ''}`}>({compareMetric(value, reference, metric, language, unit(metric))})</small>}</dd>
           </div>})}</dl>
         </article>
       }))}</section>

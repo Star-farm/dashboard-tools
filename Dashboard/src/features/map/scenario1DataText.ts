@@ -49,7 +49,7 @@ function comparisonSummary(language: Language, category: Scenario1AnalysisCatego
 }
 
 const vi = {
-  informationTitle: 'Bảng thông tin Scenario 1',
+  informationTitle: 'Bảng thông tin kịch bản',
   comparisonTitle: 'Bảng so sánh Scenario 1',
   filters: 'Bộ lọc điều kiện',
   analysisScope: 'Phạm vi phân tích',
@@ -60,7 +60,7 @@ const vi = {
   configurations: 'cấu hình',
   tableCaption: 'Các chỉ số Scenario 1 theo cấu hình',
   comparisonLegend: 'Chú giải so sánh',
-  changeFromReference: 'So với cấu hình đối chiếu',
+  changeFromReference: 'Chú giải:',
   favorable: 'Thuận lợi',
   unfavorable: 'Bất lợi',
   overview: 'Tổng quan',
@@ -122,7 +122,7 @@ const vi = {
 type Scenario1DataCopy = { [Key in keyof typeof vi]: Key extends 'harvestNumber' | 'harvestShort' ? (rank: number) => string : Key extends 'comparisonSummary' ? (category: Scenario1AnalysisCategory, counts: Scenario1SummaryCounts, metrics: Scenario1SummaryMetric[], context: string, adaptation: string, baseline: string) => string : string }
 
 const en: Scenario1DataCopy = {
-  informationTitle: 'Scenario 1 information',
+  informationTitle: 'Scenario information',
   comparisonTitle: 'Scenario 1 comparison',
   filters: 'Condition filters',
   analysisScope: 'Analysis scope',
@@ -133,7 +133,7 @@ const en: Scenario1DataCopy = {
   configurations: 'setups',
   tableCaption: 'Scenario 1 indicators by setup',
   comparisonLegend: 'Comparison legend',
-  changeFromReference: 'Compared with reference setup',
+  changeFromReference: 'Legend:',
   favorable: 'Favorable',
   unfavorable: 'Unfavorable',
   overview: 'Overview',

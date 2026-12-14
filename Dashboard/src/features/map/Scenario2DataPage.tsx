@@ -82,7 +82,7 @@ export default function Scenario2DataPage({ language }: { language: Language }) 
             const isBaseline = variant.variantId === baseline?.variantId
             const rowSeasons = scope === 'annual' ? [null] : seasons
             return <tbody className={isBaseline ? 'economic-baseline' : 'economic-scenario-group'} key={key}>
-              <tr className="economic-group-heading"><th scope="rowgroup" colSpan={columnCount}><button type="button" aria-expanded={!collapsed} onClick={() => toggleGroup(key)}><span className="economic-pivot-group-title">{scenarioLabel(key)}</span></button></th></tr>
+              <tr className="economic-group-heading"><th scope="rowgroup" colSpan={columnCount}><button type="button" aria-expanded={!collapsed} onClick={() => toggleGroup(key)}><span className="economic-pivot-group-title">{scenarioLabel(key)}{isBaseline ? ` · ${t.referenceSetup}` : ''}</span></button></th></tr>
               {!collapsed && rowSeasons.map((season) => <tr key={`${key}-${season ?? 'annual'}`}>
                 <th scope="row">{season === null ? scenarioLabel(key) : modelSeasonsMapText.cropSeason(season, language)}</th>
                 {metrics.map((metric) => {

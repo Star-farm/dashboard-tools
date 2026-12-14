@@ -63,19 +63,19 @@ export default function Scenario4DataPage({ language }: { language: Language }) 
           {scenario4Markets.map((market) => {
             const marketRows = rows.filter((row) => row.market.id === market.id)
             return <tbody className={market.id === 'middlemen' ? 'economic-baseline' : 'economic-scenario-group'} key={market.id}>
-            <tr className="economic-group-heading"><th scope="rowgroup" colSpan={metrics.length + 1}><span>{t.marketLabel(market.id)}</span></th></tr>
+            <tr className="economic-group-heading"><th scope="rowgroup" colSpan={metrics.length + 1}><span>{t.marketLabel(market.id)}{market.id === 'middlemen' ? ` · ${comparisonText.referenceSetup}` : ''}</span></th></tr>
             {marketRows.map(({ inputLevel, variant, season }) => {
-              const baselineVariant = scenario4Variant(variants, market.id, 'standard')
+              const referenceVariant = scenario4Variant(variants, 'middlemen', inputLevel)
               return <tr key={`${market.id}-${inputLevel}-${season ?? 'annual'}`}>
               {scope === 'annual' ? <td>{t.inputLabel(inputLevel)}</td> : <th scope="row">{season === null ? t.annualAverage : modelSeasonsMapText.cropSeason(season, language)} · {t.inputLabel(inputLevel)}</th>}
               {metrics.map((metric) => {
                 const value = valueFor(variant, metric, season)
-                const baseline = baselineVariant ? valueFor(baselineVariant, metric, season) : null
+                const baseline = referenceVariant ? valueFor(referenceVariant, metric, season) : null
                 const change = compareMetric(value, baseline, metric, language, unit(metric))
                 const neutral = value === null || baseline === null || Math.abs(value - baseline) < 0.000001
                 const above = !neutral && ((value! > baseline!) === (preferredDirection(metric) === 'higher'))
                 const tone = neutral ? '' : above ? 'above' : 'below'
-                const showChange = inputLevel === 'inputShock' && baselineVariant !== undefined
+                const showChange = market.id !== 'middlemen' && referenceVariant !== undefined
                 return <td className={`economic-numeric${showChange && tone ? ` economic-comparison-value ${tone}` : ''}`} key={metric}><span className="economic-metric-display"><span>{format(value, metric)}</span>{showChange && <small className={`economic-comparison-change${tone ? ` ${tone}` : ''}`}>({change})</small>}</span></td>
               })}
             </tr>})}
@@ -83,21 +83,21 @@ export default function Scenario4DataPage({ language }: { language: Language }) 
           })}
         </table>
       </div></div>
-      <div className="economic-income-legend" role="group" aria-label={comparisonText.comparisonLegend}><strong>{comparisonText.changeFromReference}: {t.inputLabel('standard')}</strong><span><i className="economic-legend-swatch above" aria-hidden="true" />{comparisonText.favorable}</span><span><i className="economic-legend-swatch below" aria-hidden="true" />{comparisonText.unfavorable}</span></div>
+      <div className="economic-income-legend" role="group" aria-label={comparisonText.comparisonLegend}><strong>{comparisonText.changeFromReference}</strong><span><i className="economic-legend-swatch above" aria-hidden="true" />{comparisonText.favorable}</span><span><i className="economic-legend-swatch below" aria-hidden="true" />{comparisonText.unfavorable}</span></div>
       <section className="economic-cards" aria-label={tableCaption}>{rows.map(({ market, inputLevel, variant, season }) => {
         const variantYears = analysisYears([variant])
         const periodLabel = scope === 'annual' ? `${t.annualAverage} ${variantYears[0] ?? ''}–${variantYears.at(-1) ?? ''}` : `${modelSeasonsMapText.cropSeason(season!, language)} · ${variantYears[0] ?? ''}–${variantYears.at(-1) ?? ''}`
-        const baselineVariant = scenario4Variant(variants, market.id, 'standard')
+        const referenceVariant = scenario4Variant(variants, 'middlemen', inputLevel)
         return <article className="economic-card" key={`${market.id}-${inputLevel}-${season ?? 'annual'}`}>
-          <header><h2><span>{t.marketLabel(market.id)}</span>{scope === 'season' && <span>{periodLabel}</span>}</h2><p className="economic-card-period">{t.inputLabel(inputLevel)} · {periodLabel}</p></header>
+          <header><h2><span>{t.marketLabel(market.id)}{market.id === 'middlemen' ? ` · ${comparisonText.referenceSetup}` : ''}</span>{scope === 'season' && <span>{periodLabel}</span>}</h2><p className="economic-card-period">{t.inputLabel(inputLevel)} · {periodLabel}</p></header>
           <dl className="economic-card-values">{metrics.map((metric) => {
             const value = valueFor(variant, metric, season)
-            const baseline = baselineVariant ? valueFor(baselineVariant, metric, season) : null
+            const baseline = referenceVariant ? valueFor(referenceVariant, metric, season) : null
             const change = compareMetric(value, baseline, metric, language, unit(metric))
             const neutral = value === null || baseline === null || Math.abs(value - baseline) < 0.000001
             const above = !neutral && ((value! > baseline!) === (preferredDirection(metric) === 'higher'))
             const tone = neutral ? '' : above ? 'above' : 'below'
-            const showChange = inputLevel === 'inputShock' && baselineVariant !== undefined
+            const showChange = market.id !== 'middlemen' && referenceVariant !== undefined
             return <div className={metric === 'income' ? 'economic-card-income' : undefined} key={metric}><dt>{seasonalLabel(metric, language)}</dt><dd><strong>{format(value, metric)}</strong><span>{unit(metric)}</span>{showChange && <small className={`economic-comparison-change${tone ? ` ${tone}` : ''}`}>({change})</small>}</dd></div>
           })}</dl>
         </article>

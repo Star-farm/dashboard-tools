@@ -5,7 +5,7 @@ import type { Scenario4InputLevel, Scenario4MarketId } from './scenario4Configur
 
 const copy = {
   vi: {
-    informationTitle: 'Bảng thông tin kịch bản', comparisonTitle: 'Bảng so sánh Scenario 4',
+    informationTitle: 'Bảng thông tin kịch bản', comparisonTitle: 'Bảng so sánh kịch bản',
     description: 'So sánh kênh bán qua thương lái, hợp đồng hợp tác xã và kết hợp hai kênh tại Đồng Tháp, Vĩnh Long, với đầu vào cơ sở hoặc tăng 30%.',
     analysisScope: 'Phạm vi phân tích', annualAverage: 'Trung bình năm', bySeason: 'Theo từng vụ', seasonView: 'Cách xem theo vụ', betweenSeasons: 'Giữa các vụ', acrossYears: 'Qua các năm',
     provinceScope: 'Phạm vi tỉnh', province: 'Tỉnh', filters: 'Bộ lọc điều kiện', market: 'Kênh thị trường', inputLevel: 'Mức đầu vào', configurations: 'cấu hình',

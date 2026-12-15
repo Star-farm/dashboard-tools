@@ -52,7 +52,7 @@ function comparisonSummary(language: Language, category: Scenario1AnalysisCatego
 
 const copy = {
   vi: {
-    informationTitle: 'Bảng thông tin kịch bản', comparisonTitle: 'Bảng so sánh Scenario 3',
+    informationTitle: 'Bảng thông tin kịch bản', comparisonTitle: 'Bảng so sánh kịch bản',
     description: 'So sánh canh tác BAU hai vụ, lúa–tôm–dừa và lúa–tôm–khóm tại An Giang, Vĩnh Long trong điều kiện thời tiết cơ sở và cú sốc xâm nhập mặn.',
     analysisScope: 'Phạm vi phân tích', annualAverage: 'Trung bình năm', bySeason: 'Theo từng vụ',
     seasonView: 'Cách xem theo vụ', betweenSeasons: 'Giữa các vụ', acrossYears: 'Qua các năm', provinceScope: 'Phạm vi tỉnh', selectedYear: 'Năm mô phỏng',

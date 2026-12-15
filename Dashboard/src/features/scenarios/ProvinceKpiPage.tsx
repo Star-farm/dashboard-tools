@@ -35,7 +35,7 @@ const metricKinds = Object.fromEntries(scenarioMetrics.map(({ id, kind }) => [id
 export default function ProvinceKpiPage({ language }: { language: Language }) {
   const t = translations[language]
   const [scenarioId, setScenarioId] = useState<ModelSeasonsScenario>('scenario-1')
-  const [province, setProvince] = useState<ModelSeasonsProvince>('dong-thap')
+  const [province, setProvince] = useState<ModelSeasonsProvince>('an-giang')
   const [variantId, setVariantId] = useState('')
   const files = provinces.map((key) => modelSeasonsProvinceInfo[key].file)
   const provincesResult = useMapFiles<ModelSeasonsProvinceData>(files)
@@ -89,7 +89,7 @@ export default function ProvinceKpiPage({ language }: { language: Language }) {
     : scenarioMetricLabel(language, metric)
 
   return (
-    <div className="scenario-page province-kpi-page page-shell" id="province-kpis">
+    <div className="scenario-page province-kpi-page page-shell" id="province-details">
       <section className="intro" aria-labelledby="province-kpi-title">
         <h1 id="province-kpi-title">{title}</h1>
         <p className="province-kpi-description">{language === 'vi'

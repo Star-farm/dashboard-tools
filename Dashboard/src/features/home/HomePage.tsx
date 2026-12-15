@@ -46,7 +46,6 @@ export default function HomePage({ language }: { language: Language }) {
         <div className="hero-shade" />
         <div className="hero-content">
           <h1 id="home-title">{t.heroTitle}{' '}<br /><span>{t.heroHighlight}</span></h1>
-          <p className="hero-description">{t.heroDescription}</p>
           <p className="hero-project">{t.heroProject}</p>
           <div className="hero-actions">
             <a className="hero-primary" href="#home-about" ref={exploreRef}>{t.heroExplore}<span aria-hidden="true">{'↓'}</span></a>

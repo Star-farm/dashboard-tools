@@ -24,7 +24,7 @@ const categoryLabels = {
 }
 export default function Scenario1DataPage({ language }: { language: Language }) {
   const t = scenario1DataText(language)
-  const [province, setProvince] = useState<ModelSeasonsProvince>('dong-thap')
+  const [province, setProvince] = useState<ModelSeasonsProvince>('an-giang')
   const [scope, setScope] = useState<Scope>('annual')
   const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(() => new Set())
   const files = Object.fromEntries(provinces.map((key) => [key, modelSeasonsProvinceInfo[key].file])) as Record<ModelSeasonsProvince, string>

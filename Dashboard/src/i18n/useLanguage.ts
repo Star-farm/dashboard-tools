@@ -16,18 +16,18 @@ export function useLanguage(page: Page = 'glossary') {
     const modelScenarioPages = { modelScenario1Map: 'scenario-1', modelScenario2Map: 'scenario-2', modelScenario3Map: 'scenario-3', modelScenario4Map: 'scenario-4' } as const
     if (page === 'modelScenario1Map' || page === 'modelScenario2Map' || page === 'modelScenario3Map' || page === 'modelScenario4Map') {
       const modelScenario = modelScenarioPages[page]
-      document.title = `${modelSeasonsMapText.scenario(modelScenario, language)} | STAR FARM`
+      document.title = `${modelSeasonsMapText.scenario(modelScenario, language)}`
       document.querySelector('meta[name="description"]')?.setAttribute('content', modelSeasonsMapText.scenarioDescription(modelScenario, language))
       return
     }
     const titles: Record<Page, string> = {
-      scenario1Data: `${t.navScenario1Data} | STAR FARM`, scenario1Information: `${scenario1DataText(language).informationTitle} | STAR FARM`, scenario1Comparison: `${scenario1DataText(language).comparisonTitle} | STAR FARM`,
-      scenario2Data: `${t.navScenario2Data} | STAR FARM`, scenario2Information: `${scenario2DataText(language).informationTitle} | STAR FARM`, scenario2Comparison: `${scenario2DataText(language).comparisonTitle} | STAR FARM`,
-      scenario3Data: `${t.navScenario3Data} | STAR FARM`, scenario3Information: `${scenario3DataText(language).informationTitle} | STAR FARM`, scenario3Comparison: `${scenario3DataText(language).comparisonTitle} | STAR FARM`,
-      scenario4Data: `${t.navScenario4Data} | STAR FARM`, scenario4Information: `${scenario4DataText(language).informationTitle} | STAR FARM`, scenario4Comparison: `${scenario4DataText(language).comparisonTitle} | STAR FARM`,
+      scenario1Data: `${t.navScenario1Data}`, scenario1Information: `${scenario1DataText(language).informationTitle}`, scenario1Comparison: `${scenario1DataText(language).comparisonTitle}`,
+      scenario2Data: `${t.navScenario2Data}`, scenario2Information: `${scenario2DataText(language).informationTitle}`, scenario2Comparison: `${scenario2DataText(language).comparisonTitle}`,
+      scenario3Data: `${t.navScenario3Data}`, scenario3Information: `${scenario3DataText(language).informationTitle}`, scenario3Comparison: `${scenario3DataText(language).comparisonTitle}`,
+      scenario4Data: `${t.navScenario4Data}`, scenario4Information: `${scenario4DataText(language).informationTitle}`, scenario4Comparison: `${scenario4DataText(language).comparisonTitle}`,
       home: t.homePageTitle,
-      provinceKpis: language === 'vi' ? 'KPI theo tỉnh | STAR FARM' : 'Provincial KPIs | STAR FARM',
-      glossary: t.pageTitle, notFound: '404 | STAR FARM',
+      provinceKpis: language === 'vi' ? 'Chi tiết theo tỉnh' : 'Province details',
+      glossary: t.pageTitle, notFound: '404 Not Found',
       modelScenario1Map: '', modelScenario2Map: '', modelScenario3Map: '', modelScenario4Map: '',
     }
     const descriptions: Record<Page, string> = {

@@ -47,7 +47,7 @@ function comparisonSummary(language: Language, category: Scenario1AnalysisCatego
 const copy = {
   vi: {
     informationTitle: 'Bảng thông tin kịch bản',
-    comparisonTitle: 'Bảng so sánh Scenario 2',
+    comparisonTitle: 'Bảng so sánh kịch bản',
     description: 'So sánh canh tác như thường lệ với thực hành 1M5R thích ứng trong điều kiện thời tiết cơ sở tại Đồng Tháp.',
     analysisScope: 'Phạm vi phân tích',
     seasonView: 'Cách xem theo vụ',

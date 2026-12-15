@@ -250,7 +250,7 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
           </div>
           {mobile && openTopic === 'scenario4Data' && renderScenario4DataPanel()}
         </li>
-        <li className="header-page-item" onMouseEnter={mobile ? undefined : close}><a href="#province-kpis" aria-current={page === 'provinceKpis' ? 'page' : undefined} onFocus={close} onClick={navigate}>{language === 'vi' ? 'KPI theo tỉnh' : 'Province KPIs'}</a></li>
+        <li className="header-page-item" onMouseEnter={mobile ? undefined : close}><a href="#province-details" aria-current={page === 'provinceKpis' ? 'page' : undefined} onFocus={close} onClick={navigate}>{language === 'vi' ? 'Chi tiết theo tỉnh' : 'Province details'}</a></li>
       </ul>
       {!mobile && openTopic === 'scenario1Data' && renderScenario1DataPanel()}
       {!mobile && openTopic === 'scenario2Data' && renderScenario2DataPanel()}

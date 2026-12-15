@@ -50,7 +50,7 @@ function comparisonSummary(language: Language, category: Scenario1AnalysisCatego
 
 const vi = {
   informationTitle: 'Bảng thông tin kịch bản',
-  comparisonTitle: 'Bảng so sánh Scenario 1',
+  comparisonTitle: 'Bảng so sánh kịch bản',
   filters: 'Bộ lọc điều kiện',
   analysisScope: 'Phạm vi phân tích',
   seasonView: 'Cách xem theo vụ',

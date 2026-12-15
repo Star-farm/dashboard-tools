@@ -2,7 +2,7 @@ import { startTransition, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { getScrollBehavior } from './scrollBehavior'
 
-export type Page = 'home' | 'modelScenario1Map' | 'modelScenario2Map' | 'modelScenario3Map' | 'modelScenario4Map' | 'scenario1Data' | 'scenario1Information' | 'scenario1Comparison' | 'scenario2Data' | 'scenario2Information' | 'scenario2Comparison' | 'scenario3Data' | 'scenario3Information' | 'scenario3Comparison' | 'scenario4Data' | 'scenario4Information' | 'scenario4Comparison' | 'glossary' | 'provinceKpis' | 'notFound'
+export type Page = 'home' | 'modelScenario1Map' | 'modelScenario2Map' | 'modelScenario3Map' | 'modelScenario4Map' | 'scenario1Data' | 'scenario1Information' | 'scenario1Comparison' | 'scenario2Data' | 'scenario2Information' | 'scenario2Comparison' | 'scenario3Data' | 'scenario3Information' | 'scenario3Comparison' | 'scenario4Data' | 'scenario4Information' | 'scenario4Comparison' | 'scenario1Description' | 'scenario2Description' | 'scenario3Description' | 'scenario4Description' | 'glossary' | 'provinceKpis' | 'notFound'
 
 function pageForHash(hash: string, previous: Page = 'home'): Page {
   hash = hash.split('?')[0]
@@ -10,6 +10,10 @@ function pageForHash(hash: string, previous: Page = 'home'): Page {
   if (hash === '#map-scenario-2') return 'modelScenario2Map'
   if (hash === '#map-scenario-3') return 'modelScenario3Map'
   if (hash === '#map-scenario-4') return 'modelScenario4Map'
+  if (hash === '#scenario-1-description') return 'scenario1Description'
+  if (hash === '#scenario-2-description') return 'scenario2Description'
+  if (hash === '#scenario-3-description') return 'scenario3Description'
+  if (hash === '#scenario-4-description') return 'scenario4Description'
   if (hash === '#scenario-1-data') return 'scenario1Data'
   if (hash === '#scenario-1-data-overview') return 'scenario1Information'
   if (hash === '#scenario-1-data-comparison') return 'scenario1Comparison'

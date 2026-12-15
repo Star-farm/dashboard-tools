@@ -6,11 +6,11 @@ import { CATEGORIES, readIndicators, selectIndicators } from '../src/features/gl
 import { parseCsv } from '../src/utils/csv'
 
 describe('CSV data', () => {
-  it('reads all 43 terms with stable IDs and categories', () => {
+  it('reads the retained terms with stable IDs and categories', () => {
     const indicators = readIndicators(csv)
-    expect(indicators).toHaveLength(43)
-    expect(indicators.map((item) => item.id)).toEqual(Array.from({ length: 43 }, (_, index) => String(index + 1)))
-    expect(CATEGORIES.reduce((total, category) => total + indicators.filter((item) => item.category === category).length, 0)).toBe(43)
+    expect(indicators).toHaveLength(30)
+    expect(indicators.map((item) => item.id)).toEqual(['1','2','3','4','5', ...Array.from({ length: 15 }, (_, index) => String(index + 14)), '31','32','33','34','36','37','38','41','42','43'])
+    expect(CATEGORIES.reduce((total, category) => total + indicators.filter((item) => item.category === category).length, 0)).toBe(30)
     expect(indicators.find((item) => item.id === '27')?.englishName).toContain('high-quality, low-emission')
     expect(indicators.find((item) => item.id === '21')?.definition).toContain('"Đề án một triệu hecta lúa (1Mha)"')
     expect(indicators.find((item) => item.id === '26')?.definition).toContain('6.000 VNĐ/kg')

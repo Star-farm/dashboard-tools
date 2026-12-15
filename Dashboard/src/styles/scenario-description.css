@@ -1,0 +1,22 @@
+.scenario-description-page { padding-bottom: 64px; }
+.scenario-description-header { padding: clamp(38px, 7vw, 78px) 0 34px; border-bottom: 1px solid #dce2d3; }
+.scenario-description-header .eyebrow { margin: 0 0 14px; color: #657b50; font-size: var(--text-small); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.scenario-description-header h1 { max-width: 850px; margin: 0; color: #30472d; font-size: clamp(34px, 5vw, 54px); font-weight: 600; line-height: 1.16; }
+.scenario-description-lead { max-width: 760px; margin: 22px 0 0; color: #485d3e; font-size: clamp(19px, 2.4vw, 25px); line-height: 1.65; }
+.scenario-description-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; padding-top: 34px; }
+.scenario-description-content section { min-width: 0; }
+.scenario-description-content h2 { margin: 0 0 12px; color: #30472d; font-size: var(--section-title-size); font-weight: 600; line-height: 1.4; }
+.scenario-description-content p, .scenario-description-content li { color: #485d3e; font-size: var(--text-body); line-height: 1.8; }
+.scenario-description-content p { margin: 0; text-align: justify; }
+.scenario-description-content li { text-align: justify; }
+.scenario-description-content ul { margin: 0; padding-left: 22px; }
+.scenario-description-content li + li { margin-top: 7px; }
+.scenario-description-links { display: flex; flex-wrap: wrap; gap: 12px; grid-column: 1 / -1; padding-top: 8px; }
+.scenario-description-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border: 1px solid #bbc9b1; border-radius: 5px; color: #315139; font-size: var(--text-body); font-weight: 600; text-decoration: none; }
+.scenario-description-links a:hover { border-color: #758d68; background: #f1f4eb; }
+.scenario-description-links a:focus-visible { outline: 3px solid #759b7f; outline-offset: 3px; }
+@media (max-width: 680px) {
+  .scenario-description-content { gap: 24px; }
+  .scenario-description-links { grid-column: 1; flex-direction: column; }
+  .scenario-description-links a { justify-content: center; }
+}

@@ -152,6 +152,7 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
           <li><a className="topic-menu-button topic-leaf" href="#scenario-1-data-comparison" aria-current={page === 'scenario1Comparison' ? 'page' : undefined} onClick={navigate}>{t.menuComparisonTable}</a></li>
         </ul></div>}
       </li>
+      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#scenario-1-description" aria-current={page === 'scenario1Description' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}</a></li>
       <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#map-scenario-1" aria-current={page === 'modelScenario1Map' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Bản đồ' : 'Map'}</a></li>
     </ul></div>
   }
@@ -167,6 +168,7 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
           <li><a className="topic-menu-button topic-leaf" href="#scenario-2-data-comparison" aria-current={page === 'scenario2Comparison' ? 'page' : undefined} onClick={navigate}>{t.menuComparisonTable}</a></li>
         </ul></div>}
       </li>
+      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#scenario-2-description" aria-current={page === 'scenario2Description' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}</a></li>
       <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#map-scenario-2" aria-current={page === 'modelScenario2Map' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Bản đồ' : 'Map'}</a></li>
     </ul></div>
   }
@@ -182,6 +184,7 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
           <li><a className="topic-menu-button topic-leaf" href="#scenario-3-data-comparison" aria-current={page === 'scenario3Comparison' ? 'page' : undefined} onClick={navigate}>{t.menuComparisonTable}</a></li>
         </ul></div>}
       </li>
+      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#scenario-3-description" aria-current={page === 'scenario3Description' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}</a></li>
       <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#map-scenario-3" aria-current={page === 'modelScenario3Map' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Bản đồ' : 'Map'}</a></li>
     </ul></div>
   }
@@ -197,14 +200,15 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
           <li><a className="topic-menu-button topic-leaf" href="#scenario-4-data-comparison" aria-current={page === 'scenario4Comparison' ? 'page' : undefined} onClick={navigate}>{t.menuComparisonTable}</a></li>
         </ul></div>}
       </li>
+      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#scenario-4-description" aria-current={page === 'scenario4Description' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}</a></li>
       <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#map-scenario-4" aria-current={page === 'modelScenario4Map' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Bản đồ' : 'Map'}</a></li>
     </ul></div>
   }
 
-  const scenario1DataCurrent = ['scenario1Data', 'scenario1Information', 'scenario1Comparison', 'modelScenario1Map'].includes(page)
-  const scenario2DataCurrent = ['scenario2Data', 'scenario2Information', 'scenario2Comparison', 'modelScenario2Map'].includes(page)
-  const scenario3DataCurrent = ['scenario3Data', 'scenario3Information', 'scenario3Comparison', 'modelScenario3Map'].includes(page)
-  const scenario4DataCurrent = ['scenario4Data', 'scenario4Information', 'scenario4Comparison', 'modelScenario4Map'].includes(page)
+  const scenario1DataCurrent = ['scenario1Data', 'scenario1Information', 'scenario1Comparison', 'modelScenario1Map', 'scenario1Description'].includes(page)
+  const scenario2DataCurrent = ['scenario2Data', 'scenario2Information', 'scenario2Comparison', 'modelScenario2Map', 'scenario2Description'].includes(page)
+  const scenario3DataCurrent = ['scenario3Data', 'scenario3Information', 'scenario3Comparison', 'modelScenario3Map', 'scenario3Description'].includes(page)
+  const scenario4DataCurrent = ['scenario4Data', 'scenario4Information', 'scenario4Comparison', 'modelScenario4Map', 'scenario4Description'].includes(page)
 
   return (
     <nav className={`top-navigation${mobile ? ' mobile-navigation' : ''}`} aria-label={t.mainNavigation} ref={navigationRef} onKeyDown={handleKeys} onMouseLeave={mobile ? undefined : close}>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import ChartInfo from '../../components/ChartInfo'
 import ChartSeriesLegend from '../../components/ChartSeriesLegend'
@@ -23,11 +23,11 @@ import '../../styles/scenario1-data.css'
 
 type Scope = 'annual' | 'season'
 type SeasonView = 'seasons' | 'trend'
-const colors = { bau: SCENARIO_COLORS.bau, ricePrawnCoconut: SCENARIO_COLORS.oneMha, riceShrimpPineapple: '#b78343' } as const
+const colors = { adaptiveThresholdRice2S: SCENARIO_COLORS.oneMha, continuousRice2S: SCENARIO_COLORS.bau } as const
 export default function Scenario3ComparisonPage({ language }: { language: Language }) {
   const t = scenario3DataText(language)
   const [category, setCategory] = useState<(typeof scenario1AnalysisCategories)[number]['id']>('economy')
-  const [province, setProvince] = useState<(typeof scenario3Provinces)[number]>('an-giang')
+  const [province, setProvince] = useState<(typeof scenario3Provinces)[number]>(scenario3Provinces[0])
   const [weather, setWeather] = useState<Scenario3WeatherId>('baseline')
   const [scope, setScope] = useState<Scope>('annual')
   const [seasonView, setSeasonView] = useState<SeasonView>('seasons')
@@ -39,7 +39,7 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
   const seasons = analysisSeasons(variants)
   const selectedHarvest = seasons.includes(harvest) ? harvest : seasons[0] ?? harvest
   const systems = scenario3Systems.map(({ id }) => ({ id, variant: scenario3Variant(variants, id, weather) })).filter((item) => item.variant)
-  const baseline = scenario3Variant(variants, 'bau', weather)
+  const baseline = scenario3Variant(variants, 'continuousRice2S', weather)
   const selectedCategory = scenario1AnalysisCategories.find((item) => item.id === category) ?? scenario1AnalysisCategories[0]
   const loading = !data.data || !currency.data
   const error = data.error || currency.error
@@ -51,14 +51,10 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
     ? analysisMeanByVariant(variant, metric, 'annual')
     : analysisMean(analysisRecords(variant, season), metric)
   const categoryLabel = (id: string) => id === 'economy' ? t.economyCategory : id === 'resources' ? t.resourcesCategory : t.environmentCategory
-  const systemChartLabel = (id: (typeof scenario3Systems)[number]['id']) => id === 'bau'
-    ? language === 'vi' ? 'Canh tác như thường lệ' : 'Business as usual'
-    : t.systemLabel(id)
-  const mobileSystemLabel = (id: (typeof scenario3Systems)[number]['id']) => id === 'bau'
-    ? 'BAU'
-    : id === 'ricePrawnCoconut'
-      ? language === 'vi' ? 'Tôm–dừa' : 'Prawn–coconut'
-      : language === 'vi' ? 'Tôm–khóm' : 'Shrimp–pineapple'
+  const systemChartLabel = (id: (typeof scenario3Systems)[number]['id']) => t.systemLabel(id)
+  const mobileSystemLabel = (id: (typeof scenario3Systems)[number]['id']) => id === 'adaptiveThresholdRice2S'
+    ? language === 'vi' ? 'Lúa ngưỡng' : 'Threshold rice'
+    : language === 'vi' ? 'Lúa liên tục' : 'Continuous rice'
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 2 })
   const valueForSeason = (variant: NonNullable<typeof baseline>, metric: ModelSeasonsAnalysisMetric, season: number) => analysisMean(analysisRecords(variant, season), metric)
   const valueForYear = (variant: NonNullable<typeof baseline>, metric: ModelSeasonsAnalysisMetric, year: number) => analysisMean(analysisRecords(variant, selectedHarvest, year), metric)
@@ -70,7 +66,7 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
   const summaryContext = language === 'vi'
     ? `${scope === 'annual' ? 'Trung bình năm' : seasonView === 'seasons' ? 'Trung bình theo từng vụ' : `Mùa vụ ${modelSeasonsMapText.cropSeason(selectedHarvest, language)}`} giai đoạn ${years[0] ?? ''}–${years.at(-1) ?? ''} tại ${modelSeasonsMapText.province(province, language)}, trong điều kiện ${t.weatherLabel(weather).toLocaleLowerCase(language)}`
     : `${scope === 'annual' ? 'Annual average' : seasonView === 'seasons' ? 'Average by crop season' : `${modelSeasonsMapText.cropSeason(selectedHarvest, language)} average`} for ${years[0] ?? ''}–${years.at(-1) ?? ''} in ${modelSeasonsMapText.province(province, language)}, under ${t.weatherLabel(weather).toLocaleLowerCase(language)}`
-  const summaryComparisons = systems.filter(({ id }) => id !== 'bau').map(({ id, variant }) => {
+  const summaryComparisons = systems.filter(({ id }) => id !== 'continuousRice2S').map(({ id, variant }) => {
     const metrics = selectedCategory.metrics.map((metric) => ({
       label: seasonalLabel(metric, language),
       metric,
@@ -80,7 +76,7 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
     return { label: systemChartLabel(id), metrics }
   })
   const summary = summaryComparisons.some(({ metrics }) => metrics.some(({ value: current, baseline: reference }) => current !== null && reference !== null))
-    ? t.comparisonSummary(selectedCategory.id, summaryComparisons, summaryContext, systemChartLabel('bau'))
+    ? t.comparisonSummary(selectedCategory.id, summaryComparisons, summaryContext, systemChartLabel('continuousRice2S'))
     : t.noComparison
 
   return <div className="economics-page page-shell scenario1-comparison-page" id="scenario-3-data-comparison">
@@ -102,9 +98,9 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
       {scope === 'season' && seasonView === 'trend' && <fieldset><legend>{t.selectedSeason}</legend><select className="comparison-select" value={selectedHarvest} onChange={(event) => setHarvest(Number(event.target.value))}>{seasons.map((item) => <option key={item} value={item}>{modelSeasonsMapText.cropSeason(item, language)}</option>)}</select></fieldset>}
       <fieldset><legend>{t.weather}</legend><select className="comparison-select" value={weather} onChange={(event) => setWeather(event.target.value as Scenario3WeatherId)}>{scenario3Weather.map((item) => <option key={item} value={item}>{t.weatherLabel(item)}</option>)}</select></fieldset>
     </section>
-    {error ? <div className="comparison-no-data" role="alert"><p>{t.error}</p><button type="button" className="primary-button" onClick={() => { data.retry(); currency.retry() }}>{t.retry}</button></div> : loading ? <p className="scenario1-loading" role="status">{t.loading}</p> : !baseline || systems.length < 3 ? <p className="comparison-no-data">{t.empty}</p> : <>
+    {error ? <div className="comparison-no-data" role="alert"><p>{t.error}</p><button type="button" className="primary-button" onClick={() => { data.retry(); currency.retry() }}>{t.retry}</button></div> : loading ? <p className="scenario1-loading" role="status">{t.loading}</p> : !baseline || systems.length < 2 ? <p className="comparison-no-data">{t.empty}</p> : <>
       <div id="scenario3-category-panel" role="tabpanel" aria-labelledby={`scenario3-category-tab-${selectedCategory.id}`} tabIndex={0}>
-        <aside className="comparison-summary"><h2>{t.summary}</h2><p><EmphasizedNumbers text={summary} emphasisTerms={[...summaryComparisons.map(({ label }) => label), systemChartLabel('bau')]} /></p></aside>
+        <aside className="comparison-summary"><h2>{t.summary}</h2><p><EmphasizedNumbers text={summary} emphasisTerms={[...summaryComparisons.map(({ label }) => label), systemChartLabel('continuousRice2S')]} /></p></aside>
         <section className="scenario3-chart-section" aria-label={categoryLabel(selectedCategory.id)}>
           <div className="comparison-grid">{selectedCategory.metrics.map((metric) => {
           const dataPoints = scope === 'annual'
@@ -163,3 +159,4 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
     </>}
   </div>
 }
+

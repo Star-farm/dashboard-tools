@@ -1,12 +1,11 @@
 import type { ModelSeasonsProvinceData, ModelSeasonsVariant } from './modelSeasonsMapData'
 
-export type Scenario3SystemId = 'bau' | 'ricePrawnCoconut' | 'riceShrimpPineapple'
+export type Scenario3SystemId = 'adaptiveThresholdRice2S' | 'continuousRice2S'
 export type Scenario3WeatherId = 'baseline' | 'salineShock'
 
 export const scenario3Systems: { id: Scenario3SystemId; variants: Record<Scenario3WeatherId, string> }[] = [
-  { id: 'bau', variants: { baseline: 'BAU-2seasons-Baseline_Weather-Standard', salineShock: 'BAU-2seasons-Saline_Intrusion_Shock-Standard' } },
-  { id: 'ricePrawnCoconut', variants: { baseline: 'Rice_Prawn_Coconut-Baseline_Weather-Standard', salineShock: 'Rice_Prawn_Coconut-Saline_Intrusion_Shock-Standard' } },
-  { id: 'riceShrimpPineapple', variants: { baseline: 'Rice_Shrimp_Pineapple-Baseline_Weather-Standard', salineShock: 'Rice_Shrimp_Pineapple-Saline_Intrusion_Shock-Standard' } },
+  { id: 'adaptiveThresholdRice2S', variants: { baseline: 'Adaptive_Threshold_Rice_2S-Baseline_Weather-Standard', salineShock: 'Adaptive_Threshold_Rice_2S-Saline_Intrusion_Shock-Standard' } },
+  { id: 'continuousRice2S', variants: { baseline: 'Continuous_Rice_2S-Baseline_Weather-Standard', salineShock: 'Continuous_Rice_2S-Saline_Intrusion_Shock-Standard' } },
 ]
 
 export const scenario3Weather: Scenario3WeatherId[] = ['baseline', 'salineShock']

@@ -30,7 +30,7 @@ const scenarioGroupOrder = ['bau', 'calendarShift']
 
 export default function Scenario1ComparisonPage({ language }: { language: Language }) {
   const t = scenario1DataText(language)
-  const [province, setProvince] = useState<ModelSeasonsProvince>('an-giang')
+  const [province, setProvince] = useState<ModelSeasonsProvince>(provinces[0] ?? 'an-giang')
   const [category, setCategory] = useState<(typeof scenario1AnalysisCategories)[number]['id']>('economy')
   const [scope, setScope] = useState<Scope>('annual')
   const [seasonView, setSeasonView] = useState<SeasonView>('seasons')

@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react'
+﻿import { Fragment, useState } from 'react'
 import type { Language } from '../../i18n'
 import { useMapFile } from './useMapFile'
 import type { MapCurrency } from './mapTypes'
@@ -17,7 +17,7 @@ import '../../styles/scenario1-data.css'
 type Scope = 'annual' | 'season'
 export default function Scenario3DataPage({ language }: { language: Language }) {
   const t = scenario3DataText(language)
-  const [province, setProvince] = useState<(typeof scenario3Provinces)[number]>('an-giang')
+  const [province, setProvince] = useState<(typeof scenario3Provinces)[number]>(scenario3Provinces[0])
   const [scope, setScope] = useState<Scope>('annual')
   const data = useMapFile<ModelSeasonsProvinceData>(modelSeasonsProvinceInfo[province].file)
   const currency = useMapFile<MapCurrency>('currency.json')
@@ -62,8 +62,8 @@ export default function Scenario3DataPage({ language }: { language: Language }) 
           <thead><tr className="economic-column-groups"><th scope="colgroup" colSpan={scope === 'annual' ? 1 : 1}>{t.scenarioTableGroup}</th>{scenario1AnalysisCategories.map((group) => <th key={group.id} scope="colgroup" colSpan={group.metrics.length}>{categoryLabel(group.id)}</th>)}</tr>
             <tr><th scope="col">{scope === 'annual' ? t.weather : t.cropSeasonHeader}</th>{metrics.map((metric) => <th className="economic-numeric" scope="col" key={metric}><span>{seasonalLabel(metric, language)}</span><small>{unit(metric)}</small></th>)}</tr></thead>
           {scenario3Systems.map(({ id }) => {
-            return <tbody className={id === 'bau' ? 'economic-baseline' : 'economic-scenario-group'} key={id}>
-              <tr className="economic-group-heading"><th scope="rowgroup" colSpan={metrics.length + 1}><span className="scenario3-pivot-group-title">{t.systemLabel(id)}{id === 'bau' ? ` · ${t.referenceSetup}` : ''}</span></th></tr>
+            return <tbody className={id === 'continuousRice2S' ? 'economic-baseline' : 'economic-scenario-group'} key={id}>
+              <tr className="economic-group-heading"><th scope="rowgroup" colSpan={metrics.length + 1}><span className="scenario3-pivot-group-title">{t.systemLabel(id)}{id === 'continuousRice2S' ? ` · ${t.referenceSetup}` : ''}</span></th></tr>
               {scenario3Weather.map((weather) => {
                 const variant = scenario3Variant(variants, id, weather)
                 if (!variant) return null
@@ -73,7 +73,7 @@ export default function Scenario3DataPage({ language }: { language: Language }) 
                     <th scope="row">{season === null ? t.weatherLabel(weather) : modelSeasonsMapText.cropSeason(season, language)}</th>
                     {metrics.map((metric) => {
                       const value = valuesFor(variant, metric, season)
-                      const referenceVariant = id === 'bau' ? null : scenario3Variant(variants, 'bau', weather)
+                      const referenceVariant = id === 'continuousRice2S' ? null : scenario3Variant(variants, 'continuousRice2S', weather)
                       const reference = referenceVariant ? valuesFor(referenceVariant, metric, season) : null
                       const tone = comparisonTone(value, reference, metric)
                       return <td className={`economic-numeric${tone ? ` economic-comparison-value ${tone}` : ''}`} key={metric}><span className="economic-metric-display"><span>{format(value, metric)}</span>{referenceVariant && <small className="economic-comparison-change">({compareMetric(value, reference, metric, language, unit(metric))})</small>}</span></td>
@@ -87,7 +87,7 @@ export default function Scenario3DataPage({ language }: { language: Language }) 
       </div></div>
       <div className="economic-income-legend" role="group" aria-label={t.comparisonLegend}><strong>{t.changeFromReference}</strong><span><i className="economic-legend-swatch above" aria-hidden="true" />{t.favorable}</span><span><i className="economic-legend-swatch below" aria-hidden="true" />{t.unfavorable}</span></div>
       <section className="economic-cards" aria-label={tableCaption}>{selectedVariants.flatMap(({ system, weather, variant }) => (scope === 'annual' ? [null] : seasons).map((season) => {
-        const referenceVariant = system === 'bau' ? null : scenario3Variant(variants, 'bau', weather)
+        const referenceVariant = system === 'continuousRice2S' ? null : scenario3Variant(variants, 'continuousRice2S', weather)
         const periodLabel = scope === 'annual'
           ? `${t.annualAverage} ${years[0] ?? ''}–${years.at(-1) ?? ''}`
           : modelSeasonsMapText.cropSeason(season!, language)
@@ -107,3 +107,4 @@ export default function Scenario3DataPage({ language }: { language: Language }) 
     </>}
   </div>
 }
+

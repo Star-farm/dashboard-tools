@@ -52,9 +52,12 @@ export default function PlotMapPopup({ plot, wardName, placement = 'top-right', 
         const overlapHeight = Math.max(0, Math.min(top + popupHeight, bounds.bottom) - Math.max(top, bounds.top))
         const dx = anchor.x < left ? left - anchor.x : anchor.x > left + popupWidth ? anchor.x - left - popupWidth : 0
         const dy = anchor.y < top ? top - anchor.y : anchor.y > top + popupHeight ? anchor.y - top - popupHeight : 0
-        return { left, top, score: overlapWidth * overlapHeight * 1000 + Math.hypot(dx, dy) }
+        return { left, top, overlap: overlapWidth * overlapHeight, distance: Math.hypot(dx, dy) }
       })
-      const best = candidates.reduce((current, candidate) => candidate.score < current.score ? candidate : current)
+      const best = candidates.reduce((current, candidate) => {
+        if (candidate.overlap !== current.overlap) return candidate.overlap < current.overlap ? candidate : current
+        return candidate.distance < current.distance ? candidate : current
+      })
       setPosition((current) => current?.left === best.left && current.top === best.top ? current : { left: best.left, top: best.top })
     }
     updatePosition()

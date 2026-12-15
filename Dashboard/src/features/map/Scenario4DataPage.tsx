@@ -20,7 +20,7 @@ type Scope = 'annual' | 'season'
 export default function Scenario4DataPage({ language }: { language: Language }) {
   const t = scenario4DataText(language)
   const comparisonText = scenario1DataText(language)
-  const [province, setProvince] = useState<ModelSeasonsProvince>('dong-thap')
+  const [province, setProvince] = useState<ModelSeasonsProvince>(scenario4Provinces[0] ?? 'an-giang')
   const [scope, setScope] = useState<Scope>('annual')
   const data = useMapFile<ModelSeasonsProvinceData>(modelSeasonsProvinceInfo[province].file)
   const currency = useMapFile<MapCurrency>('currency.json')

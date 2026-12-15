@@ -1,9 +1,9 @@
 import type { ModelSeasonsProvince, ModelSeasonsProvinceData, ModelSeasonsVariant } from './modelSeasonsMapData'
 
-export type Scenario4MarketId = 'middlemen' | 'cooperative' | 'combined'
+export type Scenario4MarketId = 'middlemen' | 'cooperative'
 export type Scenario4InputLevel = 'standard' | 'inputShock'
 
-export const scenario4Provinces: ModelSeasonsProvince[] = ['dong-thap', 'vinh-long']
+export const scenario4Provinces: ModelSeasonsProvince[] = ['an-giang', 'dong-thap', 'vinh-long']
 export const scenario4InputLevels: Scenario4InputLevel[] = ['standard', 'inputShock']
 
 export const scenario4Markets: { id: Scenario4MarketId; variants: Record<Scenario4InputLevel, string> }[] = [
@@ -19,13 +19,6 @@ export const scenario4Markets: { id: Scenario4MarketId; variants: Record<Scenari
     variants: {
       standard: 'Formal_Cooperative_Contract-Baseline_Weather-Standard',
       inputShock: 'Formal_Cooperative_Contract-Baseline_Weather-Input_Shock_Plus30pct',
-    },
-  },
-  {
-    id: 'combined',
-    variants: {
-      standard: 'Spot_Market_Middlemen,Formal_Cooperative_Contract-Baseline_Weather-Standard',
-      inputShock: 'Spot_Market_Middlemen,Formal_Cooperative_Contract-Baseline_Weather-Input_Shock_Plus30pct',
     },
   },
 ]

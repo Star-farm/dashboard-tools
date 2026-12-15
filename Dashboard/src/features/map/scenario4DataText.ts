@@ -6,7 +6,7 @@ import type { Scenario4InputLevel, Scenario4MarketId } from './scenario4Configur
 const copy = {
   vi: {
     informationTitle: 'Bảng thông tin kịch bản', comparisonTitle: 'Bảng so sánh kịch bản',
-    description: 'So sánh kênh bán qua thương lái, hợp đồng hợp tác xã và kết hợp hai kênh tại Đồng Tháp, Vĩnh Long, với đầu vào cơ sở hoặc tăng 30%.',
+    description: 'So sánh kênh thương lái và hợp đồng hợp tác xã tại An Giang, Đồng Tháp, Vĩnh Long, với đầu vào cơ sở hoặc tăng 30%.',
     analysisScope: 'Phạm vi phân tích', annualAverage: 'Trung bình năm', bySeason: 'Theo từng vụ', seasonView: 'Cách xem theo vụ', betweenSeasons: 'Giữa các vụ', acrossYears: 'Qua các năm',
     provinceScope: 'Phạm vi tỉnh', province: 'Tỉnh', filters: 'Bộ lọc điều kiện', market: 'Kênh thị trường', inputLevel: 'Mức đầu vào', configurations: 'cấu hình',
     standard: 'Đầu vào cơ sở', inputShock: 'Đầu vào tăng 30%', system: 'Kênh thị trường',
@@ -16,7 +16,7 @@ const copy = {
     averageScopeNote: 'Giá trị là trung bình có trọng số theo số quan sát mô phỏng. Các mức đầu vào được so sánh trong cùng kênh thị trường.',
     comparisonLegend: 'Chú giải mức đầu vào', summary: 'Nhận xét tổng hợp', selectedSeason: 'Mùa vụ', selectedYear: 'Năm mô phỏng',
     noComparison: 'Chưa đủ dữ liệu chung để so sánh trong phạm vi này.',
-    marketLabel: (id: Scenario4MarketId) => ({ middlemen: 'Thương lái', cooperative: 'Hợp đồng hợp tác xã', combined: 'Kết hợp 2 kênh' })[id],
+    marketLabel: (id: Scenario4MarketId) => ({ middlemen: 'Thương lái', cooperative: 'Hợp đồng hợp tác xã' })[id],
     inputLabel: (id: Scenario4InputLevel) => id === 'standard' ? 'Đầu vào cơ sở' : 'Đầu vào tăng 30%',
     comparisonSummary: (category: Scenario1AnalysisCategory, rows: { label: string; metric: ModelSeasonsAnalysisMetric; value: number | null; baseline: number | null }[], context: string) => {
       const categoryLabel = category === 'economy' ? 'kinh tế' : category === 'resources' ? 'tài nguyên' : 'môi trường'
@@ -32,7 +32,7 @@ const copy = {
   },
   en: {
     informationTitle: 'Scenario information', comparisonTitle: 'Scenario 4 comparison',
-    description: 'Compare middlemen, cooperative contracts, and combined market channels in Dong Thap and Vinh Long under baseline inputs or a 30% input increase.',
+    description: 'Compare middlemen and cooperative contracts in An Giang, Dong Thap, and Vinh Long under baseline inputs or a 30% input increase.',
     analysisScope: 'Analysis scope', annualAverage: 'Annual average', bySeason: 'By crop season', seasonView: 'Season view', betweenSeasons: 'Between seasons', acrossYears: 'Across years',
     provinceScope: 'Province scope', province: 'Province', filters: 'Condition filters', market: 'Market channel', inputLevel: 'Input level', configurations: 'setups',
     standard: 'Baseline inputs', inputShock: 'Inputs up 30%', system: 'Market channel',
@@ -42,7 +42,7 @@ const copy = {
     averageScopeNote: 'Values are weighted means based on simulation observation counts. Input levels are compared within each market channel.',
     comparisonLegend: 'Input level legend', summary: 'Overall assessment', selectedSeason: 'Crop season', selectedYear: 'Simulation year',
     noComparison: 'There is not enough shared data to compare this scope.',
-    marketLabel: (id: Scenario4MarketId) => ({ middlemen: 'Middlemen', cooperative: 'Cooperative contract', combined: 'Middlemen and cooperative' })[id],
+    marketLabel: (id: Scenario4MarketId) => ({ middlemen: 'Middlemen', cooperative: 'Cooperative contract' })[id],
     inputLabel: (id: Scenario4InputLevel) => id === 'standard' ? 'Baseline inputs' : 'Inputs up 30%',
     comparisonSummary: (category: Scenario1AnalysisCategory, rows: { label: string; metric: ModelSeasonsAnalysisMetric; value: number | null; baseline: number | null }[], context: string) => {
       const categoryLabel = category

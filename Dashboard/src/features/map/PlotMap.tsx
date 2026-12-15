@@ -446,14 +446,19 @@ export default function PlotMap({
       ? popupMapAnchor
       : { x: plot.center[0], y: plot.center[1] }
     const anchorPoint = new DOMPoint(cursorPoint.x, cursorPoint.y).matrixTransform(matrix)
-    const plotElement = svg.querySelector<SVGPathElement>(`[data-plot="${plot.id}"]`)
-    const plotBounds = plotElement?.getBoundingClientRect()
-    const bounds = plotBounds ? {
-      left: plotBounds.left - frameBounds.left,
-      top: plotBounds.top - frameBounds.top,
-      right: plotBounds.right - frameBounds.left,
-      bottom: plotBounds.bottom - frameBounds.top,
-    } : { left: anchorPoint.x - frameBounds.left, right: anchorPoint.x - frameBounds.left, top: anchorPoint.y - frameBounds.top, bottom: anchorPoint.y - frameBounds.top }
+    const [minX, minY, maxX, maxY] = plot.bounds ?? [plot.center[0], plot.center[1], plot.center[0], plot.center[1]]
+    const screenCorners = [
+      new DOMPoint(minX, minY).matrixTransform(matrix),
+      new DOMPoint(minX, maxY).matrixTransform(matrix),
+      new DOMPoint(maxX, minY).matrixTransform(matrix),
+      new DOMPoint(maxX, maxY).matrixTransform(matrix),
+    ]
+    const bounds = {
+      left: Math.min(...screenCorners.map(({ x }) => x)) - frameBounds.left,
+      top: Math.min(...screenCorners.map(({ y }) => y)) - frameBounds.top,
+      right: Math.max(...screenCorners.map(({ x }) => x)) - frameBounds.left,
+      bottom: Math.max(...screenCorners.map(({ y }) => y)) - frameBounds.top,
+    }
     setPopupAnchor({ x: anchorPoint.x - frameBounds.left, y: anchorPoint.y - frameBounds.top, bounds })
   }, [plot, popupMapAnchor, view.x, view.y, view.zoom, svgSize.width, svgSize.height])
   const plotWardName = useMemo(() => {

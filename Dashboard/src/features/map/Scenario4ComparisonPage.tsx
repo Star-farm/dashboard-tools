@@ -23,7 +23,7 @@ import '../../styles/scenario1-data.css'
 
 type Scope = 'annual' | 'season'
 type SeasonView = 'seasons' | 'trend'
-const marketColors = { middlemen: SCENARIO_COLORS.bau, cooperative: SCENARIO_COLORS.oneMha, combined: '#58779a' } as const
+const marketColors = { middlemen: SCENARIO_COLORS.bau, cooperative: SCENARIO_COLORS.oneMha } as const
 const wrapTickLabel = (label: string, maxCharacters: number) => label.split(' ').reduce<string[]>((lines, word) => {
   const lastLine = lines.at(-1)
   if (!lastLine || `${lastLine} ${word}`.length > maxCharacters) return [...lines, word]
@@ -32,7 +32,7 @@ const wrapTickLabel = (label: string, maxCharacters: number) => label.split(' ')
 
 export default function Scenario4ComparisonPage({ language }: { language: Language }) {
   const t = scenario4DataText(language)
-  const [province, setProvince] = useState<ModelSeasonsProvince>('dong-thap')
+  const [province, setProvince] = useState<ModelSeasonsProvince>(scenario4Provinces[0] ?? 'an-giang')
   const [inputLevel, setInputLevel] = useState<Scenario4InputLevel>('standard')
   const [category, setCategory] = useState<(typeof scenario1AnalysisCategories)[number]['id']>('economy')
   const [scope, setScope] = useState<Scope>('annual')
@@ -83,8 +83,8 @@ export default function Scenario4ComparisonPage({ language }: { language: Langua
   const shortMarketLabel = (label: string) => {
     const market = scenario4Markets.find(({ id }) => t.marketLabel(id) === label)
     if (!market) return shortLabel(label)
-    if (language === 'vi') return { middlemen: 'Thương lái', cooperative: 'Hợp đồng HTX', combined: 'Kết hợp' }[market.id]
-    return { middlemen: 'Middlemen', cooperative: 'Co-op contract', combined: 'Combined' }[market.id]
+    if (language === 'vi') return { middlemen: 'Thương lái', cooperative: 'Hợp đồng HTX' }[market.id]
+    return { middlemen: 'Middlemen', cooperative: 'Co-op contract' }[market.id]
   }
   const marketSeries = scenario4Markets.map(({ id }) => ({ key: id, label: t.marketLabel(id), color: marketColors[id] }))
 
@@ -105,7 +105,7 @@ export default function Scenario4ComparisonPage({ language }: { language: Langua
       <fieldset><legend>{t.inputLevel}</legend><select className="comparison-select" value={inputLevel} onChange={(event) => setInputLevel(event.target.value as Scenario4InputLevel)}>{scenario4InputLevels.map((item) => <option key={item} value={item}>{t.inputLabel(item)}</option>)}</select></fieldset>
       {scope === 'season' && seasonView === 'trend' && <fieldset><legend>{t.selectedSeason}</legend><select className="comparison-select" value={selectedHarvest} onChange={(event) => setHarvest(Number(event.target.value))}>{seasons.map((item) => <option key={item} value={item}>{modelSeasonsMapText.cropSeason(item, language)}</option>)}</select></fieldset>}
     </section>
-    {error ? <div className="comparison-no-data" role="alert"><p>{t.error}</p><button type="button" className="primary-button" onClick={retry}>{t.retry}</button></div> : loading ? <p className="scenario1-loading" role="status">{t.loading}</p> : !baseline || selectedVariants.length < 3 ? <p className="comparison-no-data">{t.empty}</p> : <div id="scenario4-category-panel" role="tabpanel" aria-labelledby={`scenario4-category-tab-${selectedCategory.id}`} tabIndex={0}>
+    {error ? <div className="comparison-no-data" role="alert"><p>{t.error}</p><button type="button" className="primary-button" onClick={retry}>{t.retry}</button></div> : loading ? <p className="scenario1-loading" role="status">{t.loading}</p> : !baseline || selectedVariants.length < scenario4Markets.length ? <p className="comparison-no-data">{t.empty}</p> : <div id="scenario4-category-panel" role="tabpanel" aria-labelledby={`scenario4-category-tab-${selectedCategory.id}`} tabIndex={0}>
       <aside className="comparison-summary"><h2>{t.summary}</h2><p><EmphasizedNumbers text={summary} emphasisTerms={[...scenario4Markets.map(({ id }) => t.marketLabel(id)), t.inputLabel(inputLevel)]} /></p></aside>
       <div className="comparison-grid">{selectedCategory.metrics.map((metric) => {
         const label = seasonalLabel(metric, language)

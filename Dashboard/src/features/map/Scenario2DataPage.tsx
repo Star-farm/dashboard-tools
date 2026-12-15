@@ -25,7 +25,7 @@ export default function Scenario2DataPage({ language }: { language: Language }) 
   const currency = useMapFile<MapCurrency>('currency.json')
   const variants = data.data?.variants.filter((variant) => variant.scenarioId === 'scenario-2') ?? []
   const baseline = variants.find((variant) => variant.variantId === 'BAU_Preventive-Baseline_Weather-Standard')
-  const adaptation = variants.find((variant) => variant.variantId === 'Sust_1M5R_Adaptive-Baseline_Weather-Standard')
+  const adaptation = variants.find((variant) => variant.variantId === 'BAU_Adaptive-Baseline_Weather-Standard')
   const years = analysisYears(variants)
   const seasons = analysisSeasons(variants)
   const metrics = metricCategories.flatMap(({ metrics: items }) => items)

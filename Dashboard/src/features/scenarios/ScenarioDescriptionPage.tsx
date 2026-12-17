@@ -18,9 +18,6 @@ export default function ScenarioDescriptionPage({ language, scenarioId }: { lang
         locations: 'Địa bàn mô phỏng',
         results: 'Kết quả chính',
         considerations: 'Cách diễn giải và giới hạn',
-        data: 'Bảng thông tin',
-        comparison: 'Bảng so sánh',
-        map: 'Bản đồ mô hình',
       }
     : {
         eyebrow: 'Scenario description',
@@ -31,9 +28,6 @@ export default function ScenarioDescriptionPage({ language, scenarioId }: { lang
         locations: 'Model locations',
         results: 'Key results',
         considerations: 'Interpretation and limits',
-        data: 'Information table',
-        comparison: 'Comparison table',
-        map: 'Model map',
       }
 
   return <article className="scenario-description-page page-shell" id={`${scenarioId}-description`}>
@@ -71,11 +65,6 @@ export default function ScenarioDescriptionPage({ language, scenarioId }: { lang
         <h2 id="scenario-description-considerations-title">{labels.considerations}</h2>
         <ul>{copy.considerations.map((item) => <li key={item}>{item}</li>)}</ul>
       </section>
-      <nav className="scenario-description-links" aria-label={title}>
-        <a href={`#scenario-${scenarioNumber}-data-overview`}>{labels.data}</a>
-        <a href={`#scenario-${scenarioNumber}-data-comparison`}>{labels.comparison}</a>
-        <a href={`#map-${scenarioId}`}>{labels.map}</a>
-      </nav>
     </div>
   </article>
 }

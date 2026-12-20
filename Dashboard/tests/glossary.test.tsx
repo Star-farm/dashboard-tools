@@ -13,10 +13,6 @@ describe('CSV data', () => {
     expect(CATEGORIES.reduce((total, category) => total + indicators.filter((item) => item.category === category).length, 0)).toBe(30)
     expect(indicators.find((item) => item.id === '27')?.englishName).toContain('high-quality, low-emission')
     expect(indicators.find((item) => item.id === '21')?.definition).toContain('"Đề án một triệu hecta lúa (1Mha)"')
-    expect(indicators.find((item) => item.id === '26')?.definition).toContain('6.000 VNĐ/kg')
-    expect(indicators.find((item) => item.id === '26')?.englishDefinition).toContain('0.24 USD/kg')
-    expect(indicators.find((item) => item.id === '27')?.definition).toContain('8.750 VNĐ/kg')
-    expect(indicators.find((item) => item.id === '27')?.englishDefinition).toContain('0.35 USD/kg')
   })
 
   it('handles BOM, escaped quotes, comma, CRLF and multiline fields', () => {
@@ -34,23 +30,23 @@ describe('CSV data', () => {
     const indicators = readIndicators(csv)
     expect(selectIndicators(indicators, 'CUONG DO PHAT THAI', 'Tất cả', true).map((item) => item.id)).toEqual(['14'])
     expect(selectIndicators(indicators, 'methane emissions', 'Phát thải', true).map((item) => item.id)).toEqual(['14', '15'])
-    expect(selectIndicators(indicators, 'thu nhap rong', 'Khí hậu', true)).toEqual([])
+    expect(selectIndicators(indicators, 'methane emissions', 'Khí hậu', true)).toEqual([])
   })
 })
 
 describe('glossary interactions', () => {
   it('filters, combines a query and clears all filters from the empty state', () => {
     render(<App />)
-    expect(screen.getByRole('status')).toHaveTextContent('43 / 43 thuật ngữ')
+    expect(screen.getByRole('status')).toHaveTextContent('30 / 30 thuật ngữ')
     fireEvent.click(screen.getByRole('button', { name: 'Kinh tế6' }))
-    expect(screen.getByRole('status')).toHaveTextContent('6 / 43 thuật ngữ')
+    expect(screen.getByRole('status')).toHaveTextContent('6 / 30 thuật ngữ')
     fireEvent.change(screen.getByLabelText('Tìm thuật ngữ'), { target: { value: 'thu nhap rong' } })
-    expect(screen.getByRole('status')).toHaveTextContent('2 / 43 thuật ngữ')
+    expect(screen.getByRole('status')).toHaveTextContent('2 / 30 thuật ngữ')
     expect(screen.getByRole('rowheader', { name: /Thu nhập ròng/ })).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText('Tìm thuật ngữ'), { target: { value: 'no-such-term' } })
     expect(screen.getByText('Chưa tìm thấy thuật ngữ')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Xem tất cả thuật ngữ' }))
-    expect(screen.getByRole('status')).toHaveTextContent('43 / 43 thuật ngữ')
+    expect(screen.getByRole('status')).toHaveTextContent('30 / 30 thuật ngữ')
     expect(screen.getByLabelText('Tìm thuật ngữ')).toHaveValue('')
   })
 

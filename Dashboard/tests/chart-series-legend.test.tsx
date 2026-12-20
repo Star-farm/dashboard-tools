@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import ChartSeriesLegend from '../src/components/ChartSeriesLegend'
+import { scenario1DataText } from '../src/features/map/scenario1DataText'
 
 describe('shared chart series legend', () => {
   it.each([
@@ -20,12 +21,15 @@ describe('shared chart series legend', () => {
     expect(container.querySelector('.chart-legend-swatch--bar')).toBeInTheDocument()
   })
 
-  it('marks scenario abbreviations in static legends', () => {
-    const { container } = render(<ChartSeriesLegend language="en" items={[
-      { key: 'bau', label: 'BAU 3 seasons', color: '#217348' },
-      { key: 'oneMha', label: '1Mha', color: '#b8322b' },
+  it.each(['vi', 'en'] as const)('shortens only the Scenario 1 baseline on mobile in %s', (language) => {
+    const t = scenario1DataText(language)
+    const { container } = render(<ChartSeriesLegend language={language} items={[
+      { key: 'bau', label: t.bauScenarioGroup, color: '#b8322b', kind: 'bar' },
+      { key: 'calendarShift', label: t.calendarShiftScenarioGroup, color: '#217348', kind: 'bar' },
     ]} />)
 
-    expect(container.querySelectorAll('abbr')).toHaveLength(2)
+    expect(container.querySelector('abbr')).toHaveTextContent(t.bauScenarioGroup)
+    const mobile = container.querySelectorAll('.chart-series-legend-mobile-label')
+    expect(Array.from(mobile, item => item.textContent)).toEqual(['BAU', t.calendarShiftScenarioGroup])
   })
 })

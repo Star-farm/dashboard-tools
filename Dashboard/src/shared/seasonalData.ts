@@ -1,6 +1,5 @@
 import { parseCsv } from '../utils/csv.ts'
-import { scenarioMetrics } from './scenarioTypes'
-import type { ScenarioMetric } from './scenarioTypes'
+import { scenarioMetrics, type ScenarioMetric } from './scenarioTypes.ts'
 import type { EconomicRow, EconomicFilters } from './economicsData.ts'
 
 export const cropPeriods = ['early', 'middle', 'late'] as const
@@ -48,11 +47,16 @@ function summarize(values: number[]): SeasonalStats | null {
   return { mean: values.reduce((sum, value) => sum + value, 0) / values.length }
 }
 
-function aggregate(source: string, overallBau = false) {
+type AggregationMode = boolean | 'merged'
+
+function aggregate(source: string, mode: AggregationMode) {
   const [headers, ...records] = parseCsv(source)
   const required = ['datetime', 'Scenario Group', 'Season Type', 'Climate Type', 'Resource Scenario', 'Net Income', 'Avg Yield']
   if (!headers || required.some((column) => !headers.includes(column))) throw new Error('Seasonal CSV is missing required columns.')
   const indexes = Object.fromEntries(headers.map((column, index) => [column, index]))
+  const columns = scenarioMetrics.flatMap(({ id, column }) =>
+    column && headers.includes(column) ? [{ id, column, index: indexes[column] }] : [])
+  const hasAwd = headers.includes('AWD Adoption')
   const buckets = new Map<string, Pick<SeasonalRow, 'family' | 'condition' | 'year' | 'period' | 'code'> & { dates: [string, string]; values: Record<SeasonalMetric, number[]>; count: number }>()
   for (const record of records) {
     if (record.length !== headers.length) throw new Error('Seasonal CSV contains an invalid row.')
@@ -62,41 +66,57 @@ function aggregate(source: string, overallBau = false) {
     if (year < 2027 || year > 2050) continue
     const group = cell('Scenario Group')
     const system = cell('Season Type')
-    const family: SeasonalFamily | null = group === '1Mha' ? 'oneMha' : !['Business As Usual', 'Thường lệ'].includes(group) ? null : overallBau ? 'bau' : ['3 Seasons', '3 vụ'].includes(system) ? 'bau3s' : ['2 Seasons', '2 vụ'].includes(system) ? 'bau2s' : ['Sustainable', 'Bền vững'].includes(system) ? 'bauss' : null
-    if (!family) continue
+    const isBau = ['Business As Usual', 'Thường lệ'].includes(group)
+    if (!isBau && group !== '1Mha') continue
+    const detail: SeasonalFamily | null = !isBau ? 'oneMha'
+      : ['3 Seasons', '3 vụ'].includes(system) ? 'bau3s'
+      : ['2 Seasons', '2 vụ'].includes(system) ? 'bau2s'
+      : ['Sustainable', 'Bền vững'].includes(system) ? 'bauss' : null
+    if (!detail && mode === false) continue
     const climate = cell('Climate Type'), resource = cell('Resource Scenario')
     const mild = ['Mild Climate', 'Khí hậu ôn hòa'].includes(climate)
     if (!mild && !['Serve Climate', 'Severe Climate', 'Khí hậu khắc nghiệt'].includes(climate)) throw new Error('Seasonal CSV contains unknown weather.')
     const shortage = ['Resource Shortage', 'Khan hiếm tài nguyên'].includes(resource)
     if (!shortage && !['Normal Economy', 'Nền kinh tế bình thường'].includes(resource)) throw new Error('Seasonal CSV contains unknown resources.')
     const condition: Bau3Condition = mild ? shortage ? 'mildShortage' : 'mildNormal' : shortage ? 'severeShortage' : 'severeNormal'
-    const period = recordingPeriod(month), key = `${family}:${condition}:${year}:${period}`
-    if (!buckets.has(key)) buckets.set(key, { family, condition, year, period, dates: [date, date], code: family === 'bau' ? `bau:${condition}` : headers.includes('Scenario Code') ? cell('Scenario Code') : `${family}:${condition}`, values: Object.fromEntries(seasonalMetricGroups.all.map((metric) => [metric, [] as number[]])) as Record<SeasonalMetric, number[]>, count: 0 })
-    const bucket = buckets.get(key)!
-    bucket.count++
-    if (date < bucket.dates[0]) bucket.dates[0] = date
-    if (date > bucket.dates[1]) bucket.dates[1] = date
-    for (const { id: metric, column } of scenarioMetrics) {
-      if (!column || !headers.includes(column)) continue
-      indexes[column] ??= headers.indexOf(column)
-      const raw = cell(column)
+    const period = recordingPeriod(month)
+    const recordValues = (family: SeasonalFamily) => {
+      const key = `${family}:${condition}:${year}:${period}`
+      let bucket = buckets.get(key)
+      if (!bucket) {
+        const code = family !== 'bau' && headers.includes('Scenario Code') ? cell('Scenario Code') : `${family}:${condition}`
+        const values = Object.fromEntries(seasonalMetricGroups.all.map((metric) => [metric, [] as number[]])) as Record<SeasonalMetric, number[]>
+        bucket = { family, condition, year, period, dates: [date, date], code, values, count: 0 }
+        buckets.set(key, bucket)
+      }
+      bucket.count++
+      if (date < bucket.dates[0]) bucket.dates[0] = date
+      if (date > bucket.dates[1]) bucket.dates[1] = date
+      return bucket.values
+    }
+    const values = recordValues(mode === true && isBau ? 'bau' : detail ?? 'bau')
+    const overall = mode === 'merged' && isBau && detail ? recordValues('bau') : null
+    for (const { id: metric, column, index } of columns) {
+      const raw = record[index].trim()
       if (raw === '') continue
       const value = Number(raw)
       if (!Number.isFinite(value)) throw new Error(`Seasonal CSV contains a non-finite ${column}.`)
-      bucket.values[metric].push(value)
+      values[metric].push(value)
+      overall?.[metric].push(value)
     }
-    if (headers.includes('AWD Adoption')) {
-      indexes['AWD Adoption'] ??= headers.indexOf('AWD Adoption')
+    if (hasAwd) {
       const awd = cell('AWD Adoption')
       if (!['With AWD', 'Without AWD', 'Sử dụng AWD', 'Có AWD', 'Không có AWD', 'Không sử dụng AWD'].includes(awd)) throw new Error('Seasonal CSV contains unknown AWD adoption.')
-      bucket.values.awd.push(['With AWD', 'Sử dụng AWD', 'Có AWD'].includes(awd) ? 100 : 0)
+      const adoption = ['With AWD', 'Sử dụng AWD', 'Có AWD'].includes(awd) ? 100 : 0
+      values.awd.push(adoption)
+      overall?.awd.push(adoption)
     }
   }
   return buckets
 }
 
-export function aggregateSeasonalData(master: string, combined: string, overallBau = false): SeasonalData {
-  const usd = aggregate(master, overallBau), vnd = aggregate(combined, overallBau)
+export function aggregateSeasonalData(master: string, combined: string, mode: AggregationMode = false): SeasonalData {
+  const usd = aggregate(master, mode), vnd = aggregate(combined, mode)
   if (!usd.size || usd.size !== vnd.size) throw new Error('Seasonal sources have different populations.')
   const rows = [...usd.entries()].map(([key, bucket]): SeasonalRow => {
     const other = vnd.get(key)
@@ -114,6 +134,11 @@ export function aggregateSeasonalData(master: string, combined: string, overallB
     }
   })
   rows.sort((a, b) => a.year - b.year || bau3Conditions.indexOf(a.condition) - bau3Conditions.indexOf(b.condition) || cropPeriods.indexOf(a.period) - cropPeriods.indexOf(b.period) || a.family.localeCompare(b.family))
+  if (mode === 'merged') {
+    const details = rows.filter(row => row.family !== 'bau')
+    if (!details.length) throw new Error('Seasonal sources have different populations.')
+    return { startYear: 2027, endYear: 2050, rows: [...details, ...rows.filter(row => row.family === 'bau')] }
+  }
   return { startYear: 2027, endYear: 2050, rows }
 }
 

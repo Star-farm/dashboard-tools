@@ -1,39 +1,33 @@
-import { afterEach, describe, expect, it } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
 import EmphasizedNumbers from '../src/components/EmphasizedNumbers'
 import ScenarioAbbreviations from '../src/components/ScenarioAbbreviations'
+import { scenario1DataText } from '../src/features/map/scenario1DataText'
+import { translations } from '../src/i18n'
 
-afterEach(cleanup)
+describe.each(['vi', 'en'] as const)('Scenario 1 comparison in %s', (language) => {
+  const t = scenario1DataText(language)
 
-describe('scenario names in insights', () => {
-  it('spells out BAU and 1Mha without scenario colors in both languages', () => {
-    document.documentElement.lang = 'vi'
-    const { container, rerender } = render(<EmphasizedNumbers text="BAU compared with 1Mha" />)
-    expect(container.textContent).toBe('canh tác như thường lệ compared with Đề án một triệu héc ta lúa chất lượng cao, phát thải thấp')
-    expect(container.querySelectorAll('abbr')).toHaveLength(0)
-    expect(container.querySelector('.scenario-insight-model')).not.toHaveClass('scenario-model-bau')
-    expect(container.querySelector('.scenario-insight-model')).not.toHaveClass('scenario-model-one-mha')
-
-    document.documentElement.lang = 'en'
-    rerender(<EmphasizedNumbers text="BAU compared with 1Mha" />)
-    expect(container.textContent).toBe('business-as-usual farming compared with the one-million-hectare high-quality, low-emission rice program')
-    expect(container.querySelectorAll('abbr')).toHaveLength(0)
+  it('emphasizes the El Niño adaptation and income change in the summary', () => {
+    const summary = t.comparisonSummary('economy',
+      { favorable: 1, unfavorable: 0, unchanged: 0, total: 1 },
+      [{ metric: 'income', label: language === 'vi' ? 'Thu nhập' : 'Income', adaptation: 110, baseline: 100 }],
+      '2030', t.calendarShiftScenarioGroup, t.bauScenarioGroup)
+    const { container } = render(<EmphasizedNumbers text={summary} emphasisTerms={[t.calendarShiftScenarioGroup]} />)
+    expect(screen.getAllByText(t.calendarShiftScenarioGroup, { selector: 'strong' })).toHaveLength(2)
+    expect(screen.getByText('10%', { selector: 'strong' })).toBeInTheDocument()
+    expect(container.querySelector('abbr')).not.toBeInTheDocument()
   })
 
-  it('keeps the styled definition popup without the browser native tooltip', () => {
-    const { container } = render(<ScenarioAbbreviations text="1Mha" language="vi" />)
-    const abbreviation = container.querySelector('abbr')!
-    expect(abbreviation).not.toHaveAttribute('title')
-    expect(abbreviation).toHaveAttribute('aria-label', expect.stringContaining('1Mha:'))
-    fireEvent.focus(abbreviation)
-    expect(screen.getByRole('tooltip')).toHaveTextContent(abbreviation.getAttribute('aria-label')!.replace('1Mha: ', ''))
-  })
-
-  it('marks every BAU and 1Mha occurrence in inline content', () => {
-    const { container } = render(<ScenarioAbbreviations text="BAU3S compared with 1Mha, Thường lệ, Canh tác như thường lệ and Business as usual farming" language="vi" />)
-    expect(container.querySelectorAll('abbr')).toHaveLength(5)
-    expect(Array.from(container.querySelectorAll('abbr'), (item) => item.textContent)).toEqual(['BAU', '1Mha', 'Thường lệ', 'Canh tác như thường lệ', 'Business as usual farming'])
-    const bauDefinitions = Array.from(container.querySelectorAll('abbr')).filter((item) => item.textContent !== '1Mha').map((item) => item.getAttribute('data-definition'))
-    expect(new Set(bauDefinitions).size).toBe(1)
+  it('opens the localized baseline definition on focus and dismisses it on blur', () => {
+    render(<ScenarioAbbreviations text={t.bauScenarioGroup} language={language} />)
+    const baseline = screen.getByText(t.bauScenarioGroup, { selector: 'abbr' })
+    expect(baseline).not.toHaveAttribute('title')
+    fireEvent.focus(baseline)
+    const tooltip = screen.getByRole('tooltip')
+    expect(tooltip).toHaveTextContent(translations[language].abbrBauHeading)
+    expect(baseline).toHaveAttribute('aria-label', `${t.bauScenarioGroup}: ${tooltip.textContent}`)
+    fireEvent.blur(baseline)
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
   })
 })

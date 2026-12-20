@@ -8,7 +8,7 @@ vi.mock('../src/features/map/Scenario2ComparisonPage', () => ({ default: () => <
 describe('Scenario 2 data destinations', () => {
   it('shows the information, comparison, and map links in the data menu', () => {
     render(<HeaderNavigation language="en" page="scenario2Information" />)
-    const trigger = screen.getByRole('button', { name: 'Scenario 2' })
+    const trigger = screen.getByRole('button', { name: 'Sustainable farming' })
     expect(trigger).toHaveAttribute('aria-current', 'location')
     fireEvent.click(trigger)
     fireEvent.click(screen.getByRole('button', { name: 'Overview' }))

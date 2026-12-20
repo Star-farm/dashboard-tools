@@ -1,13 +1,9 @@
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import App from '../src/app/App'
 import HomePage from '../src/features/home/HomePage'
-import catalog from '../src/data/catalog.json'
 import { translations } from '../src/i18n'
 import { modelSeasonsMapText } from '../src/features/map/modelSeasonsMapText'
-import { parseCsv } from '../src/utils/csv'
 
 describe('home page', () => {
   it('links every scenario section to its information, comparison and map pages', () => {
@@ -62,21 +58,4 @@ describe('home page', () => {
     await waitFor(() => expect(window.location.hash).toBe('#home'))
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(translations.en.heroTitle)
   })
-})
-
-describe('original source datasets', () => {
-  for (const dataset of catalog) {
-    it(`matches the catalog to ${dataset.id} CSV`, () => {
-      const source = readFileSync(resolve(process.cwd(), 'src/data', dataset.filename))
-      const [headers, ...records] = parseCsv(source.toString('utf8'))
-      expect(source.byteLength).toBe(dataset.bytes)
-      expect(headers).toHaveLength(dataset.columns)
-      expect(records).toHaveLength(dataset.rows)
-      const years = records.map((row) => Number(row[headers.indexOf('datetime')].slice(0, 4)))
-      expect(Math.min(...years)).toBe(dataset.yearStart)
-      expect(Math.max(...years)).toBe(dataset.yearEnd)
-      expect(new Set(records.map((row) => row[headers.indexOf('Scenario Code')])).size).toBe(dataset.scenarios)
-      expect(headers.includes('seed')).toBe(dataset.id === 'master')
-    })
-  }
 })

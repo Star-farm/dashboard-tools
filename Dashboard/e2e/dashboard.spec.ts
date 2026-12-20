@@ -2,7 +2,7 @@ import { expect, test } from 'playwright/test'
 
 const viewports = [320, 375, 390, 430, 768, 1024, 1440]
 const routes = [
-  '#home', '#glossary', '#scenario-1-data-overview', '#province-kpis',
+  '#home', '#glossary', '#scenario-1-data-overview', '#province-details',
   '#map-scenario-1', '#map-scenario-2', '#map-scenario-3', '#map-scenario-4',
 ]
 

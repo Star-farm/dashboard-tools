@@ -6,19 +6,22 @@ describe('supported header navigation', () => {
   it('shows current site pages and excludes removed topic menus', () => {
     render(<HeaderNavigation language="en" page="home" />)
     const navigation = screen.getByRole('navigation', { name: 'Main menu' })
-    for (const name of ['Scenario 1', 'Scenario 2', 'Scenario 3', 'Scenario 4']) expect(within(navigation).getByRole('button', { name })).toBeInTheDocument()
+    for (const name of ['Climate & seasons', 'Sustainable farming', 'Farming diversification', 'Markets & contracts']) expect(within(navigation).getByRole('button', { name })).toBeInTheDocument()
     for (const name of ['Economics', 'Resources', 'Environment']) expect(within(navigation).queryByRole('button', { name })).not.toBeInTheDocument()
     expect(within(navigation).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '#home')
     expect(within(navigation).getByRole('link', { name: 'Province details' })).toHaveAttribute('href', '#province-details')
   })
 
-  it('opens an active scenario menu and navigates to its information page', () => {
+  it.each([false, true])('opens the menu before navigating to its information page (mobile: %s)', (mobile) => {
+    window.history.replaceState(null, '', '#home')
     const onNavigate = vi.fn()
-    render(<HeaderNavigation language="en" page="home" onNavigate={onNavigate} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Scenario 1' }))
+    render(<HeaderNavigation language="en" page="home" mobile={mobile} onNavigate={onNavigate} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Climate & seasons' }))
     fireEvent.click(screen.getByRole('button', { name: 'Overview' }))
     const information = screen.getByRole('link', { name: 'Information dashboard' })
     expect(information).toHaveAttribute('href', '#scenario-1-data-overview')
+    expect(window.location.hash).toBe('#home')
+    expect(onNavigate).not.toHaveBeenCalled()
     fireEvent.click(information)
     expect(onNavigate).toHaveBeenCalledOnce()
   })

@@ -1,5 +1,28 @@
 # Active task
 
+## Dashboard test cleanup
+
+Removed four suites for the retired comparison chart, condition tooltip, condition styles and seasonal CSV output. Removed two catalog checks from home.test.tsx. Updated abbreviation, legend and chart tooltip tests to use current Scenario 1 labels. Added Dashboard/tests/scenario1-comparison.test.ts for both weather conditions and all three province files. The app loads these files, not all-seasonal.json. The earlier benchmark applies only to the standalone generator. The glossary still contains 1Mha and mobile labels still use BAU.
+
+Final verification passed with 83 Vitest cases in 16 files, 4 audit checks, 10 Playwright cases, format, lint, typecheck and build. No pending steps.
+
+## Dashboard seasonal build performance
+
+Goal: reduce elapsed time for generating all-seasonal.json while preserving exact output and passing Dashboard tests. Baseline b3826d4 needs an explicit scenarioTypes.ts import on Node 24. With that repair, 1,248 groups match the tracked file byte for byte. CPU sampling identified repeated CSV parsing and aggregation.
+
+Completed. Dashboard/src/shared/seasonalData.ts now aggregates details and BAU in one pass per CSV. The build script uses merged mode. ESLint rejected the former extensionless import and accepted the corrected version. Removed duplicate topic-navigation tests after moving desktop and mobile checks into header-navigation. Removed obsolete fixed price assertions and updated glossary, language, navigation and province route checks. Original Vitest had 14 failures. Dashboard quality:check passed with 97 Vitest and 4 audit tests, lint, typecheck, format and build. All 10 Playwright cases passed.
+
+Reproduce from Dashboard with node scripts/benchmark-seasonal.mjs b3826d4. Both rounds used one warmup each and seven alternating fresh Node v24.16.0 processes per side. Times include startup, real CSV reads, aggregation and JSON write. Every result matched the reference SHA-256 d730fb3d5504fb17f51a577a67f9a49d23b457d9a43249eb2c926e40d1fa0ad8. Separate CPU profiles in Dashboard/.cache/season-b3826d4 show aggregate, parseCsv and garbage collection dominate both versions.
+
+| Round | Before ms | After ms | Median reduction |
+| --- | --- | --- | --- |
+| 1 | 1343, 1363, 1455, 1379, 1318, 1429, 1588 | 773, 790, 877, 814, 819, 908, 821 | 40.6% |
+| 2 | 1326, 1379, 1373, 1337, 1341, 1340, 1345 | 788, 778, 821, 819, 771, 782, 772 | 41.7% |
+
+No outstanding Dashboard checks. Browser rendering speed and the separate Web App were outside this measurement.
+
+## Previous task
+
 ## Goal
 
 Audit agent-facing repository text, replace code-verifiable instructions with executable checks where practical, and measure which instruction sets improve real task output.

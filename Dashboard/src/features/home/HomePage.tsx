@@ -74,10 +74,10 @@ export default function HomePage({ language }: { language: Language }) {
           <h2 id="home-scenario1-data-title">{modelSeasonsMapText.scenario('scenario-1', language)}</h2>
           <p>{scenario1DataText(language).description}</p>
           <div className="home-scenario1-actions">
+            <a href="#scenario-1-description">{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}<span aria-hidden="true">{'>'}</span></a>
             <a href="#scenario-1-data-overview">{language === 'vi' ? 'Bảng thông tin' : 'Information table'}<span aria-hidden="true">{'>'}</span></a>
             <a href="#scenario-1-data-comparison">{language === 'vi' ? 'Bảng so sánh' : 'Comparison table'}<span aria-hidden="true">{'>'}</span></a>
             <a href="#map-scenario-1">{language === 'vi' ? 'Bản đồ' : 'Map'}<span aria-hidden="true">{'>'}</span></a>
-            <a href="#scenario-1-description">{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}<span aria-hidden="true">{'>'}</span></a>
           </div>
         </div>
         <img className="home-scenario1-illustration" src={scenario1Illustration} alt="" loading="lazy" decoding="async" />
@@ -89,10 +89,10 @@ export default function HomePage({ language }: { language: Language }) {
           <h2 id="home-scenario2-data-title">{modelSeasonsMapText.scenario('scenario-2', language)}</h2>
           <p>{scenario2DataText(language).description}</p>
           <div className="home-scenario2-actions">
+            <a href="#scenario-2-description">{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}<span aria-hidden="true">{'>'}</span></a>
             <a href="#scenario-2-data-overview">{language === 'vi' ? 'Bảng thông tin' : 'Information table'}<span aria-hidden="true">{'>'}</span></a>
             <a href="#scenario-2-data-comparison">{language === 'vi' ? 'Bảng so sánh' : 'Comparison table'}<span aria-hidden="true">{'>'}</span></a>
             <a href="#map-scenario-2">{language === 'vi' ? 'Bản đồ' : 'Map'}<span aria-hidden="true">{'>'}</span></a>
-            <a href="#scenario-2-description">{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}<span aria-hidden="true">{'>'}</span></a>
           </div>
         </div>
         <img className="home-scenario2-illustration" src={scenario2Illustration} alt="" loading="lazy" decoding="async" />
@@ -104,10 +104,10 @@ export default function HomePage({ language }: { language: Language }) {
           <h2 id="home-scenario3-data-title">{modelSeasonsMapText.scenario('scenario-3', language)}</h2>
           <p>{scenario3DataText(language).description}</p>
           <div className="home-scenario3-actions">
+            <a href="#scenario-3-description">{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}<span aria-hidden="true">{'>'}</span></a>
             <a href="#scenario-3-data-overview">{language === 'vi' ? 'Bảng thông tin' : 'Information table'}<span aria-hidden="true">{'>'}</span></a>
             <a href="#scenario-3-data-comparison">{language === 'vi' ? 'Bảng so sánh' : 'Comparison table'}<span aria-hidden="true">{'>'}</span></a>
             <a href="#map-scenario-3">{language === 'vi' ? 'Bản đồ' : 'Map'}<span aria-hidden="true">{'>'}</span></a>
-            <a href="#scenario-3-description">{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}<span aria-hidden="true">{'>'}</span></a>
           </div>
         </div>
         <img className="home-scenario3-illustration" src={scenario3Illustration} alt="" loading="lazy" decoding="async" />
@@ -119,10 +119,10 @@ export default function HomePage({ language }: { language: Language }) {
           <h2 id="home-scenario4-data-title">{modelSeasonsMapText.scenario('scenario-4', language)}</h2>
           <p>{scenario4DataText(language).description}</p>
           <div className="home-scenario4-actions">
+            <a href="#scenario-4-description">{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}<span aria-hidden="true">{'>'}</span></a>
             <a href="#scenario-4-data-overview">{language === 'vi' ? 'Bảng thông tin' : 'Information table'}<span aria-hidden="true">{'>'}</span></a>
             <a href="#scenario-4-data-comparison">{language === 'vi' ? 'Bảng so sánh' : 'Comparison table'}<span aria-hidden="true">{'>'}</span></a>
             <a href="#map-scenario-4">{language === 'vi' ? 'Bản đồ' : 'Map'}<span aria-hidden="true">{'>'}</span></a>
-            <a href="#scenario-4-description">{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}<span aria-hidden="true">{'>'}</span></a>
           </div>
         </div>
         <img className="home-scenario4-illustration" src={scenario4Illustration} alt="" loading="lazy" decoding="async" />

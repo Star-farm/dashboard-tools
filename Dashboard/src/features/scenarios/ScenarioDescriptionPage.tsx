@@ -7,7 +7,6 @@ import '../../styles/scenario-description.css'
 export default function ScenarioDescriptionPage({ language, scenarioId }: { language: Language; scenarioId: ModelSeasonsScenario }) {
   const copy = scenarioDescriptions[scenarioId][language]
   const title = modelSeasonsMapText.scenario(scenarioId, language)
-  const scenarioNumber = scenarioId.slice(-1)
   const labels = language === 'vi'
     ? {
         eyebrow: 'Mô tả kịch bản',
@@ -32,7 +31,7 @@ export default function ScenarioDescriptionPage({ language, scenarioId }: { lang
 
   return <article className="scenario-description-page page-shell" id={`${scenarioId}-description`}>
     <header className="scenario-description-header">
-      <p className="eyebrow">{labels.eyebrow} · {language === 'vi' ? `Kịch bản ${scenarioNumber}` : `Scenario ${scenarioNumber}`}</p>
+      <p className="eyebrow">{labels.eyebrow}</p>
       <h1>{title}</h1>
       <p className="scenario-description-lead">{copy.question}</p>
     </header>

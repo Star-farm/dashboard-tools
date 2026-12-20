@@ -143,6 +143,7 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
 
   function renderScenario1DataPanel() {
     return <div className="topic-dropdown topic-dropdown-scenario1-data" id="topic-scenario1Data-panel"><ul className="topic-panel" aria-label={t.navScenario1}>
+      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#scenario-1-description" aria-current={page === 'scenario1Description' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}</a></li>
       <li className="topic-branch" onMouseEnter={mobile ? undefined : () => setOpenBranch('overview')}>
         <div className="topic-branch-row"><button className="topic-menu-button topic-branch-link topic-branch-toggle" type="button" id="topic-scenario1Data-overview-trigger" data-branch="overview" title={`${language === 'vi' ? 'Mở menu con' : 'Open submenu'}: ${t.menuOverview}`} aria-expanded={openBranch === 'overview'} aria-controls="topic-scenario1Data-overview-panel" onClick={() => setOpenBranch(mobile && openBranch === 'overview' ? null : 'overview')}>
           {t.menuOverview}<span className={`topic-chevron ${mobile ? 'down' : 'right'}`} aria-hidden="true">{mobile ? null : '>'}</span>
@@ -152,13 +153,13 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
           <li><a className="topic-menu-button topic-leaf" href="#scenario-1-data-comparison" aria-current={page === 'scenario1Comparison' ? 'page' : undefined} onClick={navigate}>{t.menuComparisonTable}</a></li>
         </ul></div>}
       </li>
-      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#scenario-1-description" aria-current={page === 'scenario1Description' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}</a></li>
       <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#map-scenario-1" aria-current={page === 'modelScenario1Map' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Bản đồ' : 'Map'}</a></li>
     </ul></div>
   }
 
   function renderScenario2DataPanel() {
     return <div className="topic-dropdown topic-dropdown-scenario1-data" id="topic-scenario2Data-panel"><ul className="topic-panel" aria-label={t.navScenario2}>
+      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#scenario-2-description" aria-current={page === 'scenario2Description' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}</a></li>
       <li className="topic-branch" onMouseEnter={mobile ? undefined : () => setOpenBranch('overview')}>
         <div className="topic-branch-row"><button className="topic-menu-button topic-branch-link topic-branch-toggle" type="button" id="topic-scenario2Data-overview-trigger" data-branch="overview" title={`${language === 'vi' ? 'Mở menu con' : 'Open submenu'}: ${t.menuOverview}`} aria-expanded={openBranch === 'overview'} aria-controls="topic-scenario2Data-overview-panel" onClick={() => setOpenBranch(mobile && openBranch === 'overview' ? null : 'overview')}>
           {t.menuOverview}<span className={`topic-chevron ${mobile ? 'down' : 'right'}`} aria-hidden="true">{mobile ? null : '>'}</span>
@@ -168,13 +169,13 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
           <li><a className="topic-menu-button topic-leaf" href="#scenario-2-data-comparison" aria-current={page === 'scenario2Comparison' ? 'page' : undefined} onClick={navigate}>{t.menuComparisonTable}</a></li>
         </ul></div>}
       </li>
-      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#scenario-2-description" aria-current={page === 'scenario2Description' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}</a></li>
       <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#map-scenario-2" aria-current={page === 'modelScenario2Map' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Bản đồ' : 'Map'}</a></li>
     </ul></div>
   }
 
   function renderScenario3DataPanel() {
     return <div className="topic-dropdown topic-dropdown-scenario1-data" id="topic-scenario3Data-panel"><ul className="topic-panel" aria-label={t.navScenario3}>
+      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#scenario-3-description" aria-current={page === 'scenario3Description' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}</a></li>
       <li className="topic-branch" onMouseEnter={mobile ? undefined : () => setOpenBranch('overview')}>
         <div className="topic-branch-row"><button className="topic-menu-button topic-branch-link topic-branch-toggle" type="button" id="topic-scenario3Data-overview-trigger" data-branch="overview" title={`${language === 'vi' ? 'Mở menu con' : 'Open submenu'}: ${t.menuOverview}`} aria-expanded={openBranch === 'overview'} aria-controls="topic-scenario3Data-overview-panel" onClick={() => setOpenBranch(mobile && openBranch === 'overview' ? null : 'overview')}>
           {t.menuOverview}<span className={`topic-chevron ${mobile ? 'down' : 'right'}`} aria-hidden="true">{mobile ? null : '>'}</span>
@@ -184,13 +185,13 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
           <li><a className="topic-menu-button topic-leaf" href="#scenario-3-data-comparison" aria-current={page === 'scenario3Comparison' ? 'page' : undefined} onClick={navigate}>{t.menuComparisonTable}</a></li>
         </ul></div>}
       </li>
-      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#scenario-3-description" aria-current={page === 'scenario3Description' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}</a></li>
       <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#map-scenario-3" aria-current={page === 'modelScenario3Map' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Bản đồ' : 'Map'}</a></li>
     </ul></div>
   }
 
   function renderScenario4DataPanel() {
     return <div className="topic-dropdown topic-dropdown-scenario1-data" id="topic-scenario4Data-panel"><ul className="topic-panel" aria-label={t.navScenario4}>
+      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#scenario-4-description" aria-current={page === 'scenario4Description' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}</a></li>
       <li className="topic-branch" onMouseEnter={mobile ? undefined : () => setOpenBranch('overview')}>
         <div className="topic-branch-row"><button className="topic-menu-button topic-branch-link topic-branch-toggle" type="button" id="topic-scenario4Data-overview-trigger" data-branch="overview" title={`${language === 'vi' ? 'Mở menu con' : 'Open submenu'}: ${t.menuOverview}`} aria-expanded={openBranch === 'overview'} aria-controls="topic-scenario4Data-overview-panel" onClick={() => setOpenBranch(mobile && openBranch === 'overview' ? null : 'overview')}>
           {t.menuOverview}<span className={`topic-chevron ${mobile ? 'down' : 'right'}`} aria-hidden="true">{mobile ? null : '>'}</span>
@@ -200,7 +201,6 @@ export default function HeaderNavigation({ language, page, mobile = false, onNav
           <li><a className="topic-menu-button topic-leaf" href="#scenario-4-data-comparison" aria-current={page === 'scenario4Comparison' ? 'page' : undefined} onClick={navigate}>{t.menuComparisonTable}</a></li>
         </ul></div>}
       </li>
-      <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#scenario-4-description" aria-current={page === 'scenario4Description' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Mô tả kịch bản' : 'Scenario description'}</a></li>
       <li onMouseEnter={mobile ? undefined : () => setOpenBranch(null)}><a className="topic-menu-button topic-leaf" href="#map-scenario-4" aria-current={page === 'modelScenario4Map' ? 'page' : undefined} onClick={navigate}>{language === 'vi' ? 'Bản đồ' : 'Map'}</a></li>
     </ul></div>
   }

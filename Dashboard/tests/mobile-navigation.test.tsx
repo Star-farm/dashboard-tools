@@ -1,4 +1,4 @@
-﻿import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import App from '../src/app/App'
 import { translations } from '../src/i18n'
@@ -41,7 +41,7 @@ describe('mobile header menu', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'English' }))
     expect(screen.getByRole('heading', { name: 'Glossary' })).toBeInTheDocument()
     fireEvent.click(within(dialog).getByRole('link', { name: 'Home' }))
-    expect(await screen.findByRole('heading', { name: /The impact of the/ })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: `${translations.en.heroTitle} ${translations.en.heroHighlight}` })).toBeInTheDocument()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(document.body.style.overflow).toBe('auto')
     document.body.style.overflow = ''

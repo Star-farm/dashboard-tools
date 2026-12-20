@@ -319,6 +319,17 @@ export default defineConfig([
     },
   },
   {
+    files: ['src/shared/seasonalData.ts'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          regex: '^\\.{1,2}/(?:.*/)?[^./]+$',
+          message: 'Use explicit file extensions for relative imports loaded by Node in data:scenarios.',
+        }],
+      }],
+    },
+  },
+  {
     files: ['src/components/ScenarioAbbreviations.tsx'],
     rules: { 'star-farm/require-abbreviation-popup-right-and-below-cursor': 'error' },
   },

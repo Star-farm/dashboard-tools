@@ -1,7 +1,7 @@
 import { isModelIndicator, isPercentageMetric, modelIndicators } from '../../shared/modelSeasonMetrics'
 import { scenarioMetrics } from '../../shared/scenarioTypes'
 import type { Language } from '../../i18n'
-import { formatQuantity } from '../../utils/formatQuantity'
+import { formatDecimal, formatQuantity } from '../../utils/formatQuantity'
 import type { ModelSeasonsAnalysisMetric, ModelSeasonsAnalysisRecord, ModelSeasonsVariant } from './modelSeasonsMapData'
 
 export type Scenario1AnalysisCategory = 'economy' | 'resources' | 'environment'
@@ -53,12 +53,12 @@ export function compareMetric(value: number | null, baseline: number | null, met
   const difference = value - baseline
   if (Math.abs(difference) < 0.000001) return language === 'vi' ? 'Không đổi' : 'Unchanged'
   if (isPercentageMetric(metric)) {
-    const amount = new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(Math.abs(difference))
+    const amount = formatDecimal(Math.abs(difference), language, 1)
     return `${difference > 0 ? '+' : '−'}${formatQuantity(amount, language === 'vi' ? 'điểm %' : 'pp')}`
   }
   const amount = baseline === 0
-    ? formatQuantity(new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(Math.abs(difference)), unit)
-    : formatQuantity(new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(Math.abs(difference / Math.abs(baseline) * 100)), '%')
+    ? formatQuantity(formatDecimal(Math.abs(difference), language, 2), unit)
+    : formatQuantity(formatDecimal(Math.abs(difference / Math.abs(baseline) * 100), language, 1), '%')
   return `${difference > 0 ? '+' : '−'}${amount}`
 }
 

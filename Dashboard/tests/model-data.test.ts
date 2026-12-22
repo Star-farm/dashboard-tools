@@ -5,6 +5,7 @@ import type { ModelSeasonsMapManifest, ModelSeasonsProvinceData } from '../src/f
 import { isBaseLayer, layerIds, layers, layerScale, layerValue } from '../src/features/map/plotLayers'
 import { seasonalNumber, seasonalUnit } from '../src/shared/seasonalFormatting'
 import { modelIndicators } from '../src/shared/modelSeasonMetrics'
+import { compareMetric } from '../src/features/map/scenario1Analysis'
 
 const root = 'public/map-data/'
 const manifest: ModelSeasonsMapManifest = JSON.parse(readFileSync(root + 'model-seasons/map-manifest.json', 'utf8'))
@@ -47,6 +48,11 @@ describe('published model data', () => {
   })
 
   it('shows localized index scales and preserves small differences', () => {
+    expect(seasonalNumber(12, 'income', 'en')).toBe('12.00')
+    expect(compareMetric(12, 0, 'income', 'en', 'USD')).toBe('+12 USD')
+    expect(seasonalNumber(12.4, 'income', 'vi')).toBe('12')
+    expect(seasonalNumber(12.4, 'yield', 'vi')).toBe('12,40')
+    expect(seasonalNumber(12.4, 'income', 'en')).toBe('12.40')
     expect(seasonalUnit('soilHealth', 'vi')).toBe('thang 0,6–1')
     expect(layers.soil_health.units.en).toBe('0.6–1 scale')
     expect(seasonalUnit('waterPollution', 'en')).toBe('0–1 scale')

@@ -1,5 +1,9 @@
 # Active task
 
+## Dashboard optimization, 2026-12-23
+
+Completed local changes to home assets, number formatting, Scenario 1 chart preparation and label spacing, Vitest project selection and E2E server ownership. Recorded the five paired runs and limitations in Dashboard/docs/audits/2026-12-23-performance.md. Desktop and mobile home resource bytes fell 71.0% and 58.9%. Data test median fell from 5.93 to 1.62 seconds. Quality checks and 21 Edge cases passed. No pending implementation, commit or deployment.
+
 ## Unused code and test cleanup, 2026-12-23
 
 Removed 13 obsolete Dashboard files and unused styles, simplified seasonal packing for the sole build caller, and updated the impact graph and docs. Removed a redundant mobile menu case and unused mock. Web App frontend now checks localized KPI text independently. Both builds and lint passed. Dashboard formatting passed. Edge showed 64 px and 40 px footer gaps on all four comparison pages after layout settled. No test suites run. Regenerating all-seasonal.json requires the missing Master file and Vietnamese source CSVs. Existing generated data preserved. No commit or deployment.

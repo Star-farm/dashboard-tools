@@ -22,8 +22,20 @@ export default defineConfig({
   }],
   preview: { headers: securityHeaders },
   test: {
-    environment: 'jsdom',
-    include: ['tests/**/*.test.{ts,tsx}'],
-    setupFiles: './tests/setup.ts',
+    projects: [
+      {
+        extends: true,
+        test: { name: 'data', environment: 'node', include: ['tests/**/*.test.ts'] },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'ui',
+          environment: 'jsdom',
+          include: ['tests/**/*.test.tsx'],
+          setupFiles: './tests/setup.ts',
+        },
+      },
+    ],
   },
 })

@@ -1,3 +1,4 @@
+import { formatDecimal } from '../utils/formatQuantity'
 import { scenarioMetricLabel, scenarioUnitLabel, translations, type Language } from '../i18n'
 import { scenarioMetrics } from './scenarioTypes'
 import { isModelIndicator, modelIndicators, type ModelMetric } from './modelSeasonMetrics'
@@ -53,6 +54,6 @@ export function seasonalPrecision(metric: ModelMetric) {
 }
 
 export function seasonalNumber(value: number, metric: ModelMetric, language: Language) {
-  const digits = language === 'vi' && ['income', 'cost', 'straw'].includes(metric) ? 0 : 2
-  return new Intl.NumberFormat(language, { minimumFractionDigits: digits, maximumFractionDigits: digits === 0 ? 0 : seasonalPrecision(metric) }).format(value)
+  const precision = language === 'vi' && ['income', 'cost', 'straw'].includes(metric) ? 0 : seasonalPrecision(metric)
+  return formatDecimal(value, language, precision, precision === 0 ? 0 : 2)
 }

@@ -1,38 +1,19 @@
 import { spawn } from 'node:child_process'
-import { setTimeout as delay } from 'node:timers/promises'
+import { once } from 'node:events'
+import { createServer } from 'vite'
 
-const address = 'http://127.0.0.1:4174'
-const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '4174', '--strictPort'], { stdio: 'inherit' })
-
-async function waitForServer() {
-  const deadline = Date.now() + 30_000
-  while (Date.now() < deadline) {
-    if (server.exitCode !== null) throw new Error(`Vite exited with code ${server.exitCode}`)
-    try {
-      const response = await fetch(address)
-      if (response.ok) return
-    } catch {}
-    await delay(250)
-  }
-  throw new Error(`Vite did not start at ${address}`)
-}
-
+const server = await createServer({ server: { host: '127.0.0.1', port: 4174, strictPort: false } })
 try {
-  await waitForServer()
-  const tests = spawn(process.execPath, ['node_modules/playwright/cli.js', 'test', ...process.argv.slice(2)], { stdio: 'inherit' })
-  const exitCode = await new Promise((resolve, reject) => {
-    tests.once('error', reject)
-    tests.once('exit', (code) => resolve(code ?? 1))
+  await server.listen()
+  const address = server.resolvedUrls?.local[0]
+  if (!address) throw new Error('Vite did not publish a local address')
+  console.log(`Running Playwright against ${address}`)
+  const tests = spawn(process.execPath, ['node_modules/playwright/cli.js', 'test', ...process.argv.slice(2)], {
+    stdio: 'inherit',
+    env: { ...process.env, DASHBOARD_E2E_URL: address },
   })
-  process.exitCode = Number(exitCode)
-} catch (error) {
-  process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`)
-  process.exitCode = 1
+  const [code] = await once(tests, 'exit')
+  process.exitCode = code ?? 1
 } finally {
-  server.kill()
-  await Promise.race([
-    new Promise((resolve) => server.once('exit', resolve)),
-    delay(5_000),
-  ])
-  if (server.exitCode === null) server.kill('SIGKILL')
+  await server.close()
 }

@@ -2,7 +2,7 @@
 
 ## Unit and component tests
 
-Run from `Dashboard/`. Vitest uses jsdom, Testing Library, and `tests/setup.ts`. `vite.config.ts` limits discovery to `tests/**/*.test.ts` and `tests/**/*.test.tsx`, leaving browser tests to Playwright.
+Run from `Dashboard/`. Vitest runs `tests/**/*.test.ts` in Node and `tests/**/*.test.tsx` in jsdom with Testing Library and `tests/setup.ts`. Use the TSX extension for tests that need a DOM. Playwright runs the browser tests in `e2e/`.
 
 ~~~powershell
 npm run format:check
@@ -36,7 +36,7 @@ The glossary tests check term IDs, bilingual search, and filter counts. The mode
 
 ## Playwright
 
-`npm run e2e` starts Vite on `127.0.0.1:4174`, invokes Playwright, and shuts Vite down. Microsoft Edge must be installed because `playwright.config.ts` selects `channel: 'msedge'`.
+`npm run e2e` starts Vite on the first available local port starting at 4174, invokes Playwright, and shuts Vite down. Microsoft Edge must be installed because `playwright.config.ts` selects `channel: 'msedge'`.
 
 ~~~powershell
 npm run e2e

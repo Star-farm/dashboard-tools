@@ -1,4 +1,5 @@
 import { expect, test } from 'playwright/test'
+import type { ModelSeasonsProvinceData } from '../src/features/map/modelSeasonsMapData'
 
 const widths = [320, 375, 390, 430, 768, 1440]
 
@@ -20,6 +21,16 @@ for (const scenario of [1, 2, 3, 4]) {
 }
 
 test('negative profit margins start at zero and leave room for labels', async ({ page }) => {
+  await page.route('**/map-data/model-seasons/an-giang.json', async route => {
+    const response = await route.fetch()
+    const data: ModelSeasonsProvinceData = await response.json()
+    for (const variant of data.variants) {
+      for (const { metrics } of variant.analysisRecords) {
+        if (metrics.margin.value !== null) metrics.margin.value = -Math.abs(metrics.margin.value)
+      }
+    }
+    await route.fulfill({ response, json: data })
+  })
   await page.goto('/#scenario-1-data-comparison')
   const card = page.locator('article[aria-labelledby="scenario1-comparison-margin"]')
   const bars = card.locator('.recharts-bar-rectangle')

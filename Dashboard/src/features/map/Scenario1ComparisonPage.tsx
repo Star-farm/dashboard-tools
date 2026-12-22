@@ -77,6 +77,7 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
   const plotFactor = (metric: ModelSeasonsAnalysisMetric) => factor(metric) / (language === 'vi' && ['income', 'straw', 'cost'].includes(metric) ? 1_000_000 : 1)
   const unit = (metric: ModelSeasonsAnalysisMetric) => seasonalUnit(metric, language)
   const plotUnit = (metric: ModelSeasonsAnalysisMetric) => language === 'vi' && ['income', 'straw', 'cost'].includes(metric) ? 'triệu VNĐ/ha' : unit(metric)
+  const chartView = scope === 'annual' ? 'annual' : seasonView
   const valueFor = (variant: (typeof variants)[number], metric: ModelSeasonsAnalysisMetric) => scope === 'annual'
     ? analysisMeanByVariant(variant, metric, scope)
     : seasonView === 'seasons'
@@ -171,7 +172,7 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
         <div className="comparison-grid">{selectedCategory.metrics.map((metric) => {
           const plotNumber = new Intl.NumberFormat(language, { maximumFractionDigits: seasonalPrecision(metric) })
           const label = seasonalLabel(metric, language)
-          const title = seasonalChartTitle(metric, language, years, scope === 'annual' ? 'annual' : seasonView, modelSeasonsMapText.cropSeason(selectedHarvest, language))
+          const title = seasonalChartTitle(metric, language, years, chartView, modelSeasonsMapText.cropSeason(selectedHarvest, language))
           const points = comparisonVariants.map((variant) => {
             const groupId = scenario1FacetsForVariant(variant.variantId).groupId
             const color = scenarioGroupColors[groupId as keyof typeof scenarioGroupColors] ?? '#6575a8'
@@ -194,11 +195,11 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
             bauPlottedValue: number | null
             adaptationPlottedValue: number | null
           }
-          const annualChartPoints: AnnualChartPoint[] = points.map((point) => ({
+          const annualChartPoints: AnnualChartPoint[] = chartView !== 'annual' ? [] : points.map((point) => ({
             ...point,
             plottedValue: point.value === null ? null : point.value * plotFactor(metric),
           }))
-          const seasonalChartPoints: SeasonalChartPoint[] = seasons.map((harvest) => {
+          const seasonalChartPoints: SeasonalChartPoint[] = chartView !== 'seasons' ? [] : seasons.map((harvest) => {
               const bauValue = baseline ? valueForSeason(baseline, metric, harvest) : null
               const adaptationValue = adaptation ? valueForSeason(adaptation, metric, harvest) : null
               return {
@@ -214,8 +215,8 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
             ? annualChartPoints.map((point) => point.plottedValue)
             : seasonalChartPoints.flatMap((point) => [point.bauPlottedValue, point.adaptationPlottedValue])
           const barScale = barValues.some((value) => value !== null && value < 0) ? zeroBasedAxisScale(barValues) : undefined
-          const spreadSeasonBars = scope === 'season' && !!barScale
-          const trendChartPoints: TrendChartPoint[] = years.map((itemYear) => {
+          const spreadSeasonBars = chartView === 'seasons'
+          const trendChartPoints: TrendChartPoint[] = chartView !== 'trend' ? [] : years.map((itemYear) => {
               const bauValue = baseline ? valueForYear(baseline, metric, itemYear) : null
               const adaptationValue = adaptation ? valueForYear(adaptation, metric, itemYear) : null
               return {
@@ -232,7 +233,7 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
             <div className="comparison-plot" role="group" aria-label={`${title} · ${plotUnit(metric)}`}>
               <ChartUnitLabel unit={plotUnit(metric)} language={language} />
               <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height: 280 }}>
-                {scope === 'season' && seasonView === 'trend' ? <LineChart<TrendChartPoint> data={trendChartPoints} accessibilityLayer margin={{ top: 28, right: 20, bottom: 24, left: 0 }}>
+                {chartView === 'trend' ? <LineChart<TrendChartPoint> data={trendChartPoints} accessibilityLayer margin={{ top: 28, right: 20, bottom: 24, left: 0 }}>
                   <CartesianGrid vertical={false} stroke="#b5c2aa" />
                   <XAxis dataKey="year" ticks={yearTicks(years[0] ?? 0, years.at(-1) ?? 0, 600, 80)} tick={CHART_TICK} tickLine={false} axisLine={{ stroke: '#819275' }} label={{ value: t.selectedYear, position: 'insideBottom', offset: -18, fill: CHART_TICK.fill, fontSize: CHART_TICK.fontSize, fontWeight: CHART_TICK.fontWeight }} />
                   <YAxis width={68} tickFormatter={(value) => plotNumber.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} />

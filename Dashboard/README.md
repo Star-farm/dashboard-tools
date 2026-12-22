@@ -69,12 +69,12 @@ Run from Dashboard/.
 | npm run format:check | Check whitespace and final newlines. |
 | npm run test:run | Run Vitest once. |
 | npm run test:coverage | Run Vitest coverage. |
-| npm run e2e | Start local Vite on 4174, run Playwright in Microsoft Edge, then stop Vite. |
+| npm run e2e | Start local Vite on the first available port from 4174, run Playwright in Microsoft Edge, then stop Vite. |
 | npm run quality:check | Run format, lint, typecheck, tests, and build. |
 | npm run data:scenarios | Regenerate packed seasonal JSON. |
 | npm run data:model-seasons-map | Rebuild scenario map values and geometry. |
 | npm run data:all | Run scenario and scenario-map data generators. |
-| npm run images:optimize | Generate hero image variants. |
+| npm run images:optimize | Generate hero variants and optimized home illustrations and backgrounds from the original assets. |
 | npm run fonts:sync | Refresh bundled Lora fonts and license; needs network access. |
 
 Do not regenerate data for routine development or checks. See [DATA_PIPELINE.md](docs/DATA_PIPELINE.md).

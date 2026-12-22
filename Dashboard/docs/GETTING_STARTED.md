@@ -34,7 +34,7 @@ npm run typecheck
 npm run e2e
 npm run quality:check
 ~~~
-`npm run build` runs `tsc -b` and then Vite. `npm run e2e` starts Vite on `127.0.0.1:4174`, runs Playwright using Microsoft Edge, and stops the server. `quality:check` runs formatting, lint, typecheck, unit tests, and build, but not E2E or data generation. See [testing](TESTING.md) for focused commands and coverage.
+`npm run build` runs `tsc -b` and then Vite. `npm run e2e` starts Vite on the first available local port starting at 4174, runs Playwright using Microsoft Edge, and stops the server. `quality:check` runs formatting, lint, typecheck, unit tests, and build, but not E2E or data generation. See [testing](TESTING.md) for focused commands and coverage.
 ## Troubleshooting
 - **Install fails or modules are inconsistent:** confirm Node 24, then run `npm ci` from `Dashboard/` using the lockfile.
 - **Port is already in use:** stop the other server or choose an available port; `--strictPort` makes Vite fail instead of silently moving to another port.

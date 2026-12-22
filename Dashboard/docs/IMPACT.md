@@ -26,7 +26,12 @@ flowchart LR
   header[HeaderNavigation] --> site[SiteHeader]
   site --> app
   layout[SiteFooter, BackToTop] --> app
-  pages[HomePage, Glossary, NotFoundPage] --> app
+  originals[Original images] --> optimize[optimize-images.mjs]
+  optimize --> hero[assets/hero] --> home[HomePage]
+  optimize --> art[assets/home] --> home
+  art --> styles
+  home --> app
+  pages[Glossary, NotFoundPage] --> app
   lazy[Map, data, comparison, description and KPI pages] -->|lazy| app
   app --> main[main.tsx]
   boundary[ErrorBoundary] --> main
@@ -58,6 +63,8 @@ flowchart TD
   plot --> popup
   indicators[modelSeasonMetrics.ts] --> formatting[seasonalFormatting.ts and scenario data text]
   indicators --> analysis[scenario1Analysis.ts and modelSeasonsMapData.ts]
+  decimals[formatQuantity.ts] --> formatting
+  decimals --> analysis
   formatting --> data[Scenario1–4DataPage]
   formatting --> compare[Scenario1–4ComparisonPage]
   analysis --> data
@@ -102,7 +109,13 @@ flowchart LR
   comparisonStyle[economic-comparison.css] -->|economic-comparison-page footer spacing| compare
   compare --> footerCheck[e2e/comparison-footer.spec.ts]
   cursors[chartStyles.ts] -->|BAR_CURSOR and LINE_CURSOR| compare
+  vitest[vite.config.ts] --> nodeTests[Node data tests]
+  vitest --> setup[tests/setup.ts] --> uiTests[jsdom component tests]
+  runner[run-e2e.mjs] -->|DASHBOARD_E2E_URL| playwright[playwright.config.ts]
+  playwright --> footerCheck
+  playwright --> hoverCheck
   compare --> hoverCheck[e2e/chart-tooltips.spec.ts]
+  provinceData[modelSeasonsMapData.ts] -->|negative margin fixture| hoverCheck
   legend --> compare
   abbr --> one[Scenario1ComparisonPage]
   scale[zeroBasedAxisScale] -->|negative bars| one

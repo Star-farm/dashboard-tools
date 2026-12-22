@@ -1,15 +1,15 @@
-.home-about { --home-about-image: url('../assets/sen_flower_pattern.jpg'); }
+.home-about { --home-about-image: url('../assets/home/sen_flower_pattern.webp'); }
 .home-scenario1-data {
-  --home-about-image: url('../assets/Lua_pattern.jpg');
+  --home-about-image: url('../assets/home/Lua_pattern.webp');
 }
 .home-scenario2-data {
-  --home-about-image: url('../assets/scenario2-background.webp');
+  --home-about-image: url('../assets/home/scenario2-background.webp');
 }
 .home-scenario3-data {
-  --home-about-image: url('../assets/water_pattern.jpg');
+  --home-about-image: url('../assets/home/water_pattern.webp');
 }
 .home-scenario4-data {
-  --home-about-image: url('../assets/Lua_pattern.jpg');
+  --home-about-image: url('../assets/home/Lua_pattern.webp');
 }
 .home-about,
 .home-scenario1-data,

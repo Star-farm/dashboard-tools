@@ -7,7 +7,7 @@ Use this guide for local development and data issues. Confirm the working direct
 ## Checks and browser tests
 - `quality:check` stops at the first failing stage. Run the failing command by itself for the full diagnostic.
 - Vitest uses `vite.config.ts` and jsdom; run a focused test with `npm run test:run -- tests/<name>.test.tsx`.
-- E2E uses Microsoft Edge and port 4174. Install Edge if the configured channel cannot launch. Inspect Playwright's failure output and `test-results/` artifacts before retrying.
+- E2E uses Microsoft Edge and prints the local URL selected by Vite. Install Edge if the configured channel cannot launch. Inspect Playwright's failure output and `test-results/` artifacts before retrying.
 - A passing viewport check is browser emulation, not proof of physical-device touch, memory, or performance behavior.
 ## Data and maps
 - Normal development reads checked-in generated JSON and `public/map-data/`. Check missing map files against `public/map-data/model-seasons/map-manifest.json` and the active page imports.

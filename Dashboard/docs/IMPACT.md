@@ -28,7 +28,6 @@ flowchart LR
   layout[SiteFooter, BackToTop] --> app
   pages[HomePage, Glossary, NotFoundPage] --> app
   lazy[Map, data, comparison, description and KPI pages] -->|lazy| app
-  provider[ChartSelectionProvider] --> app
   app --> main[main.tsx]
   boundary[ErrorBoundary] --> main
   styles[index.css, home.css] --> main
@@ -51,6 +50,8 @@ flowchart TD
   facets[scenario1ConfigurationFacets, scenario3Configuration and scenario4Configuration] --> config[mapConfiguration.ts]
   labels[scenario1–4DataText and modelSeasonsMapText] --> config
   config --> map
+  seasonal[seasonalData.ts] -->|SeasonalMetric| indicators
+  seasonal --> buildSeasonal[build-scenario-data.mjs] --> packed[all-seasonal.json]
   indicators[modelSeasonMetrics.ts] -->|soil and water scales| registry
   registry --> plot[PlotMap]
   registry --> popup[PlotMapPopup]
@@ -97,19 +98,16 @@ flowchart LR
   csv --> abbr[ScenarioAbbreviations]
   abbr --> info[ChartInfo]
   abbr --> legend[ChartSeriesLegend]
-  abbr --> tooltip[ConditionComparisonTooltip]
-  abbr --> chart[ScenarioComparisonChart]
   info --> compare[Scenario comparison pages]
+  comparisonStyle[economic-comparison.css] -->|economic-comparison-page footer spacing| compare
+  compare --> footerCheck[e2e/comparison-footer.spec.ts]
+  cursors[chartStyles.ts] -->|BAR_CURSOR and LINE_CURSOR| compare
+  compare --> hoverCheck[e2e/chart-tooltips.spec.ts]
   legend --> compare
   abbr --> one[Scenario1ComparisonPage]
-  scale[zeroBasedAxisScale] --> chart
-  scale -->|negative bars| one
-  context[chartSelectionContext] --> chart
-  context --> provider[ChartSelectionProvider]
-  context --> filters[useConditionFilters]
-  filters --> controls[ConditionFilters]
+  scale[zeroBasedAxisScale] -->|negative bars| one
 ```
 
-When changing names or units in `indicators.csv`, check the glossary, the quick lookup in the header, and chart legends. For chart selection changes, trace `src/components/chartSelectionContext.ts` to find the provider and all consumers.
+When changing names or units in `indicators.csv`, check the glossary, the quick lookup in the header, and chart legends.
 
 Maintain the Mermaid diagrams manually. Whenever you add, remove, or change a connection, compare the `impact` output with the data loading code and update the relevant diagram.

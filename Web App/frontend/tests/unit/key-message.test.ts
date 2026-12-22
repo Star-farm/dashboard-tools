@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildKeyMessage, buildKeyMessageParts, kpiChangeTone } from '../../src/features/dashboard/kpiFormatters';
+import { buildKeyMessageParts, kpiChangeTone } from '../../src/features/dashboard/kpiFormatters';
 import { TRANSLATIONS } from '../../src/i18n';
 import type { KpiChangeResult } from '../../src/types/dashboard';
 
@@ -28,7 +28,11 @@ describe('summary emphasis', () => {
             { text: '38.8%', tone: 'text-danger' },
             { text: '41.3%', tone: 'text-danger' },
         ]);
-        expect(parts.map(part => part.text).join('')).toBe(buildKeyMessage(changes, TRANSLATIONS[language]));
+        const expected = {
+            vi: 'Nếu tiếp tục canh tác theo phương pháp hiện tại (Canh tác như thường lệ), đến năm 2050 năng suất trung bình giảm 12.7%, thu nhập ròng giảm 38.8%, biên lợi nhuận giảm 41.3% so với năm 2022.',
+            en: 'If current farming practices (Business As Usual) continue unchanged, by 2050 average yield could drop 12.7%, net income could fall 38.8%, profit margin could shrink 41.3% compared to 2022.',
+        };
+        expect(parts.map(part => part.text).join('')).toBe(expected[language]);
         expect(parts.filter(part => !part.tone).map(part => part.text).join('')).toContain('2050');
     });
 });

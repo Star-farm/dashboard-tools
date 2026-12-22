@@ -74,7 +74,3 @@ export const modelSeasonsProvinceInfo: Record<ModelSeasonsProvince, { code: stri
   'dong-thap': { code: '82', file: 'model-seasons/dong-thap.json' },
   'vinh-long': { code: '86', file: 'model-seasons/vinh-long.json' },
 }
-
-export function provinceMeasure(variant: Pick<ModelSeasonsVariant, 'records'>, year: number, season: number, metric: MapMetric): ModelSeasonsMeasure {
-  return variant.records.find((record) => record.year === year && record.season === season)?.[metric] ?? { value: null, count: 0 }
-}

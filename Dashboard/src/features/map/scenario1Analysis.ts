@@ -14,8 +14,6 @@ export const scenario1AnalysisCategories: { id: Scenario1AnalysisCategory; metri
   { id: 'environment', metrics: ['methane', 'intensity', 'awd', 'eiq', 'waterPollution', 'nitrogenLeaching', 'n2o', 'totalGhg', 'soilHealth', 'peakSalinity'] },
 ]
 
-export const scenario1AnalysisMetrics = scenario1AnalysisCategories.flatMap(({ metrics }) => metrics)
-
 export function areaComparisonNote(category: Scenario1AnalysisCategory, language: Language) {
   if (category !== 'resources') return ''
   return language === 'vi'

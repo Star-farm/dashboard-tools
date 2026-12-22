@@ -5,7 +5,7 @@ import ChartSeriesLegend from '../../components/ChartSeriesLegend'
 import ChartUnitLabel from '../../components/ChartUnitLabel'
 import { mobileScenarioLabel } from '../../components/mobileScenarioLabel'
 import EmphasizedNumbers from '../../components/EmphasizedNumbers'
-import { CHART_TICK, SCENARIO_COLORS } from '../../components/chartStyles'
+import { BAR_CURSOR, CHART_TICK, LINE_CURSOR, SCENARIO_COLORS } from '../../components/chartStyles'
 import { yearTicks } from '../../utils/yearTicks'
 import type { Language } from '../../i18n'
 import { useMapFile } from './useMapFile'
@@ -78,7 +78,7 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
     ? t.comparisonSummary(selectedCategory.id, summaryComparisons, summaryContext, systemChartLabel('continuousRice2S'))
     : t.noComparison
 
-  return <div className="economics-page page-shell scenario1-comparison-page" id="scenario-3-data-comparison">
+  return <div className="economic-comparison-page page-shell scenario1-comparison-page" id="scenario-3-data-comparison">
     <section className="intro" aria-labelledby="scenario3-comparison-title"><h1 id="scenario3-comparison-title">{t.comparisonTitle}</h1><p className="page-description">{t.description}</p></section>
     <div className="analysis-view-switch" role="group" aria-label={t.analysisScope}><h2 className="filter-group-title">{t.analysisScope}</h2><button type="button" title={t.annualAverage} aria-pressed={scope === 'annual'} onClick={() => setScope('annual')}>{t.annualAverage}</button><button type="button" title={t.bySeason} aria-pressed={scope === 'season'} onClick={() => setScope('season')}>{t.bySeason}</button></div>
     {scope === 'season' && <div className="analysis-view-switch" role="group" aria-label={t.seasonView}><h2 className="filter-group-title">{t.seasonView}</h2><button type="button" aria-pressed={seasonView === 'seasons'} onClick={() => setSeasonView('seasons')}>{t.betweenSeasons}</button><button type="button" aria-pressed={seasonView === 'trend'} onClick={() => setSeasonView('trend')}>{t.acrossYears}</button></div>}
@@ -126,7 +126,7 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
                   <CartesianGrid vertical={false} stroke="#b5c2aa" />
                   <XAxis dataKey="year" ticks={yearTicks(years[0] ?? 0, years.at(-1) ?? 0, 600, 80)} tick={CHART_TICK} tickLine={false} axisLine={{ stroke: '#819275' }} label={{ value: t.selectedYear, position: 'insideBottom', offset: -18, fill: CHART_TICK.fill, fontSize: CHART_TICK.fontSize, fontWeight: CHART_TICK.fontWeight }} />
                   <YAxis width={68} tickFormatter={(value) => number.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} />
-                  <Tooltip isAnimationActive={false} cursor={{ stroke: '#829074', strokeDasharray: '3 3' }} content={(props) => <ChartInfo {...props} yearLabel={t.selectedYear} format={(value) => number.format(value)} unit={plotUnit(metric)} language={language} />} />
+                  <Tooltip isAnimationActive={false} cursor={LINE_CURSOR} content={(props) => <ChartInfo {...props} yearLabel={t.selectedYear} format={(value) => number.format(value)} unit={plotUnit(metric)} language={language} />} />
                   {systems.map(({ id }) => <Line key={id} dataKey={id} name={systemChartLabel(id)} stroke={colors[id]} strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} connectNulls={false} isAnimationActive={false} />)}
                 </LineChart> : <BarChart data={dataPoints as never[]} accessibilityLayer margin={{ top: 28, right: 16, bottom: 24, left: 0 }} barCategoryGap="25%">
                   <CartesianGrid vertical={false} stroke="#b5c2aa" />
@@ -137,7 +137,7 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
                     return <g transform={`translate(${props.x},${props.y})`}><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario3-annual-tick-desktop">{label}</text><text textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario3-annual-tick-mobile">{lines.map((line, index) => <tspan key={index} x={0} dy={index ? '1.1em' : '0.71em'}>{line}</tspan>)}</text></g>
                   } : CHART_TICK} interval={0} height={54} />
                   <YAxis width={68} tickFormatter={(value) => number.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} />
-                  <Tooltip isAnimationActive={false} cursor={{ fill: '#254f3d0a' }} content={(props) => <ChartInfo {...props} hideEntryName={scope === 'annual'} format={(value) => number.format(value)} unit={plotUnit(metric)} language={language} />} />
+                  <Tooltip isAnimationActive={false} cursor={BAR_CURSOR} content={(props) => <ChartInfo {...props} hideEntryName={scope === 'annual'} format={(value) => number.format(value)} unit={plotUnit(metric)} language={language} />} />
                   {scope === 'annual' ? <Bar dataKey="value" name={t.system} maxBarSize={70} radius={[4, 4, 0, 0]} isAnimationActive={false}>
                     {systems.map(({ id }) => <Cell key={id} fill={colors[id]} />)}
                     <LabelList dataKey="value" position="top" formatter={(value) => value === null ? '' : number.format(Number(value))} style={{ fontFamily: 'inherit', fontSize: 'var(--chart-axis-size)', fontWeight: 700, fill: '#30472d' }} />

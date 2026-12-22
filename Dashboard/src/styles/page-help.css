@@ -1,14 +1,13 @@
 .intro:has(> .page-description) { flex-wrap: wrap; }
 .intro > .page-description { flex: 0 0 100%; order: 2; }
 .intro .page-description { margin: 12px 0 0; max-width: none; color: #40533b; font-size: var(--text-body); font-weight: 400; line-height: 1.7; text-align: justify; }
-.intro.bau3-intro:has(> .page-description) { row-gap: 0; }
 .header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .desktop-header .header-actions { grid-column: 3; grid-row: 1; justify-self: end; }
 .mobile-header .header-actions { margin-left: auto; }
 .mobile-header .mobile-menu-toggle { margin-left: 0; }
 .quick-glossary-trigger { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--gold); }
 .filter-group-title { flex-basis: 100%; grid-column: 1 / -1; margin: 0 0 12px; color: var(--forest); font-size: var(--text-body); font-weight: 700; line-height: 1.5; }
-.analysis-view-switch > .filter-group-title, .comparison-filters > .filter-group-title, .scenario-selector > .filter-group-title { margin-bottom: 0; }
+.analysis-view-switch > .filter-group-title, .comparison-filters > .filter-group-title { margin-bottom: 0; }
 .quick-glossary-trigger:hover { background: #28523f; color: #fff0b8; }
 .quick-glossary { width: min(680px, calc(100% - 32px)); max-height: calc(100dvh - 40px); padding: 0; border: 1px solid var(--line); border-radius: 12px; color: var(--forest); background: #fffefa; box-shadow: 0 16px 64px #102a224d; }
 .quick-glossary::backdrop { background: #102a2277; }

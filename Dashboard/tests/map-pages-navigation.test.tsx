@@ -3,7 +3,6 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import HeaderNavigation from '../src/app/HeaderNavigation'
 import App from '../src/app/App'
 
-vi.mock('../src/features/map/Scenario2DataPage', () => ({ default: () => <h1>Scenario 2 information page</h1> }))
 vi.mock('../src/features/map/Scenario2ComparisonPage', () => ({ default: () => <h1>Scenario 2 comparison page</h1> }))
 describe('Scenario 2 data destinations', () => {
   it('shows the information, comparison, and map links in the data menu', () => {

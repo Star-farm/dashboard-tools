@@ -4,7 +4,7 @@ import ChartInfo from '../../components/ChartInfo'
 import ChartSeriesLegend from '../../components/ChartSeriesLegend'
 import ChartUnitLabel from '../../components/ChartUnitLabel'
 import EmphasizedNumbers from '../../components/EmphasizedNumbers'
-import { CHART_TICK, SCENARIO_COLORS } from '../../components/chartStyles'
+import { BAR_CURSOR, CHART_TICK, LINE_CURSOR, SCENARIO_COLORS } from '../../components/chartStyles'
 import { yearTicks } from '../../utils/yearTicks'
 import type { Language } from '../../i18n'
 import { useMapFile } from './useMapFile'
@@ -83,7 +83,7 @@ export default function Scenario2ComparisonPage({ language }: { language: Langua
     : t.noComparison
   const toPlotted = (value: number | null, metric: ModelSeasonsAnalysisMetric) => value === null ? null : value * plotFactor(metric)
 
-  return <div className="economics-page page-shell scenario1-comparison-page" id="scenario-2-data-comparison">
+  return <div className="economic-comparison-page page-shell scenario1-comparison-page" id="scenario-2-data-comparison">
     <section className="intro" aria-labelledby="scenario2-comparison-title">
       <h1 id="scenario2-comparison-title">{t.comparisonTitle}</h1>
       <p className="page-description">{t.description}</p>
@@ -160,14 +160,14 @@ export default function Scenario2ComparisonPage({ language }: { language: Langua
                 <CartesianGrid vertical={false} stroke="#b5c2aa" />
                 <XAxis dataKey="year" ticks={yearTicks(years[0] ?? 0, years.at(-1) ?? 0, 600, 80)} tick={CHART_TICK} tickLine={false} axisLine={{ stroke: '#819275' }} label={{ value: t.selectedYear, position: 'insideBottom', offset: -18, fill: CHART_TICK.fill, fontSize: CHART_TICK.fontSize, fontWeight: CHART_TICK.fontWeight }} />
                 <YAxis width={68} tickFormatter={(value) => plotNumber.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} />
-                <Tooltip isAnimationActive={false} cursor={{ stroke: '#829074', strokeDasharray: '3 3' }} content={(props) => <ChartInfo {...props} yearLabel={t.selectedYear} format={(value) => plotNumber.format(value)} unit={plotUnit(metric)} language={language} />} />
+                <Tooltip isAnimationActive={false} cursor={LINE_CURSOR} content={(props) => <ChartInfo {...props} yearLabel={t.selectedYear} format={(value) => plotNumber.format(value)} unit={plotUnit(metric)} language={language} />} />
                 <Line dataKey="bauPlottedValue" name={t.bauScenarioGroup} stroke={scenarioColors.bau} strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} connectNulls={false} isAnimationActive={false} />
                 <Line dataKey="adaptationPlottedValue" name={t.adaptationScenarioGroup} stroke={scenarioColors.adaptation} strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} connectNulls={false} isAnimationActive={false} />
               </LineChart> : <BarChart data={chartData} accessibilityLayer margin={{ top: 28, right: 20, bottom: 24, left: 0 }} barCategoryGap="30%">
                 <CartesianGrid vertical={false} stroke="#b5c2aa" />
                 <XAxis dataKey="label" axisLine={{ stroke: '#819275' }} tickLine={false} tick={scope === 'annual' ? (props) => <g transform={`translate(${props.x},${props.y})`}><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario2-annual-tick-desktop">{props.payload.value}</text><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario2-annual-tick-mobile">{mobileScenarioLabel(String(props.payload.value))}</text></g> : CHART_TICK} interval={0} height={48} />
                 <YAxis width={68} tickFormatter={(value) => plotNumber.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} />
-                <Tooltip isAnimationActive={false} cursor={{ fill: '#254f3d0a' }} content={(props) => <ChartInfo {...props} format={(value) => plotNumber.format(value)} unit={plotUnit(metric)} language={language} />} />
+                <Tooltip isAnimationActive={false} cursor={BAR_CURSOR} content={(props) => <ChartInfo {...props} format={(value) => plotNumber.format(value)} unit={plotUnit(metric)} language={language} />} />
                 <Bar dataKey="bauPlottedValue" name={t.bauScenarioGroup} stackId={scope === 'annual' ? 'scenario' : undefined} fill={scenarioColors.bau} maxBarSize={84} radius={[4, 4, 0, 0]} isAnimationActive={false}>
                   <LabelList dataKey="bauPlottedValue" position="top" formatter={(value) => value === null ? '' : plotNumber.format(Number(value))} style={{ fontFamily: 'inherit', fontSize: 'var(--chart-axis-size)', fontWeight: 700, fill: '#30472d' }} />
                 </Bar>

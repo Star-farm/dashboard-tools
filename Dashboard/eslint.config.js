@@ -256,27 +256,6 @@ const requireFullWidthJustifiedCopy = {
   },
 }
 
-const requireHeroDescriptionInheritedAlignment = {
-  meta: {
-    type: 'problem',
-    docs: { description: 'inherit centered alignment for the home hero description' },
-    schema: [],
-    messages: {
-      inheritParentAlignment: 'Remove text-align and text-align-last from .hero-description so it inherits centered alignment from .hero-content.',
-    },
-  },
-  create(context) {
-    const homeStylesheet = readFileSync(join(process.cwd(), 'src/styles/home.css'), 'utf8')
-    const heroDescriptionRule = homeStylesheet.match(/\.hero-description\s*\{([^}]*)\}/)?.[1] ?? ''
-    const overridesAlignment = /\btext-align(?:-last)?\s*:/.test(heroDescriptionRule)
-    return {
-      Program(node) {
-        if (overridesAlignment) context.report({ node, messageId: 'inheritParentAlignment' })
-      },
-    }
-  },
-}
-
 const starFarmPlugin = {
   rules: {
     'no-global-plot-popup-context': noGlobalPlotPopupContext,
@@ -288,7 +267,6 @@ const starFarmPlugin = {
     'require-filtered-seasonal-chart-data': requireFilteredSeasonalChartData,
     'require-sticky-economic-group-headings': requireStickyEconomicGroupHeadings,
     'require-full-width-justified-copy': requireFullWidthJustifiedCopy,
-    'require-hero-description-inherited-alignment': requireHeroDescriptionInheritedAlignment,
   },
 }
 
@@ -334,6 +312,21 @@ export default defineConfig([
     rules: { 'star-farm/require-abbreviation-popup-right-and-below-cursor': 'error' },
   },
   {
+    files: ['src/features/map/Scenario*ComparisonPage.tsx'],
+    rules: {
+      'no-restricted-syntax': ['error', {
+        selector: 'JSXOpeningElement:has(JSXAttribute[name.name="id"][value.value=/-data-comparison$/]):not(:has(JSXAttribute[name.name="className"][value.value=/\\beconomic-comparison-page\\b/]))',
+        message: 'Use economic-comparison-page on the comparison page root to preserve spacing above the footer on every tab.',
+      }, {
+        selector: 'VariableDeclarator[id.name=/money|currency/i] > NewExpression[callee.object.name="Intl"][callee.property.name="NumberFormat"] > ObjectExpression > Property[key.name="maximumFractionDigits"][value.value=0]',
+        message: 'Use seasonalNumber for comparison amounts so only VND rounds to whole units.',
+      }, ...['Bar', 'Line'].map(kind => ({
+        selector: `JSXElement[openingElement.name.name="${kind}Chart"] > JSXElement > JSXOpeningElement[name.name="Tooltip"]:not(:has(JSXAttribute[name.name="cursor"][value.expression.name="${kind.toUpperCase()}_CURSOR"]))`,
+        message: `Use cursor={${kind.toUpperCase()}_CURSOR} from chartStyles for comparison charts.`,
+      }))],
+    },
+  },
+  {
     files: ['src/features/map/PlotMapPopup.tsx'],
     rules: { 'star-farm/no-global-plot-popup-context': 'error' },
   },
@@ -350,7 +343,6 @@ export default defineConfig([
     files: ['src/features/home/HomePage.tsx'],
     rules: {
       'star-farm/require-full-width-justified-copy': 'error',
-      'star-farm/require-hero-description-inherited-alignment': 'error',
     },
   },
   {

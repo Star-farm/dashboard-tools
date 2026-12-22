@@ -8,6 +8,7 @@ Once you identify a source file, run `npm --prefix Dashboard run impact -- <path
 
 ## General rules
 
+- Always leave visible space between the last content and the site footer on every Dashboard page and tab. Check direct links on desktop and mobile. Scenario comparison pages use `economic-comparison-page` on the page root for 64px of space at widths of 768px and above and 40px below 768px.
 - Keep changes scoped to the request and preserve unrelated working-tree changes.
 - Verify the result with relevant checks and report what you ran.
 - Do not commit, push, or deploy unless explicitly requested.

@@ -5,7 +5,7 @@ import ChartSeriesLegend from '../../components/ChartSeriesLegend'
 import ChartUnitLabel from '../../components/ChartUnitLabel'
 import { mobileScenarioLabel } from '../../components/mobileScenarioLabel'
 import EmphasizedNumbers from '../../components/EmphasizedNumbers'
-import { CHART_TICK, SCENARIO_COLORS } from '../../components/chartStyles'
+import { BAR_CURSOR, CHART_TICK, LINE_CURSOR, SCENARIO_COLORS } from '../../components/chartStyles'
 import { yearTicks } from '../../utils/yearTicks'
 import type { Language } from '../../i18n'
 import { useMapFile } from './useMapFile'
@@ -118,7 +118,7 @@ export default function Scenario4ComparisonPage({ language }: { language: Langua
             <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height: 280 }}>
               {scope === 'season' && seasonView === 'trend' ? <LineChart data={points as never[]} accessibilityLayer margin={{ top: 28, right: 20, bottom: 24, left: 0 }}>
                 <CartesianGrid vertical={false} stroke="#b5c2aa" /><XAxis dataKey="year" ticks={yearTicks(years[0] ?? 0, years.at(-1) ?? 0, 600, 80)} tick={CHART_TICK} tickLine={false} axisLine={{ stroke: '#819275' }} label={{ value: t.selectedYear, position: 'insideBottom', offset: -18, fill: CHART_TICK.fill, fontSize: CHART_TICK.fontSize, fontWeight: CHART_TICK.fontWeight }} />
-                <YAxis width={68} tickFormatter={(value) => plotNumber.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} /><Tooltip isAnimationActive={false} content={(props) => <ChartInfo {...props} yearLabel={t.selectedYear} format={(value) => plotNumber.format(value)} unit={plotUnit(metric)} language={language} />} />
+                <YAxis width={68} tickFormatter={(value) => plotNumber.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} /><Tooltip isAnimationActive={false} cursor={LINE_CURSOR} content={(props) => <ChartInfo {...props} yearLabel={t.selectedYear} format={(value) => plotNumber.format(value)} unit={plotUnit(metric)} language={language} />} />
                 {marketSeries.map(({ key, label: seriesLabel, color }) => <Line key={key} dataKey={key} name={seriesLabel} stroke={color} strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} connectNulls={false} isAnimationActive={false} />)}
               </LineChart> : <BarChart data={points as never[]} accessibilityLayer margin={{ top: 28, right: 16, bottom: 24, left: 0 }} barCategoryGap="25%">
                 <CartesianGrid vertical={false} stroke="#b5c2aa" /><XAxis dataKey="label" axisLine={{ stroke: '#819275' }} tickLine={false} tick={scope === 'annual' ? (props) => {
@@ -126,7 +126,7 @@ export default function Scenario4ComparisonPage({ language }: { language: Langua
                   const renderLabelLines = (lines: string[], className: string) => <text textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className={className}>{lines.map((line, index) => <tspan key={`${line}-${index}`} x="0" dy={index === 0 ? '0.71em' : '1.1em'}>{line}</tspan>)}</text>
                   return <g transform={`translate(${props.x},${props.y})`}>{renderLabelLines(wrapTickLabel(label, 18), 'scenario4-annual-tick-desktop')}{renderLabelLines(wrapTickLabel(shortMarketLabel(label), 12), 'scenario4-annual-tick-mobile')}</g>
                 } : (props) => <g transform={`translate(${props.x},${props.y})`}><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight}>{shortLabel(String(props.payload?.value ?? ''))}</text></g>} interval={0} height={54} />
-                <YAxis width={68} tickFormatter={(value) => plotNumber.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} /><Tooltip isAnimationActive={false} content={(props) => <ChartInfo {...props} hideEntryName={scope === 'annual'} format={(value) => plotNumber.format(value)} unit={plotUnit(metric)} language={language} />} />
+                <YAxis width={68} tickFormatter={(value) => plotNumber.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} /><Tooltip isAnimationActive={false} cursor={BAR_CURSOR} content={(props) => <ChartInfo {...props} hideEntryName={scope === 'annual'} format={(value) => plotNumber.format(value)} unit={plotUnit(metric)} language={language} />} />
                 {scope === 'annual' ? <Bar dataKey="value" name={t.market} maxBarSize={70} radius={[4, 4, 0, 0]} isAnimationActive={false}>{points.map((_, index) => <Cell key={index} fill={marketColors[scenario4Markets[index].id]} />)}<LabelList dataKey="value" position="top" formatter={(value) => value === null ? '' : plotNumber.format(Number(value))} style={{ fontFamily: 'inherit', fontSize: 'var(--chart-axis-size)', fontWeight: 700, fill: '#30472d' }} /></Bar> : marketSeries.map(({ key, label: seriesLabel, color }) => <Bar key={key} dataKey={key} name={seriesLabel} fill={color} maxBarSize={42} radius={[4, 4, 0, 0]} isAnimationActive={false}><LabelList dataKey={key} position="top" formatter={(value) => value === null ? '' : plotNumber.format(Number(value))} style={{ fontFamily: 'inherit', fontSize: 'var(--chart-axis-size)', fontWeight: 700, fill: '#30472d' }} /></Bar>)}
               </BarChart>}
             </ResponsiveContainer>

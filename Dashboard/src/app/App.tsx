@@ -11,7 +11,6 @@ import { usePageNavigation } from './usePageNavigation'
 import type { Page } from './usePageNavigation'
 import '../styles/motion.css'
 import '../styles/filter-buttons.css'
-import { ChartSelectionProvider } from '../components/ChartSelection'
 
 const ModelSeasonsMapPage = lazy(() => import('../features/map/ModelSeasonsMapPage'))
 const Scenario1DataPage = lazy(() => import('../features/map/Scenario1DataPage'))
@@ -68,7 +67,7 @@ export default function App() {
     <SiteHeader language={language} page={page} changeLanguage={changeLanguage} />
     <main id="main-content" tabIndex={-1}>
       <div className="page-transition" key={`${page}-${hash.split('?')[1] ?? ''}`}>
-        <ChartSelectionProvider><Suspense fallback={<div className="page-loading page-shell" role="status"><p>{loadingText[page]}</p>{page === 'provinceKpis' && <><div /><div /><div /></>}</div>}>{pages[page]}</Suspense></ChartSelectionProvider>
+        <Suspense fallback={<div className="page-loading page-shell" role="status"><p>{loadingText[page]}</p>{page === 'provinceKpis' && <><div /><div /><div /></>}</div>}>{pages[page]}</Suspense>
       </div>
     </main>
     <SiteFooter language={language} />

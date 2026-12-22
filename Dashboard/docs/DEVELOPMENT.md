@@ -24,7 +24,7 @@ Use `src/shared/` for reusable scenario and seasonal logic; keep feature-only lo
 
 ## Charts and analysis
 
-Keep aggregation and scientific calculation in data or feature analysis modules rather than visual chart components. Follow the chart patterns in the owning feature. Shared controls include `ChartSelection`, `ChartSeriesLegend`, `ConditionFilters`, `ChartInfo`, and `ChartUnitLabel`.
+Keep aggregation and scientific calculation in data or feature analysis modules rather than visual chart components. Follow the chart patterns in the owning feature. Shared controls include `ChartSeriesLegend`, `ChartInfo`, and `ChartUnitLabel`.
 
 Keep bilingual labels, units, axes, missing values, zero and negative values, and explanatory summaries aligned. Distinguish missing observations, zero values, and crop periods not grown. Comparison populations and baseline periods are part of a chart's data contract. Check annual and seasonal views independently when denominators differ.
 

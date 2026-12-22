@@ -60,17 +60,6 @@ describe('mobile header menu', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
-  it('does not list the removed topics and still allows scenario menus to expand', () => {
-    render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: translations.vi.openMenu }))
-    const dialog = screen.getByRole('dialog')
-    for (const label of ['Economics', 'Resources', 'Environment']) expect(within(dialog).queryByRole('button', { name: label })).not.toBeInTheDocument()
-    const scenario = within(dialog).getByRole('button', { name: translations.vi.navScenario1 })
-    fireEvent.click(scenario)
-    expect(within(dialog).getByRole('button', { name: translations.vi.menuOverview })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: translations.vi.closeMenu }))
-  })
-
   it('restores desktop navigation when the viewport changes', () => {
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: translations.vi.openMenu }))

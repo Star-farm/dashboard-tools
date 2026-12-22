@@ -1,50 +1,13 @@
-import { createElement } from 'react'
-import ChartMarker from './ChartMarker'
-
-
-export const bau3Conditions = ['severeShortage', 'severeNormal', 'mildShortage', 'mildNormal'] as const
-export type Bau3Condition = typeof bau3Conditions[number]
+export type Bau3Condition = 'severeShortage' | 'severeNormal' | 'mildShortage' | 'mildNormal'
 
 export const SCENARIO_COLORS = { bau: '#b8322b', oneMha: '#217348' } as const
 export const CHART_TICK = { fill: '#30452e', fontSize: 'var(--chart-axis-size)', fontWeight: 500 } as const
-export const CHART_TOOLTIP = { background: '#fffefa', color: '#26382e', border: '1px solid #9bac90', borderRadius: 7, fontSize: 'var(--text-body)', lineHeight: 1.7 } as const
-export type ChartMarkerShape = 'circle' | 'square' | 'triangle' | 'diamond'
-export const CONDITION_MARKERS: Record<Bau3Condition, ChartMarkerShape> = {
-  severeShortage: 'triangle', severeNormal: 'circle', mildShortage: 'triangle', mildNormal: 'circle',
-}
+export const BAR_CURSOR = { fill: '#254f3d0a' } as const
+export const LINE_CURSOR = { stroke: '#829074', strokeDasharray: '3 3' } as const
 export const CONDITION_COLORS: Record<Bau3Condition, string> = {
   severeShortage: '#2868b2', severeNormal: '#8650a8', mildShortage: '#b65b15', mildNormal: '#287447',
 }
 
 export function scenarioColor(family: string) {
   return family === 'oneMha' ? SCENARIO_COLORS.oneMha : SCENARIO_COLORS.bau
-}
-
-export function scenarioLineStyle(
-  family: string,
-  condition?: Bau3Condition,
-) {
-  const color = scenarioColor(family)
-
-  const shape = condition ? CONDITION_MARKERS[condition] : 'circle'
-  const lineDash = condition?.startsWith('severe') ? '6 3' : undefined
-
-  const marker = (active: boolean) =>
-    ({ cx, cy }: { cx?: number; cy?: number }) =>
-      createElement(ChartMarker, {
-        shape,
-        color,
-        cx,
-        cy,
-        active,
-      })
-
-  return {
-    stroke: color,
-    strokeWidth: 3,
-    strokeOpacity: 1,
-    strokeDasharray: lineDash,
-    dot: marker(false),
-    activeDot: marker(true),
-  }
 }

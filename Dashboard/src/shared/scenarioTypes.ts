@@ -14,23 +14,3 @@ export const scenarioMetrics = [
 ] as const
 
 export type ScenarioMetric = typeof scenarioMetrics[number]['id']
-export type ScenarioFamily = 'threeSeasons' | 'twoSeasons' | 'sustainable' | 'oneMha'
-export interface ScenarioSnapshot {
-  count: number
-  values: Record<ScenarioMetric, number | null>
-  withAwd: number
-  withoutAwd: number
-}
-export interface ScenarioRecord {
-  code: string
-  name: { vi: string; en: string }
-  family: ScenarioFamily
-  USD: ScenarioSnapshot
-  VND: ScenarioSnapshot
-}
-export interface ScenarioData {
-  period: { start: number; end: number }
-  baselinePeriod: { start: number; end: number }
-  baseline: { USD: ScenarioSnapshot; VND: ScenarioSnapshot }
-  scenarios: ScenarioRecord[]
-}

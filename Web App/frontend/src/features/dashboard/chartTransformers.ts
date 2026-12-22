@@ -27,7 +27,7 @@ function niceStep(rawStep: number): number {
     return niceNormalized * base;
 }
 
-export function computeDomainAndTicks(
+function computeDomainAndTicks(
     data: Record<string, unknown>[],
     keys: string[],
 ): { domain: [number, number]; ticks: number[] } {

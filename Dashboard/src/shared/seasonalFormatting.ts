@@ -1,8 +1,6 @@
 import { scenarioMetricLabel, scenarioUnitLabel, translations, type Language } from '../i18n'
 import { scenarioMetrics } from './scenarioTypes'
 import { isModelIndicator, modelIndicators, type ModelMetric } from './modelSeasonMetrics'
-import type { SeasonalMetric } from './seasonalData'
-import { formatQuantity } from '../utils/formatQuantity'
 
 export function seasonalLabel(metric: ModelMetric, language: Language) {
   if (isModelIndicator(metric)) return modelIndicators[metric][language]
@@ -58,15 +56,3 @@ export function seasonalNumber(value: number, metric: ModelMetric, language: Lan
   const digits = language === 'vi' && ['income', 'cost', 'straw'].includes(metric) ? 0 : 2
   return new Intl.NumberFormat(language, { minimumFractionDigits: digits, maximumFractionDigits: digits === 0 ? 0 : seasonalPrecision(metric) }).format(value)
 }
-export function seasonalChange(from: number, to: number, metric: SeasonalMetric, language: Language) {
-  const difference = to - from, equal = Math.abs(difference) < .000001
-  const lower = scenarioMetrics.find((item) => item.id === metric)?.preferred === 'lower'
-  const tone = equal ? 'neutral' : (difference < 0) === lower ? 'good' : 'bad'
-  const amount = equal ? '' : ['roi', 'margin', 'awd'].includes(metric)
-    ? `${new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(Math.abs(difference))} ${language === 'vi' ? 'điểm %' : 'pp'}`
-    : from > 0 ? `${new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(Math.abs(difference / from * 100))}%`
-      : formatQuantity(seasonalNumber(Math.abs(difference), metric, language), seasonalUnit(metric, language))
-  const direction = language === 'vi' ? equal ? 'không đổi' : difference > 0 ? 'tăng' : 'giảm' : equal ? 'unchanged' : difference > 0 ? 'increases' : 'decreases'
-  return { tone, text: `${direction}${amount ? ` ${amount}` : ''}` }
-}
-

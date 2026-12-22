@@ -11,12 +11,6 @@
 .scenario-description-content li { text-align: justify; }
 .scenario-description-content ul { margin: 0; padding-left: 22px; }
 .scenario-description-content li + li { margin-top: 7px; }
-.scenario-description-links { display: flex; flex-wrap: wrap; gap: 12px; grid-column: 1 / -1; padding-top: 8px; }
-.scenario-description-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border: 1px solid #bbc9b1; border-radius: 5px; color: #315139; font-size: var(--text-body); font-weight: 600; text-decoration: none; }
-.scenario-description-links a:hover { border-color: #758d68; background: #f1f4eb; }
-.scenario-description-links a:focus-visible { outline: 3px solid #759b7f; outline-offset: 3px; }
 @media (max-width: 680px) {
   .scenario-description-content { gap: 24px; }
-  .scenario-description-links { grid-column: 1; flex-direction: column; }
-  .scenario-description-links a { justify-content: center; }
 }

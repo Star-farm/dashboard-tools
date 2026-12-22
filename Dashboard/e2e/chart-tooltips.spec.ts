@@ -2,6 +2,23 @@ import { expect, test } from 'playwright/test'
 
 const widths = [320, 375, 390, 430, 768, 1440]
 
+for (const scenario of [1, 2, 3, 4]) {
+  test(`scenario ${scenario} comparison uses shared hover styles`, async ({ page }) => {
+    await page.goto(`/#scenario-${scenario}-data-comparison`)
+    const card = page.locator('.comparison-chart-card').first()
+    const cursor = card.locator('.recharts-tooltip-cursor')
+    await card.locator('.recharts-bar-rectangle').last().hover()
+    await expect(cursor).toHaveAttribute('fill', '#254f3d0a')
+
+    await page.getByRole('button', { name: 'By crop season' }).click()
+    await page.getByRole('button', { name: 'Across years' }).click()
+    await card.locator('.recharts-line-curve').first().waitFor()
+    await card.locator('.recharts-wrapper').hover()
+    await expect(cursor).toHaveAttribute('stroke', '#829074')
+    await expect(cursor).toHaveAttribute('stroke-dasharray', '3 3')
+  })
+}
+
 test('negative profit margins start at zero and leave room for labels', async ({ page }) => {
   await page.goto('/#scenario-1-data-comparison')
   const card = page.locator('article[aria-labelledby="scenario1-comparison-margin"]')
@@ -36,6 +53,19 @@ test('seasonal profit labels stay separate on narrow screens', async ({ page }) 
       const boxes = nodes.map(node => node.getBoundingClientRect()).sort((a, b) => a.left - b.left)
       return boxes.length === 4 && boxes.every((box, i) => box.right <= window.innerWidth && (i === 0 || box.left > boxes[i - 1].right))
     })).toBe(true)
+  }
+})
+
+test('scenario 1 USD details match the values above the bars', async ({ page }) => {
+  await page.goto('/#scenario-1-data-comparison')
+  await page.getByRole('button', { name: 'English' }).click()
+  const cards = page.locator('.scenario1-comparison-card').filter({ hasText: 'USD/ha' })
+  await expect(cards).toHaveCount(3)
+  for (const card of await cards.all()) {
+    const labels = card.locator('.recharts-label-list text')
+    await expect(labels.first()).toBeVisible()
+    const amounts = (texts: string[]) => texts.map(text => Number(text.replaceAll(',', '')))
+    expect(amounts(await card.locator('dd strong').allTextContents())).toEqual(amounts(await labels.allTextContents()))
   }
 })
 

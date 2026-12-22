@@ -16,14 +16,7 @@ export function buildKpiCards(t: Translation) {
     }));
 }
 
-export function buildKeyMessage(
-    kpiChange: KpiChangeResult | null,
-    t: Translation,
-): string {
-    return buildKeyMessageParts(kpiChange, t).map(part => part.text).join('');
-}
-
-export interface KeyMessagePart {
+interface KeyMessagePart {
     text: string;
     tone?: 'text-success' | 'text-danger';
 }

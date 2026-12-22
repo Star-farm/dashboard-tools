@@ -99,9 +99,6 @@
 .map-filter-section {
   margin-bottom: 24px;
 }
-
-.map-filter-reset { min-height: 46px; padding: 8px 0; margin-left: auto; border: 0; color: var(--green); background: transparent; font-size: var(--text-body); white-space: nowrap; }
-.map-filter-reset:hover { text-decoration: underline; text-underline-offset: 4px; }
 .map-page h2.map-filter-title {
   margin: 0;
   color: var(--green);
@@ -199,9 +196,6 @@
 .plot-map-popup h3 { margin: 0; font-size: calc(19px + 1px); font-weight: 600; line-height: 1.5; }
 .plot-map-popup header button { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; margin-right: -8px; border: 0; border-radius: 4px; color: var(--green); background: transparent; }
 .plot-map-popup header button:hover { background: #e8eee0; }
-.plot-popup-period, .plot-popup-scenario { color: var(--muted); font-size: calc(12px + 1px); line-height: 1.7; overflow-wrap: anywhere; }
-.plot-popup-period { margin: 10px 0 2px; }
-.plot-popup-scenario { margin: 0 0 12px; }
 .plot-map-popup dl { margin: 0; }
 .plot-map-popup dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
 .plot-map-popup dt { color: var(--muted); font-size: calc(12px + 1px); line-height: 1.7; }

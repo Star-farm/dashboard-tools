@@ -37,9 +37,6 @@
   .desktop-header .language-switcher button:hover, .desktop-header .language-switcher button[aria-pressed="true"] { color: var(--gold-bright); background: transparent; }
   .desktop-header .topic-dropdown { --submenu-width: clamp(210px, 15vw, 260px); top: 100%; width: var(--submenu-width); padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
   .desktop-header:has(.topic-dropdown) .topic-trigger, .desktop-header:has(.topic-dropdown) .top-navigation > .topic-list > li > a { background: transparent; }
-  .desktop-header .topic-dropdown-economics { left: calc((100% + var(--header-gap)) / 7 * 4); right: auto; }
-  .desktop-header .topic-dropdown-resources { left: calc((100% + var(--header-gap)) / 7 * 5); right: auto; }
-  .desktop-header .topic-dropdown-sustainability { left: calc((100% + var(--header-gap)) / 7 * 6); right: auto; }
   .desktop-header .topic-dropdown > .topic-panel { width: var(--submenu-width); }
   .desktop-header .topic-dropdown:has(.topic-flyout) { width: var(--submenu-width); }
   .desktop-header .topic-panel { border: 1px solid #ffffff26; border-radius: 4px; padding: 8px; background: var(--forest); box-shadow: 0 12px 24px #102a2226; }

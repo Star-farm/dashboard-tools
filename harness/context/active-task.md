@@ -1,5 +1,9 @@
 # Active task
 
+## Unused code and test cleanup, 2026-12-23
+
+Removed 13 obsolete Dashboard files and unused styles, simplified seasonal packing for the sole build caller, and updated the impact graph and docs. Removed a redundant mobile menu case and unused mock. Web App frontend now checks localized KPI text independently. Both builds and lint passed. Dashboard formatting passed. Edge showed 64 px and 40 px footer gaps on all four comparison pages after layout settled. No test suites run. Regenerating all-seasonal.json requires the missing Master file and Vietnamese source CSVs. Existing generated data preserved. No commit or deployment.
+
 ## Map legend ticks, 2026-12-22
 
 Reproduced 7.079 on Scenario 1 in An Giang. Intl identified the dot as a grouping separator. Disabled grouping in ModelSeasonsMapPage.tsx and added a scoped ESLint rule that flagged the previous formatter. Updated plotLayers.ts to use multiples of 500 for thousands, with up to eight dynamic bands. Confirmed 7000–9500 by 500 and 0,9–1,0 in Edge. Build, lint and formatting passed. No pending work or deployment.

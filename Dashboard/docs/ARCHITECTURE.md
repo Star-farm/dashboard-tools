@@ -45,7 +45,7 @@ Put reusable domain logic consumed by multiple current features in `src/shared/`
 
 Aggregation scripts read source CSVs and produce checked-in JSON. Feature components select and format values for charts, tables, filters, and maps. Keep calculations, units, populations, missing-value rules, and denominators with their data transforms.
 
-`ChartSelectionProvider` shares chart-series selection through a page subtree. Scenario pages own their filters. Scenario maps own province, scenario setup, year, harvest, metric, selected plot, and viewport state.
+Scenario pages own their filters. Scenario maps own province, scenario setup, year, harvest, metric, selected plot, and viewport state.
 
 `src/features/map/useMapFile.ts` shares in-flight requests, cancels abandoned requests, retries failures, and caches successful map files. Map pages combine SVG plot geometry, values, administrative boundaries, and the local basemap. Pan and zoom change viewport placement without changing the underlying data.
 

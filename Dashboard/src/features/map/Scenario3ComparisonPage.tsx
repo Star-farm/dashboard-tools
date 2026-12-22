@@ -51,10 +51,10 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
     ? analysisMeanByVariant(variant, metric, 'annual')
     : analysisMean(analysisRecords(variant, season), metric)
   const categoryLabel = (id: string) => id === 'economy' ? t.economyCategory : id === 'resources' ? t.resourcesCategory : t.environmentCategory
-  const systemChartLabel = (id: (typeof scenario3Systems)[number]['id']) => t.systemLabel(id)
-  const mobileSystemLabel = (id: (typeof scenario3Systems)[number]['id']) => id === 'adaptiveThresholdRice2S'
-    ? language === 'vi' ? 'Lúa ngưỡng' : 'Threshold rice'
-    : language === 'vi' ? 'Lúa liên tục' : 'Continuous rice'
+  const labelLines = language === 'vi'
+    ? { adaptiveThresholdRice2S: ['Thích ứng', 'ngưỡng mặn'], continuousRice2S: ['2 Vụ', 'liên tục'] }
+    : { adaptiveThresholdRice2S: ['Salinity', 'threshold', 'adaptation'], continuousRice2S: ['2 consecutive', 'seasons'] }
+  const systemChartLabel = (id: (typeof scenario3Systems)[number]['id']) => labelLines[id].join(' ')
   const valueForSeason = (variant: NonNullable<typeof baseline>, metric: ModelSeasonsAnalysisMetric, season: number) => analysisMean(analysisRecords(variant, season), metric)
   const valueForYear = (variant: NonNullable<typeof baseline>, metric: ModelSeasonsAnalysisMetric, year: number) => analysisMean(analysisRecords(variant, selectedHarvest, year), metric)
   const valueForSummary = (variant: NonNullable<typeof baseline>, metric: ModelSeasonsAnalysisMetric) => scope === 'annual'
@@ -133,15 +133,15 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
                   <XAxis dataKey="label" axisLine={{ stroke: '#819275' }} tickLine={false} tick={scope === 'annual' ? (props) => {
                     const label = String(props.payload?.value ?? '')
                     const system = scenario3Systems.find(({ id }) => systemChartLabel(id) === label)
-                    const shortLabel = system ? mobileSystemLabel(system.id) : mobileScenarioLabel(label)
-                    return <g transform={`translate(${props.x},${props.y})`}><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario3-annual-tick-desktop">{label}</text><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario3-annual-tick-mobile">{shortLabel}</text></g>
+                    const lines = system ? labelLines[system.id] : [label]
+                    return <g transform={`translate(${props.x},${props.y})`}><text dy="0.71em" textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario3-annual-tick-desktop">{label}</text><text textAnchor="middle" fill={CHART_TICK.fill} fontSize={CHART_TICK.fontSize} fontWeight={CHART_TICK.fontWeight} className="scenario3-annual-tick-mobile">{lines.map((line, index) => <tspan key={index} x={0} dy={index ? '1.1em' : '0.71em'}>{line}</tspan>)}</text></g>
                   } : CHART_TICK} interval={0} height={54} />
                   <YAxis width={68} tickFormatter={(value) => number.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} />
                   <Tooltip isAnimationActive={false} cursor={{ fill: '#254f3d0a' }} content={(props) => <ChartInfo {...props} hideEntryName={scope === 'annual'} format={(value) => number.format(value)} unit={plotUnit(metric)} language={language} />} />
                   {scope === 'annual' ? <Bar dataKey="value" name={t.system} maxBarSize={70} radius={[4, 4, 0, 0]} isAnimationActive={false}>
                     {systems.map(({ id }) => <Cell key={id} fill={colors[id]} />)}
                     <LabelList dataKey="value" position="top" formatter={(value) => value === null ? '' : number.format(Number(value))} style={{ fontFamily: 'inherit', fontSize: 'var(--chart-axis-size)', fontWeight: 700, fill: '#30472d' }} />
-                  </Bar> : systems.map(({ id }) => <Bar key={id} dataKey={id} name={t.systemLabel(id)} fill={colors[id]} maxBarSize={42} radius={[4, 4, 0, 0]} isAnimationActive={false}>
+                  </Bar> : systems.map(({ id }) => <Bar key={id} dataKey={id} name={systemChartLabel(id)} fill={colors[id]} maxBarSize={42} radius={[4, 4, 0, 0]} isAnimationActive={false}>
                     <LabelList dataKey={id} position="top" formatter={(value) => value === null ? '' : number.format(Number(value))} style={{ fontFamily: 'inherit', fontSize: 'var(--chart-axis-size)', fontWeight: 700, fill: '#30472d' }} />
                   </Bar>)}
                 </BarChart>}

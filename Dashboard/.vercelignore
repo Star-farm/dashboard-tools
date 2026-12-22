@@ -1,1 +1,7 @@
 src/data/model-seasons/
+dist/
+.cache/
+.audit/
+test-results/
+coverage/
+*.log

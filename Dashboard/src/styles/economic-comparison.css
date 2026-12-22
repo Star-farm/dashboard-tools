@@ -32,8 +32,6 @@
 .comparison-swatch { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 2px; background: var(--scenario-bau); }
 .comparison-swatch.oneMha { background: var(--scenario-one-mha); }
 .comparison-values dd { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 6px; margin: 7px 0 0; font-variant-numeric: tabular-nums; }
-#scenario-3-data-comparison .comparison-values dd,
-#scenario-4-data-comparison .comparison-values dd { flex-wrap: nowrap; white-space: nowrap; }
 .comparison-values dd.comparison-values-value--percent { column-gap: 0; }
 .comparison-values dd > strong { color: var(--forest); font-size: calc(20px + 1px); font-weight: 600; }
 .comparison-values dd > span { color: var(--muted); font-size: var(--text-small); }
@@ -56,20 +54,4 @@
   .comparison-values > div + div { padding-left: 12px; }
   .comparison-values dt { font-size: var(--text-small); }
   .comparison-values dd > strong { font-size: calc(clamp(17px, 4.6vw, 20px) + 1px); }
-}
-@container (max-width: 680px) {
-  #scenario-3-data-comparison .comparison-values,
-  #scenario-4-data-comparison .comparison-values { gap: 8px; padding-inline: 18px; }
-  #scenario-3-data-comparison .comparison-values dt,
-  #scenario-4-data-comparison .comparison-values dt { font-size: clamp(12px, 2cqi, var(--text-small)); }
-  #scenario-3-data-comparison .comparison-values dd > strong,
-  #scenario-4-data-comparison .comparison-values dd > strong { font-size: clamp(16px, 3.6cqi, 20px); }
-  #scenario-3-data-comparison .comparison-values dd > span,
-  #scenario-4-data-comparison .comparison-values dd > span { font-size: clamp(11px, 2cqi, var(--text-small)); }
-}
-@container (max-width: 600px) {
-  #scenario-3-data-comparison .comparison-values,
-  #scenario-4-data-comparison .comparison-values { grid-template-columns: minmax(0, 1fr); }
-  #scenario-3-data-comparison .comparison-values > div + div,
-  #scenario-4-data-comparison .comparison-values > div + div { padding: 10px 0 0; border-top: 1px solid #d5dfcc; border-left: 0; }
 }

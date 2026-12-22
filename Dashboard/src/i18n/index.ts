@@ -285,8 +285,8 @@ export function scenarioSectionLabel(language: Language, section: keyof typeof s
 }
 
 export const categoryLabels: Record<Language, Record<CategoryFilter, string>> = {
-  vi: { 'Tất cả': 'Tất cả', 'Kinh tế': 'Kinh tế', 'Khí hậu': 'Khí hậu', 'Phát thải': 'Phát thải', 'Canh tác': 'Canh tác', 'Kịch bản': 'Kịch bản' },
-  en: { 'Tất cả': 'All', 'Kinh tế': 'Economics', 'Khí hậu': 'Climate', 'Phát thải': 'Emissions', 'Canh tác': 'Practice', 'Kịch bản': 'Scenario' },
+  vi: { 'Tất cả': 'Tất cả', 'Kinh tế': 'Kinh tế', 'Tài nguyên': 'Tài nguyên', 'Môi trường': 'Môi trường', 'Khí hậu': 'Khí hậu', 'Phát thải': 'Phát thải', 'Canh tác': 'Canh tác', 'Kịch bản': 'Kịch bản' },
+  en: { 'Tất cả': 'All', 'Kinh tế': 'Economics', 'Tài nguyên': 'Resources', 'Môi trường': 'Environment', 'Khí hậu': 'Climate', 'Phát thải': 'Emissions', 'Canh tác': 'Practice', 'Kịch bản': 'Scenario' },
 }
 
 export function getInitialLanguage(): Language {

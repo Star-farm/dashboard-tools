@@ -59,7 +59,7 @@ describe('bilingual glossary and navigation', () => {
     fireEvent.change(screen.getByLabelText('Tìm thuật ngữ'), { target: { value: 'thu nhap rong' } })
     fireEvent.click(screen.getByRole('button', { name: 'Sắp xếp tên giảm dần' }))
     fireEvent.click(screen.getByRole('button', { name: 'English' }))
-    expect(screen.getByRole('status')).toHaveTextContent('2 / 30 terms')
+    expect(screen.getByRole('status')).toHaveTextContent('2 / 50 terms')
     expect(screen.getByRole('rowheader', { name: /Net Farm Income/ })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Economics6' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('columnheader', { name: /Term/ })).toHaveAttribute('aria-sort', 'descending')
@@ -80,7 +80,7 @@ describe('bilingual glossary and navigation', () => {
     expect(screen.getByText('No terms found')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Reset filters' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Clear search' }))
-    expect(screen.getByRole('status')).toHaveTextContent('30 / 30 terms')
+    expect(screen.getByRole('status')).toHaveTextContent('50 / 50 terms')
   })
 
   it('translates the main menu after navigating home', async () => {

@@ -13,9 +13,26 @@ npm run build
 npm run quality:check
 ~~~
 
-Run one test with `npm run test:run -- tests/plot-map.test.tsx`. Coverage is available through `npm run test:coverage`. Tests cover aggregation, navigation, pages, filters, charts, maps, and interactions.
+Run one file with `npm test -- --run tests/plot-map.test.tsx`. Coverage is available through `npm run test:coverage`. Tests cover aggregation, navigation, pages, filters, charts, maps, and interactions.
 
 A successful command exits with status 0. Review the actual failure output rather than treating an earlier run as current evidence. `quality:check` stops at the first failing stage.
+
+## Check a model data update
+
+Run these tests from `Dashboard/` against the generated files before publishing a data update.
+
+~~~powershell
+npm test -- --run tests/glossary.test.tsx tests/language.test.tsx tests/model-data.test.ts
+~~~
+
+The glossary tests check term IDs, bilingual search, and filter counts. The model tests check [scenario coverage](DATA_PIPELINE.md#scenario-coverage), seasonal measures, and the presence of each plot file. They also check index precision, emission units, legend breaks, and missing values. File existence alone cannot verify plot order or values.
+
+| Manual check | Expected result |
+| --- | --- |
+| Search for `stress man` under Môi trường. Switch to English. | The result includes Salinity stress days. The filter stays active. |
+| Open Scenario 2 in Đồng Tháp. Switch between the two crop protection strategies. | Both use baseline weather. |
+| Select Soil health, then Water pollution level. Inspect a plot in both languages. | Soil health uses 0.6–1 and water pollution uses 0–1. Vietnamese uses decimal commas. |
+| Switch between Cropping system and Total greenhouse gas emissions. Inspect the requests and the same plot. | The layer files end in `.cropping_system.json` and `.total_ghg_co2e_ha.json`. The popup changes from a category to kg CO₂e/ha for a plot with both observations. |
 
 ## Playwright
 

@@ -16,20 +16,20 @@ const scenarios: Record<ModelSeasonsScenario, { vi: string; en: string }> = {
 
 const scenarioDescriptions: Record<ModelSeasonsScenario, { vi: string; en: string }> = {
   'scenario-1': {
-    vi: 'So sánh năng suất và thu nhập theo ô đất giữa canh tác BAU và điều chỉnh lịch mùa vụ 15 ngày, dưới thời tiết cơ sở hoặc El Niño 2027.',
-    en: 'Compare plot yield and income for BAU and a 15-day crop calendar shift under baseline weather or 2027 El Niño.',
+    vi: 'So sánh các chỉ số kinh tế, tài nguyên và môi trường theo ô đất giữa canh tác BAU và điều chỉnh lịch mùa vụ 15 ngày, dưới thời tiết cơ sở hoặc El Niño 2027.',
+    en: 'Compare economic, resource and environmental indicators by plot for BAU and a 15-day crop calendar shift under baseline weather or 2027 El Niño.',
   },
   'scenario-2': {
-    vi: 'So sánh năng suất và thu nhập giữa cấu hình phòng trừ chủ động và thích ứng tại Đồng Tháp, dưới thời tiết cơ sở.',
-    en: 'Compare plot yield and income for preventive and adaptive crop protection setups under baseline weather in Dong Thap.',
+    vi: 'So sánh các chỉ số kinh tế, tài nguyên và môi trường theo ô đất giữa cấu hình phòng trừ chủ động và thích ứng tại Đồng Tháp, dưới thời tiết cơ sở.',
+    en: 'Compare economic, resource and environmental indicators by plot for preventive and adaptive crop protection setups under baseline weather in Dong Thap.',
   },
   'scenario-3': {
-    vi: 'So sánh năng suất và thu nhập giữa lúa 2 vụ thích ứng theo ngưỡng mặn và lúa 2 vụ liên tục, dưới thời tiết cơ sở hoặc cú sốc xâm nhập mặn.',
-    en: 'Compare plot yield and income for adaptive threshold rice 2-season and continuous rice 2-season systems under baseline weather or a saline intrusion shock.',
+    vi: 'So sánh các chỉ số kinh tế, tài nguyên và môi trường theo ô đất giữa lúa 2 vụ thích ứng theo ngưỡng mặn và lúa 2 vụ liên tục, dưới thời tiết cơ sở hoặc cú sốc xâm nhập mặn.',
+    en: 'Compare economic, resource and environmental indicators by plot for adaptive threshold rice 2-season and continuous rice 2-season systems under baseline weather or a saline intrusion shock.',
   },
   'scenario-4': {
-    vi: 'So sánh năng suất và thu nhập giữa bán qua thương lái và hợp đồng hợp tác xã, với đầu vào cơ sở hoặc tăng 30%.',
-    en: 'Compare plot yield and income for middlemen and cooperative contracts with baseline inputs or a 30% input shock.',
+    vi: 'So sánh các chỉ số kinh tế, tài nguyên và môi trường theo ô đất giữa bán qua thương lái và hợp đồng hợp tác xã, với đầu vào cơ sở hoặc tăng 30%.',
+    en: 'Compare economic, resource and environmental indicators by plot for middlemen and cooperative contracts with baseline inputs or a 30% input shock.',
   },
 }
 

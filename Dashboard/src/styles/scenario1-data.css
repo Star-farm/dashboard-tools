@@ -49,6 +49,7 @@
 .economic-table .economic-group-heading button > .scenario1-pivot-group-weather { position: sticky; right: 0; z-index: 3; flex-shrink: 0; margin-left: auto; padding-left: 8px; white-space: nowrap; background: var(--economic-row-bg, #fffefa); }
 .scenario1-overview-table thead .economic-column-groups th { text-align: center; }
 .scenario1-overview-table thead tr:last-child th { min-width: 100px; text-align: right; }
+.scenario1-overview-table thead th.economic-numeric > span { display: block; max-width: 11rem; margin-left: auto; text-wrap: balance; }
 .scenario1-overview-table thead tr:last-child th:first-child { text-align: left; }
 .scenario1-comparison-card > header { order: 1; }
 .scenario1-comparison-card > .comparison-plot { order: 2; }

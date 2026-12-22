@@ -7,9 +7,9 @@ This reference maps the current user-facing areas to their implementation. See [
 | Home | `src/features/home/HomePage.tsx` | Introduces the project and links to scenario tables, comparisons, and the scenario-specific maps. |
 | Scenario analysis | `src/features/map/Scenario*Page.tsx` and `src/shared/` | Shared seasonal data transforms, labels, and formatting support the scenario tables and maps. Keep identifiers, units, population, and missing-value rules unchanged. |
 | Province KPIs | `src/features/scenarios/ProvinceKpiPage.tsx` | Aggregates scenario outcomes by province and setup using the shared scenario definitions. |
-| Scenario maps | `src/features/map/ModelSeasonsMapPage.tsx`, `PlotMap.tsx`, `MapBasemap.tsx`, and `modelSeasonsMapData.ts` | The header links to four maps. Each map selects a province, scenario setup, year, harvest, and yield or income metric. Plot geometry must match the sequential plot columns in the source data. |
-| Scenario tables | `src/features/map/Scenario1DataPage.tsx` through `Scenario4DataPage.tsx` and matching comparison pages | Each scenario has information and comparison views. Shared input data and aggregate definitions are documented in [data pipeline](DATA_PIPELINE.md#model-seasons-scenario-data-and-maps). |
-| Glossary | `src/features/glossary/` | Bilingual definitions and category filters use `src/data/indicators.csv`. |
+| Scenario maps | `src/features/map/ModelSeasonsMapPage.tsx`, `PlotMap.tsx`, `MapBasemap.tsx`, and `modelSeasonsMapData.ts` | The header links to four maps. Select a province and two scenario settings, then choose a layer under Economy, Resources, or Environment. Change the year and harvest to inspect individual plots. `mapConfiguration.ts` limits the options to available variants. `plotLayers.ts` defines the labels, units, and legend scales. Plot geometry must match the sequential plot columns in the source data. |
+| Scenario tables | `src/features/map/Scenario1DataPage.tsx` through `Scenario4DataPage.tsx` and matching comparison pages | Each scenario has information and comparison views. Shared input data and aggregate definitions are documented in [data pipeline](DATA_PIPELINE.md#model-season-scenario-maps). |
+| Glossary | `src/features/glossary/` | The 50 bilingual terms and seven category filters use `src/data/indicators.csv`. |
 
 ## Shared code
 

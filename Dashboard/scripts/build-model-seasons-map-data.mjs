@@ -24,6 +24,19 @@ const analysisMetrics = {
   pesticides: 'Pesticide Usage',
   methane: 'Methane Emissions',
   intensity: 'Emission Intensity',
+  activeRice: 'Active Rice Area',
+  activeShrimp: 'Active Shrimp Area',
+  pureRice: 'Pure Rice Area',
+  fertilizerBulk: 'Fertilizer Bulk Quantity',
+  pesticideQuantity: 'Pesticide Quantity',
+  pesticideActive: 'Pesticide Active Ingredient',
+  eiq: 'Pesticide Ecotoxicity EIQ',
+  n2o: 'N2O Emissions',
+  totalGhg: 'Total GHG Emissions',
+  nitrogenLeaching: 'Nitrogen Leaching',
+  peakSalinity: 'Peak Salinity Exposure',
+  soilHealth: 'Soil Health Index',
+  waterPollution: 'Water Pollution Index',
 }
 
 async function listFiles(directory) {
@@ -35,96 +48,130 @@ async function listFiles(directory) {
   return nested.flat()
 }
 
-function metricRowsFromCsv(source, rows) {
-  const header = rows[0].split(',')
-  const plotColumns = header.slice(6).map(Number)
-  if (!plotColumns.length || plotColumns.some((plot, index) => plot !== index)) {
+const categoryLayers = new Set(['cropping_system', 'fertilizer_type', 'pesticide_type'])
+const plotLayers = [
+  ...categoryLayers, 'profit_margin', 'fertilizer_n_kg_ha', 'fertilizer_product_kg_ha',
+  'pesticide_count', 'pesticide_kg_ha', 'pesticide_ai_kg_ha', 'pesticide_eiq_ha',
+  'nitrogen_leaching_kg_ha', 'methane_kg_ha', 'total_ghg_co2e_ha', 'water_pumped_mm',
+  'max_salinity_g_l', 'salinity_stress_days', 'heat_sterility_pct', 'pollution_level', 'soil_health',
+]
+const plotMetrics = ['yield', 'income', ...plotLayers]
+
+function indexPlotRows(source, rows) {
+  const columns = rows[0].split(',').slice(6)
+  if (!columns.length || columns.some((plot, index) => Number(plot) !== index)) {
     throw new Error(`${source} must contain sequential plot columns starting at zero`)
   }
-
-  const harvestsByRun = new Map()
+  const byRun = new Map()
+  const runIds = new Set()
+  let rejected = 0
   for (const line of rows.slice(1)) {
     if (!line) continue
-    const fields = line.split(',')
-    const type = fields[0]
-    if (type !== 'yield' && type !== 'income') continue
-    const year = Number(fields[2]), month = Number(fields[3]), day = Number(fields[4])
-    const id = `${year}|${fields[1]}|${fields[5]}`
-    const date = `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
-    const key = `${id}|${date}`
-    let harvest = harvestsByRun.get(id)
-    if (!harvest) {
-      harvest = new Map()
-      harvestsByRun.set(id, harvest)
+    const [type, run, year, month, day, seed] = line.split(',', 6)
+    if (type === 'practice' || type === 'prod_type') continue
+    if (!plotMetrics.includes(type) || !run || !seed || !Number.isInteger(+year) || !(+month >= 1 && +month <= 12 && +day >= 1 && +day <= 31)) {
+      rejected++
+      continue
     }
-    let record = harvest.get(key)
-    if (!record) {
-      record = {
-        year,
-        date,
-        sums: { yield: 0, income: 0 },
-        counts: { yield: 0, income: 0 },
-        plotSums: { yield: Array(plotColumns.length).fill(0), income: Array(plotColumns.length).fill(0) },
-        plotCounts: { yield: Array(plotColumns.length).fill(0), income: Array(plotColumns.length).fill(0) },
-      }
-      harvest.set(key, record)
-    }
-    for (const [plot, raw] of fields.slice(6).entries()) {
-      if (raw === '') continue
-      const value = Number(raw)
-      if (!Number.isFinite(value)) continue
-      record.sums[type] += value
-      record.counts[type]++
-      record.plotSums[type][plot] += value
-      record.plotCounts[type][plot]++
-    }
+    runIds.add(run)
+    const id = `${year}|${run}|${seed}`
+    if (!byRun.has(id)) byRun.set(id, new Map())
+    const dates = byRun.get(id)
+    const date = +month * 100 + +day
+    if (!dates.has(date)) dates.set(date, { year: +year, date, lines: new Map() })
+    const lines = dates.get(date).lines
+    if (!lines.has(type)) lines.set(type, [])
+    lines.get(type).push(line)
   }
+  const harvests = []
+  for (const dates of byRun.values()) {
+    const ordered = [...dates.values()].sort((a, b) => a.date - b.date)
+    ordered.forEach((record, index) => harvests.push({ ...record, season: index + 1 }))
+  }
+  if (!harvests.length) throw new Error(`No plot harvests in ${source}`)
+  return { harvests, plotCount: columns.length, simulationCount: runIds.size, rejected, invalidLabels: 0 }
+}
 
-  const byYearSeason = new Map()
-  const add = (year, season, record) => {
+function aggregateLayer(index, type) {
+  const { harvests, plotCount } = index
+  const categories = categoryLayers.has(type) ? [] : undefined
+  const groups = new Map()
+  function groupFor(year, season) {
     const key = `${year}|${season}`
-    let group = byYearSeason.get(key)
-    if (!group) {
-      group = {
-        year,
-        season,
-        sums: { yield: 0, income: 0 },
-        counts: { yield: 0, income: 0 },
-        plotSums: { yield: Array(plotColumns.length).fill(0), income: Array(plotColumns.length).fill(0) },
-        plotCounts: { yield: Array(plotColumns.length).fill(0), income: Array(plotColumns.length).fill(0) },
-      }
-      byYearSeason.set(key, group)
+    if (!groups.has(key)) {
+      groups.set(key, {
+        year, season, sum: 0, count: 0,
+        sums: new Float64Array(plotCount), counts: new Uint32Array(plotCount), votes: [],
+      })
     }
-    for (const type of ['yield', 'income']) {
-      group.sums[type] += record.sums[type]
-      group.counts[type] += record.counts[type]
-      for (let plot = 0; plot < plotColumns.length; plot++) {
-        group.plotSums[type][plot] += record.plotSums[type][plot]
-        group.plotCounts[type][plot] += record.plotCounts[type][plot]
+    return groups.get(key)
+  }
+  let accepted = 0
+  for (const { year, season, lines } of harvests) {
+    const annual = groupFor(year, 0)
+    const seasonal = groupFor(year, season)
+    for (const line of lines.get(type) ?? []) {
+      const fields = line.split(',')
+      if (fields.length !== plotCount + 6) {
+        index.rejected++
+        continue
       }
+      accepted++
+      let sum = 0, count = 0
+      for (let i = 0; i < plotCount; i++) {
+        const raw = fields[i + 6]
+        if (!raw) continue
+        if (categories) {
+          if (raw === 'BROAD_SPD_SPECTRUM_CHEMICAL') {
+            index.invalidLabels++
+            continue
+          }
+          let category = categories.indexOf(raw)
+          if (category === -1) category = categories.push(raw) - 1
+          annual.votes[category] ??= new Uint32Array(plotCount)
+          seasonal.votes[category] ??= new Uint32Array(plotCount)
+          annual.votes[category][i]++
+          seasonal.votes[category][i]++
+        } else {
+          const value = Number(raw)
+          if (!Number.isFinite(value)) continue
+          sum += value
+          count++
+          annual.sums[i] += value
+          seasonal.sums[i] += value
+          annual.counts[i]++
+          seasonal.counts[i]++
+        }
+      }
+      annual.sum += sum
+      seasonal.sum += sum
+      annual.count += count
+      seasonal.count += count
     }
   }
-
-  for (const harvests of harvestsByRun.values()) {
-    const ordered = [...harvests.values()].sort((a, b) => a.date.localeCompare(b.date))
-    const byYear = new Map()
-    for (const record of ordered) {
-      const rank = (byYear.get(record.year) ?? 0) + 1
-      byYear.set(record.year, rank)
-      add(record.year, rank, record)
-      add(record.year, 0, record)
-    }
-  }
-
-  return { plotCount: plotColumns.length, records: [...byYearSeason.values()]
-    .sort((a, b) => a.year - b.year || a.season - b.season)
-    .map(({ year, season, sums, counts, plotSums, plotCounts }) => ({
-      year,
-      season,
-      yield: counts.yield ? { value: sums.yield / counts.yield, count: counts.yield } : { value: null, count: 0 },
-      income: counts.income ? { value: sums.income / counts.income, count: counts.income } : { value: null, count: 0 },
-      plotValues: Object.fromEntries(['yield', 'income'].map((type) => [type, plotSums[type].map((sum, plot) => plotCounts[type][plot] ? sum / plotCounts[type][plot] : null)])),
-    })) }
+  if (!accepted) throw new Error(`Missing plot metric ${type}`)
+  const summary = type === 'yield' || type === 'income'
+  const records = [...groups.values()].sort((a, b) => a.year - b.year || a.season - b.season)
+    .map(({ year, season, sums, counts, votes, sum, count }) => {
+      const values = Array.from({ length: plotCount }, (_, i) => {
+        if (categories) {
+          let mode = null, best = 0
+          votes.forEach((group, category) => {
+            if (group[i] > best) {
+              best = group[i]
+              mode = category
+            }
+          })
+          return mode
+        }
+        if (!counts[i]) return null
+        const mean = sums[i] / counts[i]
+        return summary ? mean : Math.round(mean * 10000) / 10000
+      })
+      const measure = summary ? { value: count ? sum / count : null, count } : undefined
+      return { year, season, values, measure }
+    })
+  return { records, categories }
 }
 
 function analysisRecordsFromCsv(source, rows) {
@@ -222,19 +269,30 @@ for (const path of sources) {
   const parsed = parseSourcePath(path)
   if (!parsed) continue
   const raw = await readFile(path, 'utf8')
-  const { plotCount, records: recordsWithPlotValues } = metricRowsFromCsv(relative(sourceRoot, path), raw.trimEnd().split(/\r?\n/))
+  const index = indexPlotRows(relative(sourceRoot, path), raw.trimEnd().split(/\r?\n/))
+  const { plotCount, simulationCount } = index
+  const yields = aggregateLayer(index, 'yield').records
+  const incomes = aggregateLayer(index, 'income').records
+  const records = yields.map(({ year, season, measure }, i) => ({
+    year, season, yield: measure, income: incomes[i].measure,
+  }))
   const analysisPath = path.replace('plot_yield_data_', 'seasonal_data_')
   const analysisRaw = await readFile(analysisPath, 'utf8')
   const analysisRecords = analysisRecordsFromCsv(relative(sourceRoot, analysisPath), analysisRaw.trimEnd().split(/\r?\n/))
   const sourceName = relative(sourceRoot, path).split(sep).join('/')
   const plotDataFile = `model-seasons/plot-values/${parsed.province}/${createHash('sha256').update(sourceName).digest('hex').slice(0, 16)}.json`
-  const plotValueRecords = recordsWithPlotValues.map(({ year, season, plotValues }) => ({ year, season, plotValues }))
+  const plotValueRecords = yields.map(({ year, season, values }, i) => ({ year, season, plotValues: { yield: values, income: incomes[i].values } }))
   const plotValuePath = join(root, 'public', 'map-data', plotDataFile)
   await mkdir(join(plotValuesRoot, parsed.province), { recursive: true })
   await writeFile(plotValuePath, `${JSON.stringify({ version: 1, province: parsed.province, variantId: parsed.variantId, plotCount, records: plotValueRecords })}\n`)
-  const records = recordsWithPlotValues.map(({ plotValues, ...record }) => record)
+  for (const type of plotLayers) {
+    const layer = aggregateLayer(index, type)
+    await writeFile(plotValuePath.replace(/\.json$/, `.${type}.json`), `${JSON.stringify(layer)}\n`)
+  }
+  if (index.rejected || index.invalidLabels) {
+    console.warn(`${sourceName}: excluded ${index.rejected} malformed rows and ${index.invalidLabels} malformed labels`)
+  }
   const harvests = records.filter((record) => record.season > 0)
-  const runIds = new Set(raw.split(/\r?\n/).slice(1).map((line) => line.split(',')[1]).filter(Boolean))
   const years = harvests.map((record) => record.year)
   dataByProvince.get(parsed.province).push({
     id: `${parsed.scenarioId}|${parsed.variantId}`,
@@ -243,7 +301,7 @@ for (const path of sources) {
     source: sourceName,
     plotDataFile,
     plotCount,
-    simulationCount: runIds.size,
+    simulationCount,
     yearStart: Math.min(...years),
     yearEnd: Math.max(...years),
     maxHarvests: Math.max(...harvests.map((record) => record.season)),

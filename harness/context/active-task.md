@@ -1,5 +1,29 @@
 # Active task
 
+## Map legend ticks, 2026-12-22
+
+Reproduced 7.079 on Scenario 1 in An Giang. Intl identified the dot as a grouping separator. Disabled grouping in ModelSeasonsMapPage.tsx and added a scoped ESLint rule that flagged the previous formatter. Updated plotLayers.ts to use multiples of 500 for thousands, with up to eight dynamic bands. Confirmed 7000–9500 by 500 and 0,9–1,0 in Edge. Build, lint and formatting passed. No pending work or deployment.
+
+## Map configuration controls, 2026-12-22
+
+Completed locally in ModelSeasonsMapPage.tsx, mapConfiguration.ts, map.css and docs/IMPACT.md. All four simulation forms now contain province, two scenario-specific controls and the grouped metric selector. Scenario 2 has baseline weather only. Checked the built pages in Edge. Changed the strategy and available conditions on each map and confirmed the selected layer requests matched the manifest. Reviewed 1360, 900 and 390 px layouts. Build, lint and formatting passed. No pending steps, tests, commit or deployment.
+
+## Glossary and model scales, 2026-12-22
+
+Completed the bilingual glossary update in indicators.csv and glossaryData.ts. Added seven entries and expanded thirteen definitions using STAR FARM model files on main that matched ff73b7c. modelSeasonMetrics.ts, seasonalFormatting.ts and plotLayers.ts now share the water pollution (0–1) and soil health (0.6–1) scales. Updated IMPACT.md. Build, lint and formatting passed. Inspected 50 entries, searches for N2O, CO2e and stress man, table units and map legends in both languages on the built app. No pending local work, test suite, commit or deployment.
+
+## Dashboard indicators and map layers, 2026-12-22
+
+Completed locally. The generator, scenario data and comparison views, province KPIs, glossary and map now include 13 additional seasonal measures and 19 additional plot layers. Confirmed units in Indicator.gaml and Global.gaml at ff73b7c. The built output contains 26 seasonal measures and 19 on-demand layer files per variant across all 34 variants. Skipped 163 malformed rows from consumed plot fields and one corrupt category value. Kept the raw CSVs unchanged.
+
+Build, lint and formatting passed. Reviewed the table, comparison charts and layer legends in Edge in English and Vietnamese, including a 390 px viewport. The soil and pollution indices use up to four decimals. No test suite, commit or deployment. No pending feature work. See Dashboard/docs/DATA_PIPELINE.md for data semantics.
+
+## Dashboard scenario refresh, 2026-12-22
+
+Sync scenarios 1–4 from Star-farm/Star-farm-models at ff73b7cd7c6d511fc3b179a378fca95f3d36e814. All nine archive hashes match GitHub. The 34 pairs have the same paths as the previous source manifest. Replace CSVs under Dashboard/src/data/model-seasons, regenerate public/map-data/model-seasons, then check source hashes, variant coverage and plot references. Keep unrelated edits intact.
+
+Completed locally. All 68 CSV hashes changed and match the extracted files. Updated source-manifest.json and ran npm --prefix Dashboard run data:model-seasons-map. All 34 plot files are referenced. One annual mean each for yield and net income matched the CSVs for every variant. Geometry matched 2,768, 992 and 567 plots for An Giang, Dong Thap and Vinh Long. No pending local data work. Before any future push, account for 22 CSVs over 100 MiB. No commit or push.
+
 ## Dashboard test cleanup
 
 Removed four suites for the retired comparison chart, condition tooltip, condition styles and seasonal CSV output. Removed two catalog checks from home.test.tsx. Updated abbreviation, legend and chart tooltip tests to use current Scenario 1 labels. Added Dashboard/tests/scenario1-comparison.test.ts for both weather conditions and all three province files. The app loads these files, not all-seasonal.json. The earlier benchmark applies only to the standalone generator. The glossary still contains 1Mha and mobile labels still use BAU.
@@ -81,3 +105,7 @@ The audit, enforcement, and 3x3 ablation are complete for the planned slice. Pru
 ## Next actions
 
 - Preserve the current `tools/agency-agents` nested worktree changes; do not reset or rewrite that submodule.
+
+## Scenario 1 negative bars (2026-12-21)
+
+Completed. Scenario1ComparisonPage.tsx uses zeroBasedAxisScale and a zero line for signed bars, with extra separation for seasonal pairs. Updated Dashboard/docs/IMPACT.md and e2e/chart-tooltips.spec.ts. Reproduced missing zero and overlapping labels before fixing. Verified 3 Playwright checks, 6 Vitest checks, lint and build. Screenshots in harness/evidence/scenario1-margin. No blockers or pending edits. No deployment.

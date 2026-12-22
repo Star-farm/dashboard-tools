@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import ChartInfo from '../../components/ChartInfo'
 import ChartUnitLabel from '../../components/ChartUnitLabel'
 import EmphasizedNumbers from '../../components/EmphasizedNumbers'
@@ -8,6 +8,7 @@ import ScenarioAbbreviations from '../../components/ScenarioAbbreviations'
 import { mobileScenarioLabel } from '../../components/mobileScenarioLabel'
 import { CHART_TICK, SCENARIO_COLORS } from '../../components/chartStyles'
 import { yearTicks } from '../../utils/yearTicks'
+import { zeroBasedAxisScale } from '../../utils/zeroBasedAxisScale'
 import type { Language } from '../../i18n'
 import { useMapFile } from './useMapFile'
 import type { MapCurrency } from './mapTypes'
@@ -17,7 +18,7 @@ import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
 import { scenario1FacetsForVariant, type Scenario1WeatherId } from './scenario1ConfigurationFacets'
 import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, preferredDirection, scenario1AnalysisCategories, summarizeScenario1Comparisons } from './scenario1Analysis'
 import { scenario1DataText } from './scenario1DataText'
-import { seasonalLabel, seasonalUnit } from '../../shared/seasonalFormatting'
+import { seasonalChartTitle, seasonalLabel, seasonalUnit, seasonalPrecision } from '../../shared/seasonalFormatting'
 import '../../styles/economic-comparison.css'
 import '../../styles/analysis-view.css'
 import '../../styles/scenario1-data.css'
@@ -76,10 +77,7 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
   const plotFactor = (metric: ModelSeasonsAnalysisMetric) => factor(metric) / (language === 'vi' && ['income', 'straw', 'cost'].includes(metric) ? 1_000_000 : 1)
   const unit = (metric: ModelSeasonsAnalysisMetric) => seasonalUnit(metric, language)
   const plotUnit = (metric: ModelSeasonsAnalysisMetric) => language === 'vi' && ['income', 'straw', 'cost'].includes(metric) ? 'triệu VNĐ/ha' : unit(metric)
-  const plotNumber = new Intl.NumberFormat(language, { maximumFractionDigits: 2 })
   const detailMoneyNumber = new Intl.NumberFormat(language, { maximumFractionDigits: 0 })
-  const formatDetailValue = (value: number, metric: ModelSeasonsAnalysisMetric) =>
-    ['income', 'straw', 'cost'].includes(metric) ? detailMoneyNumber.format(value) : plotNumber.format(value)
   const valueFor = (variant: (typeof variants)[number], metric: ModelSeasonsAnalysisMetric) => scope === 'annual'
     ? analysisMeanByVariant(variant, metric, scope)
     : seasonView === 'seasons'
@@ -115,18 +113,6 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
   const summary = summaryCounts.total
     ? t.comparisonSummary(category, summaryCounts, summaryMetrics, summaryContext, t.calendarShiftScenarioGroup, t.bauScenarioGroup)
     : t.noComparison
-  const chartTitle = (metricLabel: string) => scope === 'annual'
-    ? language === 'vi'
-      ? `${metricLabel} trung bình giai đoạn ${years[0] ?? ''} - ${years.at(-1) ?? ''}`
-      : `${metricLabel} average for ${years[0] ?? ''} - ${years.at(-1) ?? ''}`
-    : seasonView === 'seasons'
-      ? language === 'vi'
-        ? `${metricLabel} theo từng mùa vụ, trung bình giai đoạn ${years[0] ?? ''} - ${years.at(-1) ?? ''}`
-        : `${metricLabel} by crop season, average for ${years[0] ?? ''} - ${years.at(-1) ?? ''}`
-      : language === 'vi'
-        ? `${metricLabel} qua các năm · mùa vụ ${modelSeasonsMapText.cropSeason(selectedHarvest, language)}`
-        : `${metricLabel} over the years · ${modelSeasonsMapText.cropSeason(selectedHarvest, language)}`
-
   return <div className="economic-comparison-page page-shell" id="scenario-1-data-comparison">
     <section className="intro" aria-labelledby="scenario1-comparison-title">
       <h1 id="scenario1-comparison-title">{t.comparisonTitle}</h1>
@@ -184,8 +170,9 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
           <p><EmphasizedNumbers text={summary} emphasisTerms={[t.calendarShiftScenarioGroup]} /></p>
         </aside>
         <div className="comparison-grid">{selectedCategory.metrics.map((metric) => {
+          const plotNumber = new Intl.NumberFormat(language, { maximumFractionDigits: seasonalPrecision(metric) })
           const label = seasonalLabel(metric, language)
-          const title = chartTitle(label)
+          const title = seasonalChartTitle(metric, language, years, scope === 'annual' ? 'annual' : seasonView, modelSeasonsMapText.cropSeason(selectedHarvest, language))
           const points = comparisonVariants.map((variant) => {
             const groupId = scenario1FacetsForVariant(variant.variantId).groupId
             const color = scenarioGroupColors[groupId as keyof typeof scenarioGroupColors] ?? '#6575a8'
@@ -224,6 +211,11 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
                 adaptationPlottedValue: adaptationValue === null ? null : adaptationValue * plotFactor(metric),
               }
             })
+          const barValues = scope === 'annual'
+            ? annualChartPoints.map((point) => point.plottedValue)
+            : seasonalChartPoints.flatMap((point) => [point.bauPlottedValue, point.adaptationPlottedValue])
+          const barScale = barValues.some((value) => value !== null && value < 0) ? zeroBasedAxisScale(barValues) : undefined
+          const spreadSeasonBars = scope === 'season' && !!barScale
           const trendChartPoints: TrendChartPoint[] = years.map((itemYear) => {
               const bauValue = baseline ? valueForYear(baseline, metric, itemYear) : null
               const adaptationValue = adaptation ? valueForYear(adaptation, metric, itemYear) : null
@@ -248,7 +240,7 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
                   <Tooltip isAnimationActive={false} cursor={{ stroke: '#829074', strokeDasharray: '3 3' }} content={(props) => <ChartInfo {...props} yearLabel={language === 'vi' ? 'Năm' : 'Year'} format={(value) => plotNumber.format(value)} unit={plotUnit(metric)} language={language} />} />
                   <Line dataKey="bauPlottedValue" name={scenarioGroupLabel('bau')} stroke={scenarioGroupColors.bau} strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} connectNulls={false} isAnimationActive={false} />
                   <Line dataKey="adaptationPlottedValue" name={scenarioGroupLabel('calendarShift')} stroke={scenarioGroupColors.calendarShift} strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} connectNulls={false} isAnimationActive={false} />
-                </LineChart> : <BarChart<AnnualChartPoint | SeasonalChartPoint> data={scope === 'annual' ? annualChartPoints : seasonalChartPoints} accessibilityLayer margin={{ top: 28, right: 20, bottom: 24, left: 0 }} barCategoryGap="30%">
+                </LineChart> : <BarChart<AnnualChartPoint | SeasonalChartPoint> data={scope === 'annual' ? annualChartPoints : seasonalChartPoints} accessibilityLayer margin={{ top: 28, right: 20, bottom: 24, left: 0 }} barCategoryGap={spreadSeasonBars ? '8%' : '30%'} barGap={spreadSeasonBars ? 20 : 4}>
                   <CartesianGrid vertical={false} stroke="#b5c2aa" />
                   <XAxis dataKey="label" axisLine={{ stroke: '#819275' }} tickLine={false} tick={(props) => {
                     const label = String(props.payload?.value ?? '')
@@ -258,7 +250,8 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
                       <tspan className="scenario1-chart-tick-mobile">{mobileLabel}</tspan>
                     </text>
                   }} tickMargin={12} interval={0} height={48} />
-                  <YAxis width={68} tickFormatter={(value) => plotNumber.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} />
+                  <YAxis width={68} domain={barScale?.domain} ticks={barScale?.ticks} tickFormatter={(value) => plotNumber.format(Number(value))} axisLine={false} tickLine={false} tick={CHART_TICK} />
+                  {barScale && <ReferenceLine y={0} stroke="#30472d" strokeWidth={2} />}
                   <Tooltip isAnimationActive={false} cursor={{ fill: '#254f3d0a' }} content={(props) => <ChartInfo {...props} format={(value) => plotNumber.format(value)} unit={plotUnit(metric)} language={language} />} />
                   {scope === 'annual'
                     ? <Bar dataKey="plottedValue" name={label} maxBarSize={84} radius={[4, 4, 0, 0]} isAnimationActive={false}>
@@ -279,7 +272,7 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
               const value = point.value === null ? null : point.value * factor(metric)
               return <div key={point.variant.variantId}>
                 <dt><span className="comparison-swatch" style={{ backgroundColor: point.color }} aria-hidden="true" /><ScenarioAbbreviations text={point.label} language={language} /></dt>
-                <dd>{value === null ? <span>—</span> : <><strong>{formatDetailValue(value, metric)}</strong>{' '}<span>{unit(metric)}</span></>}</dd>
+                <dd>{value === null ? <span>—</span> : <><strong>{(['income', 'straw', 'cost'].includes(metric) ? detailMoneyNumber : plotNumber).format(value)}</strong>{' '}<span>{unit(metric)}</span></>}</dd>
               </div>
             })}</dl>}
           </article>

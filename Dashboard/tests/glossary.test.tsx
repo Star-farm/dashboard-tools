@@ -6,11 +6,11 @@ import { CATEGORIES, readIndicators, selectIndicators } from '../src/features/gl
 import { parseCsv } from '../src/utils/csv'
 
 describe('CSV data', () => {
-  it('reads the retained terms with stable IDs and categories', () => {
+  it('reads all 50 terms with stable IDs and categories', () => {
     const indicators = readIndicators(csv)
-    expect(indicators).toHaveLength(30)
-    expect(indicators.map((item) => item.id)).toEqual(['1','2','3','4','5', ...Array.from({ length: 15 }, (_, index) => String(index + 14)), '31','32','33','34','36','37','38','41','42','43'])
-    expect(CATEGORIES.reduce((total, category) => total + indicators.filter((item) => item.category === category).length, 0)).toBe(30)
+    expect(indicators).toHaveLength(50)
+    expect(indicators.map((item) => item.id)).toEqual(['1','2','3','4','5', ...Array.from({ length: 15 }, (_, index) => String(index + 14)), '31','32','33','34','36','37','38',...Array.from({ length: 23 }, (_, index) => String(index + 41))])
+    expect(CATEGORIES.reduce((total, category) => total + indicators.filter((item) => item.category === category).length, 0)).toBe(50)
     expect(indicators.find((item) => item.id === '27')?.englishName).toContain('high-quality, low-emission')
     expect(indicators.find((item) => item.id === '21')?.definition).toContain('"Đề án một triệu hecta lúa (1Mha)"')
   })
@@ -30,6 +30,10 @@ describe('CSV data', () => {
     const indicators = readIndicators(csv)
     expect(selectIndicators(indicators, 'CUONG DO PHAT THAI', 'Tất cả', true).map((item) => item.id)).toEqual(['14'])
     expect(selectIndicators(indicators, 'methane emissions', 'Phát thải', true).map((item) => item.id)).toEqual(['14', '15'])
+    expect(selectIndicators(indicators, 'stress man', 'Môi trường', true).map((item) => item.id)).toEqual(['61'])
+    expect(selectIndicators(indicators, 'nitrous oxide', 'Môi trường', true)).toContainEqual(
+      expect.objectContaining({ id: '53', name: 'Phát thải dinitomonoxit' }),
+    )
     expect(selectIndicators(indicators, 'methane emissions', 'Khí hậu', true)).toEqual([])
   })
 })
@@ -37,16 +41,16 @@ describe('CSV data', () => {
 describe('glossary interactions', () => {
   it('filters, combines a query and clears all filters from the empty state', () => {
     render(<App />)
-    expect(screen.getByRole('status')).toHaveTextContent('30 / 30 thuật ngữ')
+    expect(screen.getByRole('status')).toHaveTextContent('50 / 50 thuật ngữ')
     fireEvent.click(screen.getByRole('button', { name: 'Kinh tế6' }))
-    expect(screen.getByRole('status')).toHaveTextContent('6 / 30 thuật ngữ')
+    expect(screen.getByRole('status')).toHaveTextContent('6 / 50 thuật ngữ')
     fireEvent.change(screen.getByLabelText('Tìm thuật ngữ'), { target: { value: 'thu nhap rong' } })
-    expect(screen.getByRole('status')).toHaveTextContent('2 / 30 thuật ngữ')
+    expect(screen.getByRole('status')).toHaveTextContent('2 / 50 thuật ngữ')
     expect(screen.getByRole('rowheader', { name: /Thu nhập ròng/ })).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText('Tìm thuật ngữ'), { target: { value: 'no-such-term' } })
     expect(screen.getByText('Chưa tìm thấy thuật ngữ')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Xem tất cả thuật ngữ' }))
-    expect(screen.getByRole('status')).toHaveTextContent('30 / 30 thuật ngữ')
+    expect(screen.getByRole('status')).toHaveTextContent('50 / 50 thuật ngữ')
     expect(screen.getByLabelText('Tìm thuật ngữ')).toHaveValue('')
   })
 

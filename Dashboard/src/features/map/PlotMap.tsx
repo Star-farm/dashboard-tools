@@ -3,10 +3,11 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import type { Language } from '../../i18n'
 import { mapColors } from './mapData'
 import { mapText } from './mapText'
-import type { AdminBoundaryData, PlotGeometry, MapMetric } from './mapTypes'
+import type { AdminBoundaryData, PlotGeometry } from './mapTypes'
 import { DEFAULT_MAP_ZOOM, MAX_MAP_ZOOM, MIN_MAP_ZOOM, zoomViewport } from './mapViewport'
 import PlotMapPopup from './PlotMapPopup'
 import MapBasemap, { MapGeographicLabels } from './MapBasemap'
+import { layers, layerValue, type PlotLayer } from './plotLayers'
 import { formatQuantity } from '../../utils/formatQuantity'
 
 function plotColor(value: number | null, breaks: number[], colors: readonly string[]): string {
@@ -37,6 +38,7 @@ export default function PlotMap({
   mapLabelText,
   values,
   metric,
+  categories,
   breaks,
   colors = mapColors,
   language,
@@ -49,7 +51,8 @@ export default function PlotMap({
   provinceValues?: Readonly<Record<string, number | null>>
   mapLabelText?: string
   values: (number | null)[]
-  metric: MapMetric
+  metric: PlotLayer
+  categories?: string[]
   breaks: number[]
   language: Language
   yieldValues: (number | null)[]
@@ -149,19 +152,7 @@ export default function PlotMap({
     [language]
   )
 
-  const money = useMemo(
-    () =>
-      new Intl.NumberFormat(language, {
-        maximumFractionDigits: language === 'vi' ? 0 : 2,
-      }),
-    [language]
-  )
-
-  const metricNumber = metric === 'income' ? money : number
-
-  const unit = metric === 'income'
-    ? t.incomeUnit
-    : t.yieldUnit
+  const unit = layers[metric].units[language]
 
   function zoom(factor: number) {
     updateView((current) => zoomViewport(current, factor))
@@ -925,6 +916,8 @@ export default function PlotMap({
         placement={`${plot.center[1] <= view.y ? 'bottom' : 'top'}-${plot.center[0] <= view.x ? 'right' : 'left'}`}
         language={language}
         metric={metric}
+        categories={categories}
+        value={values[plot.id]}
         anchor={popupAnchor}
         yieldValue={yieldValues[plot.id]}
         incomeValue={incomeValues[plot.id]}
@@ -937,10 +930,8 @@ export default function PlotMap({
         {hover !== null
           ? `${plotLabel} ${hover}${hoveredPlot ? ` · ${number.format(hoveredPlot.areaHa)} ha` : ''}${
               values[hover] != null
-                ? ` · ${formatQuantity(metricNumber.format(
-                    values[hover]!
-                  ), unit)}`
-                : ''
+                ? ` · ${formatQuantity(layerValue(metric, values[hover], language, categories), unit)}`
+                : ` · ${layerValue(metric, null, language)}`
             }`
           : 'WGS 84'}
       </div>

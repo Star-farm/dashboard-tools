@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import ChartInfo from '../../components/ChartInfo'
 import ChartSeriesLegend from '../../components/ChartSeriesLegend'
@@ -16,7 +16,7 @@ import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
 import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, scenario1AnalysisCategories } from './scenario1Analysis'
 import { scenario3DataText } from './scenario3DataText'
 import { scenario3Provinces, scenario3Systems, scenario3Variant, scenario3Variants, scenario3Weather, type Scenario3WeatherId } from './scenario3Configuration'
-import { seasonalChartUnit, seasonalLabel, seasonalNumber, seasonalUnit } from '../../shared/seasonalFormatting'
+import { seasonalChartTitle, seasonalChartUnit, seasonalLabel, seasonalNumber, seasonalUnit, seasonalPrecision } from '../../shared/seasonalFormatting'
 import '../../styles/economic-comparison.css'
 import '../../styles/analysis-view.css'
 import '../../styles/scenario1-data.css'
@@ -55,7 +55,6 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
   const mobileSystemLabel = (id: (typeof scenario3Systems)[number]['id']) => id === 'adaptiveThresholdRice2S'
     ? language === 'vi' ? 'Lúa ngưỡng' : 'Threshold rice'
     : language === 'vi' ? 'Lúa liên tục' : 'Continuous rice'
-  const number = new Intl.NumberFormat(language, { maximumFractionDigits: 2 })
   const valueForSeason = (variant: NonNullable<typeof baseline>, metric: ModelSeasonsAnalysisMetric, season: number) => analysisMean(analysisRecords(variant, season), metric)
   const valueForYear = (variant: NonNullable<typeof baseline>, metric: ModelSeasonsAnalysisMetric, year: number) => analysisMean(analysisRecords(variant, selectedHarvest, year), metric)
   const valueForSummary = (variant: NonNullable<typeof baseline>, metric: ModelSeasonsAnalysisMetric) => scope === 'annual'
@@ -103,6 +102,7 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
         <aside className="comparison-summary"><h2>{t.summary}</h2><p><EmphasizedNumbers text={summary} emphasisTerms={[...summaryComparisons.map(({ label }) => label), systemChartLabel('continuousRice2S')]} /></p></aside>
         <section className="scenario3-chart-section" aria-label={categoryLabel(selectedCategory.id)}>
           <div className="comparison-grid">{selectedCategory.metrics.map((metric) => {
+          const number = new Intl.NumberFormat(language, { maximumFractionDigits: seasonalPrecision(metric) })
           const dataPoints = scope === 'annual'
             ? systems.map(({ id, variant }) => {
               const current = variant ? value(variant, metric, null) : null
@@ -117,7 +117,7 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
                 ['year', year],
                 ...systems.map(({ id, variant }) => [id, variant ? valueForYear(variant, metric, year) === null ? null : valueForYear(variant, metric, year)! * plotFactor(metric) : null]),
               ]))
-          const title = `${seasonalLabel(metric, language)} ${scope === 'annual' ? t.annualAverage.toLocaleLowerCase(language) : seasonView === 'seasons' ? t.bySeason.toLocaleLowerCase(language) : `${language === 'vi' ? 'qua các năm' : 'over the years'} · ${modelSeasonsMapText.cropSeason(selectedHarvest, language)}`}`
+          const title = seasonalChartTitle(metric, language, years, scope === 'annual' ? 'annual' : seasonView, modelSeasonsMapText.cropSeason(selectedHarvest, language))
           return <article className="comparison-chart-card scenario1-comparison-card" key={metric} aria-labelledby={`scenario3-${metric}`}>
             <header><h3 id={`scenario3-${metric}`}>{title}</h3></header>
             <div className="comparison-plot" role="group" aria-label={`${title} · ${plotUnit(metric)}`}><ChartUnitLabel unit={plotUnit(metric)} language={language} />

@@ -1,3 +1,5 @@
+import { isModelIndicator, isPercentageMetric, modelIndicators } from '../../shared/modelSeasonMetrics'
+import { scenarioMetrics } from '../../shared/scenarioTypes'
 import type { Language } from '../../i18n'
 import { formatQuantity } from '../../utils/formatQuantity'
 import type { ModelSeasonsAnalysisMetric, ModelSeasonsAnalysisRecord, ModelSeasonsVariant } from './modelSeasonsMapData'
@@ -8,11 +10,18 @@ export interface Scenario1SummaryCounts { favorable: number; unfavorable: number
 
 export const scenario1AnalysisCategories: { id: Scenario1AnalysisCategory; metrics: ModelSeasonsAnalysisMetric[] }[] = [
   { id: 'economy', metrics: ['income', 'straw', 'cost', 'labor', 'yield', 'margin', 'roi'] },
-  { id: 'resources', metrics: ['water', 'fertilizer', 'pesticides'] },
-  { id: 'environment', metrics: ['methane', 'intensity', 'awd'] },
+  { id: 'resources', metrics: ['water', 'fertilizer', 'pesticides', 'pureRice', 'activeRice', 'activeShrimp', 'fertilizerBulk', 'pesticideQuantity', 'pesticideActive'] },
+  { id: 'environment', metrics: ['methane', 'intensity', 'awd', 'eiq', 'waterPollution', 'nitrogenLeaching', 'n2o', 'totalGhg', 'soilHealth', 'peakSalinity'] },
 ]
 
 export const scenario1AnalysisMetrics = scenario1AnalysisCategories.flatMap(({ metrics }) => metrics)
+
+export function areaComparisonNote(category: Scenario1AnalysisCategory, language: Language) {
+  if (category !== 'resources') return ''
+  return language === 'vi'
+    ? ' Các tỷ lệ diện tích chỉ mô tả cơ cấu sản xuất nên không tính vào số chỉ số thuận lợi hoặc bất lợi.'
+    : ' Area shares describe the production mix and are excluded from the assessment of favorable and unfavorable changes.'
+}
 
 export function analysisRecords(variant: ModelSeasonsVariant, season?: number, year?: number): ModelSeasonsAnalysisRecord[] {
   return variant.analysisRecords.filter((record) => (season === undefined || record.season === season) && (year === undefined || record.year === year))
@@ -45,7 +54,7 @@ export function compareMetric(value: number | null, baseline: number | null, met
   if (value === null || baseline === null) return '—'
   const difference = value - baseline
   if (Math.abs(difference) < 0.000001) return language === 'vi' ? 'Không đổi' : 'Unchanged'
-  if (metric === 'roi' || metric === 'margin' || metric === 'awd') {
+  if (isPercentageMetric(metric)) {
     const amount = new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(Math.abs(difference))
     return `${difference > 0 ? '+' : '−'}${formatQuantity(amount, language === 'vi' ? 'điểm %' : 'pp')}`
   }
@@ -55,8 +64,8 @@ export function compareMetric(value: number | null, baseline: number | null, met
   return `${difference > 0 ? '+' : '−'}${amount}`
 }
 
-export function summarizeScenario1Comparisons(comparisons: { value: number | null; baseline: number | null; preferred: 'higher' | 'lower' }[]): Scenario1SummaryCounts {
-  const pairs = comparisons.filter(({ value, baseline }) => value !== null && baseline !== null)
+export function summarizeScenario1Comparisons(comparisons: { value: number | null; baseline: number | null; preferred: ReturnType<typeof preferredDirection> }[]): Scenario1SummaryCounts {
+  const pairs = comparisons.filter(({ value, baseline, preferred }) => preferred !== 'neutral' && value !== null && baseline !== null)
   return pairs.reduce<Scenario1SummaryCounts>((counts, { value, baseline, preferred }) => {
     const difference = value! - baseline!
     if (Math.abs(difference) < 0.000001) counts.unchanged++
@@ -67,6 +76,13 @@ export function summarizeScenario1Comparisons(comparisons: { value: number | nul
   }, { favorable: 0, unfavorable: 0, unchanged: 0, total: 0 })
 }
 
-export function preferredDirection(metric: ModelSeasonsAnalysisMetric): 'higher' | 'lower' {
-  return ['cost', 'labor', 'water', 'fertilizer', 'pesticides', 'methane', 'intensity'].includes(metric) ? 'lower' : 'higher'
+export function preferredDirection(metric: ModelSeasonsAnalysisMetric) {
+  if (isModelIndicator(metric)) return modelIndicators[metric].preferred
+  return scenarioMetrics.find(({ id }) => id === metric)?.preferred ?? 'higher'
+}
+
+export function comparisonTone(value: number | null, reference: number | null, metric: ModelSeasonsAnalysisMetric) {
+  const preferred = preferredDirection(metric)
+  if (preferred === 'neutral' || value === null || reference === null || Math.abs(value - reference) < 0.000001) return ''
+  return (value > reference) === (preferred === 'higher') ? 'above' : 'below'
 }

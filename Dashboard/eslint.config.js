@@ -338,6 +338,15 @@ export default defineConfig([
     rules: { 'star-farm/no-global-plot-popup-context': 'error' },
   },
   {
+    files: ['src/features/map/ModelSeasonsMapPage.tsx'],
+    rules: {
+      'no-restricted-syntax': ['error', {
+        selector: 'VariableDeclarator[id.name="legendNumber"][init.callee.property.name="NumberFormat"]:not(:has(Property[key.name="useGrouping"][value.value=false]))',
+        message: 'Set useGrouping to false so map legend ticks display 7079 without a thousands separator.',
+      }],
+    },
+  },
+  {
     files: ['src/features/home/HomePage.tsx'],
     rules: {
       'star-farm/require-full-width-justified-copy': 'error',

@@ -3,14 +3,17 @@ import type { CSSProperties } from 'react'
 import type { RefObject } from 'react'
 import type { Language } from '../../i18n'
 import { mapText } from './mapText'
-import type { MapMetric, PlotShape } from './mapTypes'
+import type { PlotShape } from './mapTypes'
+import { layers, layerValue, type PlotLayer } from './plotLayers'
 
-export default function PlotMapPopup({ plot, wardName, placement = 'top-right', language, metric, anchor, yieldValue, incomeValue, closeRef, onClose }: {
+export default function PlotMapPopup({ plot, wardName, placement = 'top-right', language, metric, anchor, yieldValue, incomeValue, closeRef, onClose, value, categories }: {
   plot: PlotShape
   wardName?: string
   placement?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
   language: Language
-  metric: MapMetric
+  metric: PlotLayer
+  value?: number | null
+  categories?: string[]
   anchor?: { x: number; y: number; bounds?: { left: number; top: number; right: number; bottom: number } }
   yieldValue: number | null | undefined
   incomeValue: number | null | undefined
@@ -22,7 +25,7 @@ export default function PlotMapPopup({ plot, wardName, placement = 'top-right', 
   const [position, setPosition] = useState<{ left: number; top: number }>()
   const t = mapText[language]
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 2 })
-  const money = new Intl.NumberFormat(language, { maximumFractionDigits: language === 'vi' ? 0 : 2 })
+  const selected = metric === 'yield' ? yieldValue : metric === 'income' ? incomeValue : value
   const format = (value: number | null | undefined) => value == null ? '-' : number.format(value)
 
   useLayoutEffect(() => {
@@ -66,7 +69,7 @@ export default function PlotMapPopup({ plot, wardName, placement = 'top-right', 
     observer.observe(popup)
     observer.observe(frame)
     return () => observer.disconnect()
-  }, [anchor, language, metric, plot.id, plot.areaHa, wardName, yieldValue, incomeValue])
+  }, [anchor, language, metric, plot.id, plot.areaHa, wardName, selected, categories])
 
   const style = position ? {
     '--plot-popup-left': `${position.left}px`,
@@ -83,9 +86,10 @@ export default function PlotMapPopup({ plot, wardName, placement = 'top-right', 
     <dl>
       {wardName && <div className="plot-map-popup-ward"><dt>{language === 'vi' ? 'Xã/phường' : 'Commune/ward'}</dt><dd className="plot-map-popup-ward-name">{wardName}</dd></div>}
       <div><dt>{t.area}</dt><dd>{format(plot.areaHa)} <small>ha</small></dd></div>
-      {metric === 'yield'
-        ? <div><dt>{t.yield}</dt><dd>{format(yieldValue)} <small>{t.yieldUnit}</small></dd></div>
-        : <div><dt>{t.income}</dt><dd>{incomeValue == null ? '-' : money.format(incomeValue)} <small>{t.incomeUnit}</small></dd></div>}
+      <div className="plot-map-popup-value">
+        <dt>{layers[metric][language]}</dt>
+        <dd>{layerValue(metric, selected, language, categories)} {selected != null && <small>{layers[metric].units[language]}</small>}</dd>
+      </div>
     </dl>
   </section>
 }

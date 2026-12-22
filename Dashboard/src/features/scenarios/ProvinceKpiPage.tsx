@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { scenarioMetricLabel, scenarioSectionLabel, scenarioUnitLabel, translations, type Language } from '../../i18n'
+import { scenarioSectionLabel, translations, type Language } from '../../i18n'
 import { useMapFile, useMapFiles } from '../map/useMapFile'
 import type { MapCurrency } from '../map/mapTypes'
 import { modelSeasonsMapText } from '../map/modelSeasonsMapText'
 import type { ModelSeasonsAnalysisMetric, ModelSeasonsProvince, ModelSeasonsProvinceData, ModelSeasonsScenario } from '../map/modelSeasonsMapData'
 import { modelSeasonsProvinceInfo } from '../map/modelSeasonsMapData'
-import { analysisMeanByVariant } from '../map/scenario1Analysis'
-import { scenarioMetrics } from '../../shared/scenarioTypes'
+import { analysisMeanByVariant, scenario1AnalysisCategories } from '../map/scenario1Analysis'
+import { seasonalLabel, seasonalNumber, seasonalUnit } from '../../shared/seasonalFormatting'
 import '../../styles/scenarios.css'
 import '../../styles/province-kpis.css'
 
@@ -25,12 +25,10 @@ const facetLabels: Record<string, { vi: string; en: string }> = {
 }
 const provinces = Object.keys(modelSeasonsProvinceInfo) as ModelSeasonsProvince[]
 const scenarios: ModelSeasonsScenario[] = ['scenario-1', 'scenario-2', 'scenario-3', 'scenario-4']
-const sections: { id: 'economics' | 'resources' | 'environment'; metrics: ModelSeasonsAnalysisMetric[] }[] = [
-  { id: 'economics', metrics: ['income', 'straw', 'cost', 'labor', 'yield', 'margin', 'roi'] },
-  { id: 'resources', metrics: ['water', 'fertilizer', 'pesticides'] },
-  { id: 'environment', metrics: ['methane', 'intensity', 'awd'] },
-]
-const metricKinds = Object.fromEntries(scenarioMetrics.map(({ id, kind }) => [id, kind])) as Record<(typeof scenarioMetrics)[number]['id'], (typeof scenarioMetrics)[number]['kind']>
+const sections = scenario1AnalysisCategories.map(({ id, metrics }) => ({
+  id: id === 'economy' ? 'economics' as const : id,
+  metrics,
+}))
 
 export default function ProvinceKpiPage({ language }: { language: Language }) {
   const t = translations[language]
@@ -63,30 +61,18 @@ export default function ProvinceKpiPage({ language }: { language: Language }) {
   const loading = (!provincesResult.data && !provincesResult.error) || (!currency.data && !currency.error)
   const error = provincesResult.error || currency.error
   const retry = () => { provincesResult.retry(); currency.retry() }
-  const number = new Intl.NumberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
   const title = language === 'vi' ? 'KPI Kinh tế, Tài nguyên và Môi trường theo tỉnh' : 'Provincial Economic, Resource and Environment KPIs'
   const periodLabel = language === 'vi' ? 'Bình quân giai đoạn mô phỏng' : 'Simulation period average'
 
   const metricValue = (metric: ModelSeasonsAnalysisMetric) => selectedVariant ? analysisMeanByVariant(selectedVariant, metric, 'annual') : null
   const formatValue = (value: number | null, metric: ModelSeasonsAnalysisMetric) => {
     if (value === null) return '–'
-    const kind = metric === 'awd' ? 'percentage' : metricKinds[metric]
-    const isMoney = kind === 'money'
+    const isMoney = ['income', 'straw', 'cost'].includes(metric)
     const displayValue = isMoney && language === 'vi' ? value * (currency.data?.vndPerUsd ?? 1) : value
-    return isMoney && language === 'vi'
-      ? new Intl.NumberFormat(language, { maximumFractionDigits: 0 }).format(displayValue)
-      : number.format(displayValue)
+    return seasonalNumber(displayValue, metric, language)
   }
-  const unit = (metric: ModelSeasonsAnalysisMetric) => {
-    if (metric === 'awd') return '%'
-    const kind = metricKinds[metric]
-    if (kind === 'percentage') return '%'
-    if (kind === 'money') return language === 'vi' ? 'VND/ha' : 'USD/ha'
-    return scenarioUnitLabel(language, kind)
-  }
-  const metricLabel = (metric: ModelSeasonsAnalysisMetric) => metric === 'awd'
-    ? language === 'vi' ? 'Tỷ lệ áp dụng AWD' : 'AWD adoption rate'
-    : scenarioMetricLabel(language, metric)
+  const unit = (metric: ModelSeasonsAnalysisMetric) => seasonalUnit(metric, language)
+  const metricLabel = (metric: ModelSeasonsAnalysisMetric) => seasonalLabel(metric, language)
 
   return (
     <div className="scenario-page province-kpi-page page-shell" id="province-details">

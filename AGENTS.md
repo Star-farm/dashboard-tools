@@ -1,5 +1,13 @@
 ﻿# Repository guidance
 
+## First step for Dashboard work
+
+Before investigating or editing anything in `Dashboard/`, open [the Dashboard impact graph](Dashboard/docs/IMPACT.md). Locate the affected page, file, or data source. Follow the arrows to direct and indirect consumers.
+
+Once you identify a source file, run `npm --prefix Dashboard run impact -- <path-relative-to-Dashboard>` from the repository root before editing. Check runtime links in the graph and confirm consumers in the current code. State which screens and shared behavior could change. Update the graph in the same change if connections change.
+
+## General rules
+
 - Keep changes scoped to the request and preserve unrelated working-tree changes.
 - Verify the result with relevant checks and report what you ran.
 - Do not commit, push, or deploy unless explicitly requested.

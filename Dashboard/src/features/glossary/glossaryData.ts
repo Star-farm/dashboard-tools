@@ -2,7 +2,7 @@ import { parseCsv } from '../../utils/csv'
 import { categoryLabels } from '../../i18n'
 import type { Language } from '../../i18n'
 
-export const CATEGORIES = ['Kinh tế', 'Khí hậu', 'Phát thải', 'Canh tác', 'Kịch bản'] as const
+export const CATEGORIES = ['Kinh tế', 'Tài nguyên', 'Môi trường', 'Khí hậu', 'Phát thải', 'Canh tác', 'Kịch bản'] as const
 export type Category = typeof CATEGORIES[number]
 export type CategoryFilter = 'Tất cả' | Category
 
@@ -42,7 +42,7 @@ export function readIndicators(source: string): Indicator[] {
 }
 
 function normalizeSearch(value: string): string {
-  return value.normalize('NFD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLocaleLowerCase('vi').replace(/\s+/g, ' ').trim()
+  return value.normalize('NFKD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLocaleLowerCase('vi').replace(/\s+/g, ' ').trim()
 }
 
 export function selectIndicators(indicators: Indicator[], query: string, category: CategoryFilter, ascending: boolean, language: Language = 'vi'): Indicator[] {

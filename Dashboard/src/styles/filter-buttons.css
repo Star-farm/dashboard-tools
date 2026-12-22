@@ -3,9 +3,7 @@
 .page-shell .comparison-segmented button,
 .page-shell .seasonal-mode button,
 .page-shell .comparison-model-key > button,
-.page-shell .interactive-chart-legend .chart-legend-option,
-.page-shell .map-layer-switch button,
-.page-shell .map-workspace-heading .map-layer-switch button {
+.page-shell .interactive-chart-legend .chart-legend-option {
   width: max-content;
   max-width: 100%;
   min-height: 46px;

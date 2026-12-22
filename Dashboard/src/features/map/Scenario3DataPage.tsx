@@ -5,7 +5,7 @@ import type { MapCurrency } from './mapTypes'
 import { modelSeasonsMapText } from './modelSeasonsMapText'
 import type { ModelSeasonsAnalysisMetric, ModelSeasonsProvinceData } from './modelSeasonsMapData'
 import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
-import { analysisMeanByVariant, analysisSeasons, analysisYears, compareMetric, scenario1AnalysisCategories } from './scenario1Analysis'
+import { analysisMeanByVariant, analysisSeasons, analysisYears, compareMetric, comparisonTone, scenario1AnalysisCategories } from './scenario1Analysis'
 import { scenario3DataText } from './scenario3DataText'
 import { scenario3Provinces, scenario3Systems, scenario3Variant, scenario3Variants, scenario3Weather } from './scenario3Configuration'
 import { seasonalLabel, seasonalNumber, seasonalUnit } from '../../shared/seasonalFormatting'
@@ -42,11 +42,6 @@ export default function Scenario3DataPage({ language }: { language: Language }) 
     const measures = record.map((item) => item.metrics[metric]).filter((item) => item?.value !== null && item?.value !== undefined && item.count > 0)
     const count = measures.reduce((total, item) => total + item.count, 0)
     return count ? measures.reduce((total, item) => total + item.value! * item.count, 0) / count : null
-  }
-  const comparisonTone = (value: number | null, reference: number | null, metric: ModelSeasonsAnalysisMetric) => {
-    if (value === null || reference === null || value === reference) return ''
-    const favorable = (value > reference) === !['cost', 'labor', 'water', 'fertilizer', 'pesticides', 'methane', 'intensity'].includes(metric)
-    return favorable ? 'above' : 'below'
   }
   const tableCaption = `${modelSeasonsMapText.province(province, language)} · ${scope === 'annual' ? `${t.annualAverage} ${years[0] ?? ''}–${years.at(-1) ?? ''}` : t.bySeason}`
   const categoryLabel = (id: string) => id === 'economy' ? t.economyCategory : id === 'resources' ? t.resourcesCategory : t.environmentCategory

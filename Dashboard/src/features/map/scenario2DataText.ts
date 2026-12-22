@@ -1,3 +1,5 @@
+import { isPercentageMetric } from '../../shared/modelSeasonMetrics'
+import { areaComparisonNote } from './scenario1Analysis'
 import type { Language } from '../../i18n'
 import { formatQuantity } from '../../utils/formatQuantity'
 import type { Scenario1AnalysisCategory, Scenario1SummaryCounts } from './scenario1Analysis'
@@ -17,13 +19,13 @@ function comparisonSummary(language: Language, category: Scenario1AnalysisCatego
     if (value === null || reference === null) return language === 'vi' ? `${label}: chưa đủ dữ liệu so sánh` : `${label}: insufficient comparison data`
     const difference = value - reference
     if (Math.abs(difference) < 0.000001) return language === 'vi'
-      ? `${label}: không đổi (${['roi', 'margin', 'awd'].includes(metric) ? formatQuantity(number.format(0), 'điểm %') : formatPercent(0)})`
-      : `${label}: unchanged (${['roi', 'margin', 'awd'].includes(metric) ? formatQuantity(number.format(0), 'pp') : formatPercent(0)})`
+      ? `${label}: không đổi (${isPercentageMetric(metric) ? formatQuantity(number.format(0), 'điểm %') : formatPercent(0)})`
+      : `${label}: unchanged (${isPercentageMetric(metric) ? formatQuantity(number.format(0), 'pp') : formatPercent(0)})`
     const direction = language === 'vi' ? difference > 0 ? 'cao hơn' : 'thấp hơn' : difference > 0 ? 'higher' : 'lower'
-    if (reference === 0 && !['roi', 'margin', 'awd'].includes(metric)) return language === 'vi'
+    if (reference === 0 && !isPercentageMetric(metric)) return language === 'vi'
       ? `${label}: không thể tính phần trăm thay đổi vì giá trị đối chiếu bằng 0`
       : `${label}: percentage change cannot be calculated because the reference value is zero`
-    const amount = ['roi', 'margin', 'awd'].includes(metric)
+    const amount = isPercentageMetric(metric)
       ? formatQuantity(number.format(Math.abs(difference)), language === 'vi' ? 'điểm %' : 'pp')
       : formatPercent(Math.abs(difference / Math.abs(reference) * 100))
     return language === 'vi' ? `${label}: ${direction} ${amount}` : `${label}: ${direction} by ${amount}`
@@ -41,7 +43,7 @@ function comparisonSummary(language: Language, category: Scenario1AnalysisCatego
       ? `Trong phạm vi mô phỏng này, phương án ${adaptation} thuận lợi hơn ở ${counts.favorable}/${counts.total} chỉ số ${category === 'resources' ? 'tài nguyên' : 'môi trường'} có dữ liệu so sánh, kém thuận lợi hơn ở ${counts.unfavorable} chỉ số và không đổi ở ${counts.unchanged}. Cần xem xét các chỉ số bất lợi trước khi áp dụng.`
       : `In this simulation scope, ${adaptation} is more favorable for ${counts.favorable} of ${counts.total} comparable ${category} indicators, less favorable for ${counts.unfavorable}, and unchanged for ${counts.unchanged}. Review the unfavorable indicators before applying the practice.`
   const opening = language === 'vi' ? `${context}, so sánh ${adaptation} với ${baseline}.` : `${context}, comparing ${adaptation} with ${baseline}.`
-  return `${opening} ${language === 'vi' ? 'Các chỉ số' : 'Indicators'}: ${detail}. ${conclusion}`
+  return `${opening} ${language === 'vi' ? 'Các chỉ số' : 'Indicators'}: ${detail}. ${conclusion}${areaComparisonNote(category, language)}`
 }
 
 const copy = {

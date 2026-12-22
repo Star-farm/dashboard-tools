@@ -5,7 +5,7 @@ import type { MapCurrency } from './mapTypes'
 import { modelSeasonsMapText } from './modelSeasonsMapText'
 import type { ModelSeasonsAnalysisMetric, ModelSeasonsProvince, ModelSeasonsProvinceData } from './modelSeasonsMapData'
 import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
-import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, compareMetric, preferredDirection, scenario1AnalysisCategories } from './scenario1Analysis'
+import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, compareMetric, comparisonTone, scenario1AnalysisCategories } from './scenario1Analysis'
 import { scenario1DataText } from './scenario1DataText'
 import { scenario4DataText } from './scenario4DataText'
 import { scenario4InputLevels, scenario4Markets, scenario4Provinces, scenario4Variant, scenario4Variants } from './scenario4Configuration'
@@ -72,9 +72,7 @@ export default function Scenario4DataPage({ language }: { language: Language }) 
                 const value = valueFor(variant, metric, season)
                 const baseline = referenceVariant ? valueFor(referenceVariant, metric, season) : null
                 const change = compareMetric(value, baseline, metric, language, unit(metric))
-                const neutral = value === null || baseline === null || Math.abs(value - baseline) < 0.000001
-                const above = !neutral && ((value! > baseline!) === (preferredDirection(metric) === 'higher'))
-                const tone = neutral ? '' : above ? 'above' : 'below'
+                const tone = comparisonTone(value, baseline, metric)
                 const showChange = market.id !== 'middlemen' && referenceVariant !== undefined
                 return <td className={`economic-numeric${showChange && tone ? ` economic-comparison-value ${tone}` : ''}`} key={metric}><span className="economic-metric-display"><span>{format(value, metric)}</span>{showChange && <small className={`economic-comparison-change${tone ? ` ${tone}` : ''}`}>({change})</small>}</span></td>
               })}
@@ -94,9 +92,7 @@ export default function Scenario4DataPage({ language }: { language: Language }) 
             const value = valueFor(variant, metric, season)
             const baseline = referenceVariant ? valueFor(referenceVariant, metric, season) : null
             const change = compareMetric(value, baseline, metric, language, unit(metric))
-            const neutral = value === null || baseline === null || Math.abs(value - baseline) < 0.000001
-            const above = !neutral && ((value! > baseline!) === (preferredDirection(metric) === 'higher'))
-            const tone = neutral ? '' : above ? 'above' : 'below'
+            const tone = comparisonTone(value, baseline, metric)
             const showChange = market.id !== 'middlemen' && referenceVariant !== undefined
             return <div className={metric === 'income' ? 'economic-card-income' : undefined} key={metric}><dt>{seasonalLabel(metric, language)}</dt><dd><strong>{format(value, metric)}</strong><span>{unit(metric)}</span>{showChange && <small className={`economic-comparison-change${tone ? ` ${tone}` : ''}`}>({change})</small>}</dd></div>
           })}</dl>

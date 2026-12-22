@@ -89,3 +89,9 @@ site/
 
 # Local maintenance decision trails
 /Dashboard/.audit/
+
+# Local inputs for rebuilding scenario data and maps
+/Dashboard/src/data/STAR_FARM CSV - Master file.csv
+/Dashboard/src/data/STAR_FARM CSV - Dữ liệu tổng.csv
+/Dashboard/src/data/model-seasons/**/season/plot_yield_data_*.csv
+/Dashboard/src/data/model-seasons/**/season/seasonal_data_*.csv

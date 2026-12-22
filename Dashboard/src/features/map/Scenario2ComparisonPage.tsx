@@ -15,7 +15,7 @@ import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
 import { mobileScenarioLabel } from '../../components/mobileScenarioLabel'
 import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, preferredDirection, scenario1AnalysisCategories, summarizeScenario1Comparisons } from './scenario1Analysis'
 import { scenario2DataText } from './scenario2DataText'
-import { seasonalChartUnit, seasonalLabel } from '../../shared/seasonalFormatting'
+import { seasonalChartTitle, seasonalChartUnit, seasonalLabel, seasonalPrecision } from '../../shared/seasonalFormatting'
 import '../../styles/economic-comparison.css'
 import '../../styles/analysis-view.css'
 import '../../styles/scenario1-data.css'
@@ -81,14 +81,6 @@ export default function Scenario2ComparisonPage({ language }: { language: Langua
   const summary = summaryCounts.total
     ? t.comparisonSummary(selectedCategory.id, summaryCounts, summaryMetrics, summaryContext, t.adaptationScenarioGroup, t.bauScenarioGroup)
     : t.noComparison
-  const titleFor = (metric: ModelSeasonsAnalysisMetric) => {
-    const label = seasonalLabel(metric, language)
-    return scope === 'annual'
-      ? language === 'vi' ? `${label} trung bình` : `${label} average`
-      : seasonView === 'seasons'
-        ? language === 'vi' ? `${label} theo từng vụ, trung bình` : `${label} by crop season, averaged`
-        : language === 'vi' ? `${label} qua các năm · ${modelSeasonsMapText.cropSeason(selectedHarvest, language)}` : `${label} across years · ${modelSeasonsMapText.cropSeason(selectedHarvest, language)}`
-  }
   const toPlotted = (value: number | null, metric: ModelSeasonsAnalysisMetric) => value === null ? null : value * plotFactor(metric)
 
   return <div className="economics-page page-shell scenario1-comparison-page" id="scenario-2-data-comparison">
@@ -125,9 +117,9 @@ export default function Scenario2ComparisonPage({ language }: { language: Langua
         <p><EmphasizedNumbers text={summary} emphasisTerms={[t.adaptationScenarioGroup, t.bauScenarioGroup]} /></p>
       </aside>
       <div className="comparison-grid">{selectedCategory.metrics.map((metric) => {
+        const plotNumber = new Intl.NumberFormat(language, { maximumFractionDigits: seasonalPrecision(metric) })
         const isVietnameseCurrency = language === 'vi' && ['income', 'straw', 'cost'].includes(metric)
-        const plotNumber = new Intl.NumberFormat(language, { maximumFractionDigits: 2 })
-        const amountNumber = new Intl.NumberFormat(language, { maximumFractionDigits: isVietnameseCurrency ? 0 : 2 })
+        const amountNumber = new Intl.NumberFormat(language, { maximumFractionDigits: isVietnameseCurrency ? 0 : seasonalPrecision(metric) })
         const annualData = [
           {
             label: t.bauScenarioGroup,
@@ -158,7 +150,7 @@ export default function Scenario2ComparisonPage({ language }: { language: Langua
           adaptationPlottedValue: toPlotted(valueForYear(adaptation, metric, year), metric),
         }))
         const chartData: { label: string; bauPlottedValue: number | null; adaptationPlottedValue: number | null }[] = scope === 'annual' ? annualData : seasonData
-        const title = titleFor(metric)
+        const title = seasonalChartTitle(metric, language, years, scope === 'annual' ? 'annual' : seasonView, modelSeasonsMapText.cropSeason(selectedHarvest, language))
         return <article className="comparison-chart-card scenario1-comparison-card" key={metric} aria-labelledby={`scenario2-comparison-${metric}`}>
           <header><h2 id={`scenario2-comparison-${metric}`}>{title}</h2></header>
           <div className="comparison-plot" role="group" aria-label={`${title} · ${plotUnit(metric)}`}>

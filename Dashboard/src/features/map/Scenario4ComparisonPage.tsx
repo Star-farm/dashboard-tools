@@ -16,7 +16,7 @@ import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
 import { analysisMean, analysisRecords, analysisSeasons, analysisYears, scenario1AnalysisCategories } from './scenario1Analysis'
 import { scenario4DataText } from './scenario4DataText'
 import { scenario4InputLevels, scenario4Markets, scenario4Provinces, scenario4Variant, scenario4Variants, type Scenario4InputLevel } from './scenario4Configuration'
-import { seasonalChartUnit, seasonalLabel, seasonalNumber, seasonalUnit } from '../../shared/seasonalFormatting'
+import { seasonalChartTitle, seasonalChartUnit, seasonalLabel, seasonalNumber, seasonalUnit, seasonalPrecision } from '../../shared/seasonalFormatting'
 import '../../styles/economic-comparison.css'
 import '../../styles/analysis-view.css'
 import '../../styles/scenario1-data.css'
@@ -73,12 +73,6 @@ export default function Scenario4ComparisonPage({ language }: { language: Langua
     ? `${scope === 'annual' ? 'Trung bình năm' : seasonView === 'seasons' ? 'Trung bình theo từng vụ' : `Vụ ${modelSeasonsMapText.cropSeason(selectedHarvest, language)}`}, ${years[0] ?? ''}–${years.at(-1) ?? ''}, ${modelSeasonsMapText.province(province, language)}, ${t.inputLabel(inputLevel).toLocaleLowerCase(language)}`
     : `${scope === 'annual' ? 'Annual average' : seasonView === 'seasons' ? 'Average by crop season' : `${modelSeasonsMapText.cropSeason(selectedHarvest, language)} average`}, ${years[0] ?? ''}–${years.at(-1) ?? ''}, ${modelSeasonsMapText.province(province, language)}, ${t.inputLabel(inputLevel).toLocaleLowerCase(language)}`
   const summary = baseline ? t.comparisonSummary(category, summaryRows, summaryContext) : t.noComparison
-  const plotNumber = new Intl.NumberFormat(language, { maximumFractionDigits: 2 })
-  const chartTitle = (label: string) => scope === 'annual'
-    ? `${label} · ${t.annualAverage.toLocaleLowerCase(language)} ${years[0] ?? ''}–${years.at(-1) ?? ''}`
-    : seasonView === 'seasons'
-      ? `${label} · ${t.bySeason.toLocaleLowerCase(language)} ${years[0] ?? ''}–${years.at(-1) ?? ''}`
-      : `${label} · ${modelSeasonsMapText.cropSeason(selectedHarvest, language)}`
   const shortLabel = (text: string) => text.length > 22 ? `${text.slice(0, 20)}…` : text
   const shortMarketLabel = (label: string) => {
     const market = scenario4Markets.find(({ id }) => t.marketLabel(id) === label)
@@ -108,8 +102,8 @@ export default function Scenario4ComparisonPage({ language }: { language: Langua
     {error ? <div className="comparison-no-data" role="alert"><p>{t.error}</p><button type="button" className="primary-button" onClick={retry}>{t.retry}</button></div> : loading ? <p className="scenario1-loading" role="status">{t.loading}</p> : !baseline || selectedVariants.length < scenario4Markets.length ? <p className="comparison-no-data">{t.empty}</p> : <div id="scenario4-category-panel" role="tabpanel" aria-labelledby={`scenario4-category-tab-${selectedCategory.id}`} tabIndex={0}>
       <aside className="comparison-summary"><h2>{t.summary}</h2><p><EmphasizedNumbers text={summary} emphasisTerms={[...scenario4Markets.map(({ id }) => t.marketLabel(id)), t.inputLabel(inputLevel)]} /></p></aside>
       <div className="comparison-grid">{selectedCategory.metrics.map((metric) => {
-        const label = seasonalLabel(metric, language)
-        const title = metric === 'income' && scope === 'annual' && language === 'vi' ? 'Thu nhập ròng trên héc ta trung bình năm' : chartTitle(label)
+        const plotNumber = new Intl.NumberFormat(language, { maximumFractionDigits: seasonalPrecision(metric) })
+        const title = seasonalChartTitle(metric, language, years, scope === 'annual' ? 'annual' : seasonView, modelSeasonsMapText.cropSeason(selectedHarvest, language))
         const points = scope === 'annual'
           ? scenario4Markets.map(({ id }) => ({ label: t.marketLabel(id), value: valueFor(selectedMarkets.find((item) => item.id === id)?.variant, metric) })).map((point) => ({ ...point, value: point.value === null ? null : point.value * plotFactor(metric) }))
           : seasonView === 'seasons'

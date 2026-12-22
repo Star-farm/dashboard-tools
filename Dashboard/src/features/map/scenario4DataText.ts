@@ -1,3 +1,4 @@
+import { isPercentageMetric } from '../../shared/modelSeasonMetrics'
 import type { Language } from '../../i18n'
 import type { ModelSeasonsAnalysisMetric } from './modelSeasonsMapData'
 import type { Scenario1AnalysisCategory } from './scenario1Analysis'
@@ -23,7 +24,7 @@ const copy = {
       const points = rows.filter((row) => row.value !== null && row.baseline !== null).map((row) => {
         const delta = row.value! - row.baseline!
         const direction = delta === 0 ? 'không đổi' : delta > 0 ? 'tăng' : 'giảm'
-        const rate = ['roi', 'margin', 'awd'].includes(row.metric)
+        const rate = isPercentageMetric(row.metric)
         const amount = rate || row.baseline === 0 ? `${Math.abs(delta).toFixed(1)}${rate ? ' điểm %' : ''}` : `${Math.abs(delta / Math.abs(row.baseline!) * 100).toFixed(1)}%`
         return `${row.label}: ${direction}${delta === 0 ? '' : ` ${amount}`}`
       })
@@ -49,7 +50,7 @@ const copy = {
       const points = rows.filter((row) => row.value !== null && row.baseline !== null).map((row) => {
         const delta = row.value! - row.baseline!
         const direction = delta === 0 ? 'unchanged' : delta > 0 ? 'increased' : 'decreased'
-        const rate = ['roi', 'margin', 'awd'].includes(row.metric)
+        const rate = isPercentageMetric(row.metric)
         const amount = rate || row.baseline === 0 ? `${Math.abs(delta).toFixed(1)}${rate ? ' pp' : ''}` : `${Math.abs(delta / Math.abs(row.baseline!) * 100).toFixed(1)}%`
         return `${row.label}: ${direction}${delta === 0 ? '' : ` by ${amount}`}`
       })

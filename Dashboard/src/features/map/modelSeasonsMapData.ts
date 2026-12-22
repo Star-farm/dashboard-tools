@@ -1,5 +1,5 @@
 import type { MapMetric } from './mapTypes'
-import type { ScenarioMetric } from '../../shared/scenarioTypes'
+import type { ModelMetric } from '../../shared/modelSeasonMetrics'
 
 export type ModelSeasonsProvince = 'an-giang' | 'dong-thap' | 'vinh-long'
 export type ModelSeasonsScenario = 'scenario-1' | 'scenario-2' | 'scenario-3' | 'scenario-4'
@@ -16,7 +16,7 @@ export interface ModelSeasonsRecord {
   income: ModelSeasonsMeasure
 }
 
-export type ModelSeasonsAnalysisMetric = ScenarioMetric | 'awd'
+export type ModelSeasonsAnalysisMetric = ModelMetric
 export interface ModelSeasonsAnalysisMeasure { value: number | null; count: number }
 export interface ModelSeasonsAnalysisRecord {
   year: number

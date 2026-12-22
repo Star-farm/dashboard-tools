@@ -1,416 +1,417 @@
 {
     "source":  "https://github.com/Star-farm/Star-farm-models/tree/main/STAR%20FARM",
     "ref":  "main",
-    "sourceTreeSha":  "2a1b1ea65fefc3b85f7ee1ba324d17aca7d6446e",
-    "downloadedAt":  "2026-12-15",
+    "sourceCommit":  "ff73b7cd7c6d511fc3b179a378fca95f3d36e814",
+    "sourceTreeSha":  "2e0d6ae72d7ffe9422aafabcc92998e1fefe1692",
+    "downloadedAt":  "2026-12-22",
     "scope":  "seasonal_data_*.csv and plot_yield_data_*.csv under scenario 1 through scenario 4",
     "files":  [
                   {
                       "path":  "scenario 1/An Giang/Adapt_ElNino_Shift15d-Baseline_Weather/season/plot_yield_data_An Giang_Adapt_ElNino_Shift15d-Baseline_Weather-Standard.csv",
-                      "size":  71443570,
-                      "gitBlobSha":  "bd0a78be35c7d73a718d6d52f1fb8dc940af042f",
+                      "size":  326184384,
+                      "gitBlobSha":  "d4f0b30c0d6842bf636b23f67bf93ec6b93c9a89",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 1/An Giang/Adapt_ElNino_Shift15d-Baseline_Weather/season/seasonal_data_An Giang_Adapt_ElNino_Shift15d-Baseline_Weather-Standard.csv",
-                      "size":  227906,
-                      "gitBlobSha":  "9a016e1b5702a40ad7f1f1cda4852425d090be0b",
+                      "size":  357473,
+                      "gitBlobSha":  "f1cc6c4a732a3795b1abcb3603cde5dd7835193d",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 1/An Giang/Adapt_ElNino_Shift15d-El_Nino_2027/season/plot_yield_data_An Giang_Adapt_ElNino_Shift15d-El_Nino_2027-Standard.csv",
-                      "size":  71537961,
-                      "gitBlobSha":  "5fe4a1d65dc1c8b2002b7938e62169739fe07c9e",
+                      "size":  325989937,
+                      "gitBlobSha":  "9c8c5ad12b15addf6eda3bf424382f52d753eaf6",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 1/An Giang/Adapt_ElNino_Shift15d-El_Nino_2027/season/seasonal_data_An Giang_Adapt_ElNino_Shift15d-El_Nino_2027-Standard.csv",
-                      "size":  231935,
-                      "gitBlobSha":  "312e2e7621d11bb653e4fc8275ee2948ee0e2a2d",
+                      "size":  360326,
+                      "gitBlobSha":  "27eb13071c2ccf2c28eead5af20cf6a5812066c4",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 1/An Giang/BAU_ElNino_Base-Baseline_Weather/season/plot_yield_data_An Giang_BAU_ElNino_Base-Baseline_Weather-Standard.csv",
-                      "size":  60146600,
-                      "gitBlobSha":  "d02625652f6f5c224be0ca8ccbba78b7995e929d",
+                      "size":  313653770,
+                      "gitBlobSha":  "3db8fffa63247ad6bf3d8ce7d95924e4cbcdfa46",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 1/An Giang/BAU_ElNino_Base-Baseline_Weather/season/seasonal_data_An Giang_BAU_ElNino_Base-Baseline_Weather-Standard.csv",
-                      "size":  227084,
-                      "gitBlobSha":  "d463dd9470f52915667165c71e0ce1047b7c2609",
+                      "size":  356076,
+                      "gitBlobSha":  "49c4b06f45862e2b953246ed50d44f7de3e54065",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 1/An Giang/BAU_ElNino_Base-El_Nino_2027/season/plot_yield_data_An Giang_BAU_ElNino_Base-El_Nino_2027-Standard.csv",
-                      "size":  60278506,
-                      "gitBlobSha":  "5131d2bdcea255b0ad8d5e7734cc549a78b7ca21",
+                      "size":  314351269,
+                      "gitBlobSha":  "2afee3b387ac39db3235a4c097000b6f26862ea8",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 1/An Giang/BAU_ElNino_Base-El_Nino_2027/season/seasonal_data_An Giang_BAU_ElNino_Base-El_Nino_2027-Standard.csv",
-                      "size":  231575,
-                      "gitBlobSha":  "68953e7bf4e88f4f17197224f119586974b992d3",
+                      "size":  360138,
+                      "gitBlobSha":  "a71c7aa6ab861b5ebed651ea0d07c6eb3308ce24",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 1/Dong Thap/Adapt_ElNino_Shift15d-Baseline_Weather/season/plot_yield_data_Dong Thap_Adapt_ElNino_Shift15d-Baseline_Weather-Standard.csv",
-                      "size":  25685030,
-                      "gitBlobSha":  "5045f35787caa516e68fa82ddb43b7fe5e50713f",
+                      "size":  117281874,
+                      "gitBlobSha":  "94407a76bc3e79331f52f260e5762f249ae6f032",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 1/Dong Thap/Adapt_ElNino_Shift15d-Baseline_Weather/season/seasonal_data_Dong Thap_Adapt_ElNino_Shift15d-Baseline_Weather-Standard.csv",
-                      "size":  225400,
-                      "gitBlobSha":  "952d4c451cbb61535fc4418895c1ce7c8b92bca5",
+                      "size":  356150,
+                      "gitBlobSha":  "3ab9360334d8beb749a3ac283270f6bc938687cb",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 1/Dong Thap/Adapt_ElNino_Shift15d-El_Nino_2027/season/plot_yield_data_Dong Thap_Adapt_ElNino_Shift15d-El_Nino_2027-Standard.csv",
-                      "size":  25704175,
-                      "gitBlobSha":  "8ba05fb0375c59cdc23e5b231ce268c9dd6a9b60",
+                      "size":  117269342,
+                      "gitBlobSha":  "7a749acba3f5805d468e53e971b7e23c2ad1fdd9",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 1/Dong Thap/Adapt_ElNino_Shift15d-El_Nino_2027/season/seasonal_data_Dong Thap_Adapt_ElNino_Shift15d-El_Nino_2027-Standard.csv",
-                      "size":  227595,
-                      "gitBlobSha":  "353d1b4f6cd2d2ae2de203cad4188e101f293762",
+                      "size":  359444,
+                      "gitBlobSha":  "a932cb33913f079fe726df82d6c953d341969e92",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 1/Dong Thap/BAU_ElNino_Base-Baseline_Weather/season/plot_yield_data_Dong Thap_BAU_ElNino_Base-Baseline_Weather-Standard.csv",
-                      "size":  21631483,
-                      "gitBlobSha":  "9b7765db80ececf8a403d3ae62059e3bfc65d6c5",
+                      "size":  112777569,
+                      "gitBlobSha":  "ac7a780fb357bf2608c0700c74effffd842ab127",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 1/Dong Thap/BAU_ElNino_Base-Baseline_Weather/season/seasonal_data_Dong Thap_BAU_ElNino_Base-Baseline_Weather-Standard.csv",
-                      "size":  224068,
-                      "gitBlobSha":  "9fcfef4f95cb05412d73bea62aa3c3095e834a95",
+                      "size":  354600,
+                      "gitBlobSha":  "89de55a80f1f94bd4a441cf95a2639ec6d7d4a67",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 1/Dong Thap/BAU_ElNino_Base-El_Nino_2027/season/plot_yield_data_Dong Thap_BAU_ElNino_Base-El_Nino_2027-Standard.csv",
-                      "size":  21668991,
-                      "gitBlobSha":  "c8a586b9b1f826d8203e7d0053cbb4bc26cbcb9f",
+                      "size":  113092613,
+                      "gitBlobSha":  "cd3ace90b477e778061015ff1b0124b27ad1d005",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 1/Dong Thap/BAU_ElNino_Base-El_Nino_2027/season/seasonal_data_Dong Thap_BAU_ElNino_Base-El_Nino_2027-Standard.csv",
-                      "size":  227835,
-                      "gitBlobSha":  "d5faf52cad83fb1ba10e98ad211f725de5678ad3",
+                      "size":  359011,
+                      "gitBlobSha":  "717cdcc7462d089def1959cfe278700850e2056b",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 1/Vinh Long/Adapt_ElNino_Shift15d-Baseline_Weather/season/plot_yield_data_Vinh Long_Adapt_ElNino_Shift15d-Baseline_Weather-Standard.csv",
-                      "size":  14742850,
-                      "gitBlobSha":  "59c5506610e926d457f236b3fe26dd4414d8fbfd",
+                      "size":  67591900,
+                      "gitBlobSha":  "eee76633ab7adf53006cfee91e0b8f930bd458ed",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 1/Vinh Long/Adapt_ElNino_Shift15d-Baseline_Weather/season/seasonal_data_Vinh Long_Adapt_ElNino_Shift15d-Baseline_Weather-Standard.csv",
-                      "size":  222153,
-                      "gitBlobSha":  "217b480e005a79f1dd7d41e4c6eaaa9fb8da0853",
+                      "size":  353295,
+                      "gitBlobSha":  "0544c188571ee11e45fcda664db44f5c0e57cb21",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 1/Vinh Long/Adapt_ElNino_Shift15d-El_Nino_2027/season/plot_yield_data_Vinh Long_Adapt_ElNino_Shift15d-El_Nino_2027-Standard.csv",
-                      "size":  14758473,
-                      "gitBlobSha":  "1b3de8bf546c9c722619d2487392ed32a22d0603",
+                      "size":  67744597,
+                      "gitBlobSha":  "f24d758ad663e9700336ec4ebcb69c6ff656ba21",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 1/Vinh Long/Adapt_ElNino_Shift15d-El_Nino_2027/season/seasonal_data_Vinh Long_Adapt_ElNino_Shift15d-El_Nino_2027-Standard.csv",
-                      "size":  227203,
-                      "gitBlobSha":  "6167551685e5e4286fb524e8e0e933ef14d6c0ba",
+                      "size":  358325,
+                      "gitBlobSha":  "68aec81dda4d95564635cc31c47b0fae1178dbdc",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 1/Vinh Long/BAU_ElNino_Base-Baseline_Weather/season/plot_yield_data_Vinh Long_BAU_ElNino_Base-Baseline_Weather-Standard.csv",
-                      "size":  12425345,
-                      "gitBlobSha":  "135b8ec4068670e81392e54510bf8660197c6b6c",
+                      "size":  65015782,
+                      "gitBlobSha":  "8e9da1b6f47cef811d8714d860b63023e0ffd435",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 1/Vinh Long/BAU_ElNino_Base-Baseline_Weather/season/seasonal_data_Vinh Long_BAU_ElNino_Base-Baseline_Weather-Standard.csv",
-                      "size":  221501,
-                      "gitBlobSha":  "33851595d4766ae73b6015c95f937f3dbc943260",
+                      "size":  352101,
+                      "gitBlobSha":  "8b5b473dc1b2488d941e715cba0d4de672162adb",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 1/Vinh Long/BAU_ElNino_Base-El_Nino_2027/season/plot_yield_data_Vinh Long_BAU_ElNino_Base-El_Nino_2027-Standard.csv",
-                      "size":  12447115,
-                      "gitBlobSha":  "850b7475f7d9655bbf385af2835f4ae801db3c01",
+                      "size":  65369711,
+                      "gitBlobSha":  "dde3cab13adef0adb10155c764f236b5a424efa2",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 1/Vinh Long/BAU_ElNino_Base-El_Nino_2027/season/seasonal_data_Vinh Long_BAU_ElNino_Base-El_Nino_2027-Standard.csv",
-                      "size":  227729,
-                      "gitBlobSha":  "1f87555526ab2f3313cdaf856d5b2810afad2a8b",
+                      "size":  358553,
+                      "gitBlobSha":  "4933bd199ec9ce29342e096c4ffcdec16b781bfa",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 2/Dong Thap/BAU_Adaptive-Baseline_Weather/season/plot_yield_data_Dong Thap_BAU_Adaptive-Baseline_Weather-Standard.csv",
-                      "size":  29408453,
-                      "gitBlobSha":  "577cc1219b850219ea306975b7e7ae46ad09c3d8",
+                      "size":  166511822,
+                      "gitBlobSha":  "f724aa4f7417570785fbf412d268ba1cb126deeb",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 2/Dong Thap/BAU_Adaptive-Baseline_Weather/season/seasonal_data_Dong Thap_BAU_Adaptive-Baseline_Weather-Standard.csv",
-                      "size":  333526,
-                      "gitBlobSha":  "738bba52adec57394d13d76d49df7e4e2884c7a2",
+                      "size":  539995,
+                      "gitBlobSha":  "6e2f247e25eecc73a06c6e3f3c1a243e722f2946",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 2/Dong Thap/BAU_Preventive-Baseline_Weather/season/plot_yield_data_Dong Thap_BAU_Preventive-Baseline_Weather-Standard.csv",
-                      "size":  31426039,
-                      "gitBlobSha":  "4a7b5ece4faf4eafef5c8868898beb97be26736e",
+                      "size":  169662740,
+                      "gitBlobSha":  "a976ce57d5d2fe498522c0f5ba204d51f5826333",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 2/Dong Thap/BAU_Preventive-Baseline_Weather/season/seasonal_data_Dong Thap_BAU_Preventive-Baseline_Weather-Standard.csv",
-                      "size":  306601,
-                      "gitBlobSha":  "f2f30c58faf910e1939c335f192d7fe1bde2ab14",
+                      "size":  500408,
+                      "gitBlobSha":  "6f3e289426ceac8a34d07a968d4ff0ecff7ccbc5",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 3/An Giang/Adaptive_Threshold_Rice_2S-Baseline_Weather/season/plot_yield_data_An Giang_Adaptive_Threshold_Rice_2S-Baseline_Weather-Standard.csv",
-                      "size":  83458756,
-                      "gitBlobSha":  "63221f13e32e24c9c402510ac6af7323bbd39ad9",
+                      "size":  336881613,
+                      "gitBlobSha":  "44f9d42cd6a71bb9411f7c15832054220afce661",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 3/An Giang/Adaptive_Threshold_Rice_2S-Baseline_Weather/season/seasonal_data_An Giang_Adaptive_Threshold_Rice_2S-Baseline_Weather-Standard.csv",
-                      "size":  262751,
-                      "gitBlobSha":  "960623acb567586a58da2646db0afe6f78c62f07",
+                      "size":  421850,
+                      "gitBlobSha":  "9e518f325543233188d9c383f71e9c8f269467a9",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 3/An Giang/Adaptive_Threshold_Rice_2S-Saline_Intrusion_Shock/season/plot_yield_data_An Giang_Adaptive_Threshold_Rice_2S-Saline_Intrusion_Shock-Standard.csv",
-                      "size":  82742494,
-                      "gitBlobSha":  "ec9c1d5fa349106bf4e0bc61ace03d13d5634ae5",
+                      "size":  331686110,
+                      "gitBlobSha":  "81860adce6682c52b93346fa9cbfe1487efd9b9f",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 3/An Giang/Adaptive_Threshold_Rice_2S-Saline_Intrusion_Shock/season/seasonal_data_An Giang_Adaptive_Threshold_Rice_2S-Saline_Intrusion_Shock-Standard.csv",
-                      "size":  264220,
-                      "gitBlobSha":  "bbca58a4670552397221ecc57a7ee527988396e9",
+                      "size":  421225,
+                      "gitBlobSha":  "0f6021d08bb0c1628b213bf8f45b10103b8fc5ca",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 3/An Giang/Continuous_Rice_2S-Baseline_Weather/season/plot_yield_data_An Giang_Continuous_Rice_2S-Baseline_Weather-Standard.csv",
-                      "size":  69734850,
-                      "gitBlobSha":  "ad63dbbd3c98f8cb96e66adb770cba37864080f1",
+                      "size":  338285751,
+                      "gitBlobSha":  "5ffeaeb98be8cd1dcd9a19e192db931a75f71aed",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 3/An Giang/Continuous_Rice_2S-Baseline_Weather/season/seasonal_data_An Giang_Continuous_Rice_2S-Baseline_Weather-Standard.csv",
-                      "size":  243219,
-                      "gitBlobSha":  "d6449c22af311d2080c4f672de0412b58baa3de7",
+                      "size":  381607,
+                      "gitBlobSha":  "8f4df92c35f44aba014126624c806ac034c3f00b",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 3/An Giang/Continuous_Rice_2S-Saline_Intrusion_Shock/season/plot_yield_data_An Giang_Continuous_Rice_2S-Saline_Intrusion_Shock-Standard.csv",
-                      "size":  69784997,
-                      "gitBlobSha":  "d0ce00058d691dc48f93d71b684857894b9ffb5e",
+                      "size":  337446930,
+                      "gitBlobSha":  "d3e5572f98843293d877f117b30353d9a629a519",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 3/An Giang/Continuous_Rice_2S-Saline_Intrusion_Shock/season/seasonal_data_An Giang_Continuous_Rice_2S-Saline_Intrusion_Shock-Standard.csv",
-                      "size":  242768,
-                      "gitBlobSha":  "089994f5b3ba178f645ba6b529444f4617648096",
+                      "size":  383325,
+                      "gitBlobSha":  "90a3173512e7d2427afd64675dd89b0b104f2144",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 3/Vinh Long/Adaptive_Threshold_Rice_2S-Baseline_Weather/season/plot_yield_data_Vinh Long_Adaptive_Threshold_Rice_2S-Baseline_Weather-Standard.csv",
-                      "size":  16409964,
-                      "gitBlobSha":  "ef099950f7317faa91d0be6202470dcf7f2f88b9",
+                      "size":  64249936,
+                      "gitBlobSha":  "c5d9076f483c25059a5fc8a0091229d3f41c062b",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 3/Vinh Long/Adaptive_Threshold_Rice_2S-Baseline_Weather/season/seasonal_data_Vinh Long_Adaptive_Threshold_Rice_2S-Baseline_Weather-Standard.csv",
-                      "size":  262563,
-                      "gitBlobSha":  "a9f56959c17eab8ca7d03d6d6f8e5d3e4f49ee12",
+                      "size":  421534,
+                      "gitBlobSha":  "bcf9fb1d6c366d3b75a39bb65d83ee1a263ba671",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 3/Vinh Long/Adaptive_Threshold_Rice_2S-Saline_Intrusion_Shock/season/plot_yield_data_Vinh Long_Adaptive_Threshold_Rice_2S-Saline_Intrusion_Shock-Standard.csv",
-                      "size":  16301153,
-                      "gitBlobSha":  "7a491fa99371eef307c7bfa07cf68da8c566e085",
+                      "size":  62655722,
+                      "gitBlobSha":  "d7130db3960029c810ed6d152340e4d820dcbf1c",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 3/Vinh Long/Adaptive_Threshold_Rice_2S-Saline_Intrusion_Shock/season/seasonal_data_Vinh Long_Adaptive_Threshold_Rice_2S-Saline_Intrusion_Shock-Standard.csv",
-                      "size":  262442,
-                      "gitBlobSha":  "e0405a1966e2006fda8f2b2fe2cc08b0f7efd90a",
+                      "size":  421208,
+                      "gitBlobSha":  "136d4f3caefd130ef2babf9b971d97c525845f1f",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 3/Vinh Long/Continuous_Rice_2S-Baseline_Weather/season/plot_yield_data_Vinh Long_Continuous_Rice_2S-Baseline_Weather-Standard.csv",
-                      "size":  14395609,
-                      "gitBlobSha":  "28ef0c2fefbae169b11d47ef8c802e22a7f88d04",
+                      "size":  70272036,
+                      "gitBlobSha":  "a6af5e413d0485f1e71891b526bc19ab07a80277",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 3/Vinh Long/Continuous_Rice_2S-Baseline_Weather/season/seasonal_data_Vinh Long_Continuous_Rice_2S-Baseline_Weather-Standard.csv",
-                      "size":  235613,
-                      "gitBlobSha":  "ae1a21e00b41178b4981c06703f62af46eefce71",
+                      "size":  373853,
+                      "gitBlobSha":  "004a1883adbfe56ad61104d2b7753c4fb92d58be",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 3/Vinh Long/Continuous_Rice_2S-Saline_Intrusion_Shock/season/plot_yield_data_Vinh Long_Continuous_Rice_2S-Saline_Intrusion_Shock-Standard.csv",
-                      "size":  14404111,
-                      "gitBlobSha":  "ee4350f0f5d52ad9d267d002e197234b006d02c9",
+                      "size":  70275856,
+                      "gitBlobSha":  "beab086aaff8f50ec873eb5a463b7902f0b76454",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 3/Vinh Long/Continuous_Rice_2S-Saline_Intrusion_Shock/season/seasonal_data_Vinh Long_Continuous_Rice_2S-Saline_Intrusion_Shock-Standard.csv",
-                      "size":  235752,
-                      "gitBlobSha":  "f047e5331ef2de0acdd08c020b19cc86f7e63956",
+                      "size":  375883,
+                      "gitBlobSha":  "7939558a4b99e17179ca5d6d8f33deb37825ce34",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 4/An Giang/Formal_Cooperative_Contract-Input_Shock_Plus30pct/season/plot_yield_data_An Giang_Formal_Cooperative_Contract-Baseline_Weather-Input_Shock_Plus30pct.csv",
-                      "size":  82722925,
-                      "gitBlobSha":  "96cb035a2dd6cbc4cfd63bead9a5c634b8965010",
+                      "size":  337356663,
+                      "gitBlobSha":  "5a96a8a6b569e9b93e2c503decbe5f34479778a6",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 4/An Giang/Formal_Cooperative_Contract-Input_Shock_Plus30pct/season/seasonal_data_An Giang_Formal_Cooperative_Contract-Baseline_Weather-Input_Shock_Plus30pct.csv",
-                      "size":  227010,
-                      "gitBlobSha":  "f9aec0098afff91a07ef4f445bc2597220ce6a20",
+                      "size":  358228,
+                      "gitBlobSha":  "dceb6a960e5578d5762e017ac1c572b98dd9f175",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 4/An Giang/Formal_Cooperative_Contract-Standard/season/plot_yield_data_An Giang_Formal_Cooperative_Contract-Baseline_Weather-Standard.csv",
-                      "size":  82772483,
-                      "gitBlobSha":  "67d2e33e3081341ea9b24776e758e44988ca647a",
+                      "size":  337567742,
+                      "gitBlobSha":  "f29578a1e7d059734c0efb91bb72fa368fd7841d",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 4/An Giang/Formal_Cooperative_Contract-Standard/season/seasonal_data_An Giang_Formal_Cooperative_Contract-Baseline_Weather-Standard.csv",
-                      "size":  226326,
-                      "gitBlobSha":  "07af7c712c9c801c6564c6e3ca105c52db3fb4df",
+                      "size":  357558,
+                      "gitBlobSha":  "e926c0c031bd239e3db80ab02174601f6269f692",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 4/An Giang/Spot_Market_Middlemen-Input_Shock_Plus30pct/season/plot_yield_data_An Giang_Spot_Market_Middlemen-Baseline_Weather-Input_Shock_Plus30pct.csv",
-                      "size":  71378676,
-                      "gitBlobSha":  "50a95df7c641b5bc263c640d8a576256bf308ca7",
+                      "size":  325964631,
+                      "gitBlobSha":  "12530c3de7a8633f7d379efbc87165f66ad8de4f",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 4/An Giang/Spot_Market_Middlemen-Input_Shock_Plus30pct/season/seasonal_data_An Giang_Spot_Market_Middlemen-Baseline_Weather-Input_Shock_Plus30pct.csv",
-                      "size":  226626,
-                      "gitBlobSha":  "05080c7e2d3ee17dc252a31e9677e8cadcf94517",
+                      "size":  357615,
+                      "gitBlobSha":  "ba88031e3577a3f1569da270dbc91e8ecb9277f1",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 4/An Giang/Spot_Market_Middlemen-Standard/season/plot_yield_data_An Giang_Spot_Market_Middlemen-Baseline_Weather-Standard.csv",
-                      "size":  71438456,
-                      "gitBlobSha":  "b353a4b3d97de826fa286b66b15d4d30a2e9cb30",
+                      "size":  326259595,
+                      "gitBlobSha":  "cc29cc726f1e4bc78658960209c4883601386947",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 4/An Giang/Spot_Market_Middlemen-Standard/season/seasonal_data_An Giang_Spot_Market_Middlemen-Baseline_Weather-Standard.csv",
-                      "size":  226006,
-                      "gitBlobSha":  "f80f8ac94115a852c8438c77f7574261dfcd3e2d",
+                      "size":  356981,
+                      "gitBlobSha":  "3367aee45ac098cb5563411505889d805f435a70",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 4/Dong Thap/Formal_Cooperative_Contract-Input_Shock_Plus30pct/season/plot_yield_data_Dong Thap_Formal_Cooperative_Contract-Baseline_Weather-Input_Shock_Plus30pct.csv",
-                      "size":  29716777,
-                      "gitBlobSha":  "4c540fc97ea07e968d51f55a57057d81b7cc00eb",
+                      "size":  121219290,
+                      "gitBlobSha":  "b0ad4f7600d2178aea830638dec80828dce4abf4",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 4/Dong Thap/Formal_Cooperative_Contract-Input_Shock_Plus30pct/season/seasonal_data_Dong Thap_Formal_Cooperative_Contract-Baseline_Weather-Input_Shock_Plus30pct.csv",
-                      "size":  225180,
-                      "gitBlobSha":  "9769512ce6f3e16b422660525bcd58ad2c9cbf69",
+                      "size":  356443,
+                      "gitBlobSha":  "12f2a69d960bd94b1c6065d4a57b2743be4eb677",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 4/Dong Thap/Formal_Cooperative_Contract-Standard/season/plot_yield_data_Dong Thap_Formal_Cooperative_Contract-Baseline_Weather-Standard.csv",
-                      "size":  29736929,
-                      "gitBlobSha":  "5df9a3d7b26ec5e7eaa2e835d5c0d019ef99226f",
+                      "size":  121301334,
+                      "gitBlobSha":  "e319ce49ec3342c7c00cf61dc5a359486912313d",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 4/Dong Thap/Formal_Cooperative_Contract-Standard/season/seasonal_data_Dong Thap_Formal_Cooperative_Contract-Baseline_Weather-Standard.csv",
-                      "size":  224466,
-                      "gitBlobSha":  "d8962797732cebf85cfaad7814c41441632007be",
+                      "size":  355637,
+                      "gitBlobSha":  "8cd79c9c438f75f3069f22d5262c8f07386045be",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 4/Dong Thap/Spot_Market_Middlemen-Input_Shock_Plus30pct/season/plot_yield_data_Dong Thap_Spot_Market_Middlemen-Baseline_Weather-Input_Shock_Plus30pct.csv",
-                      "size":  25654736,
-                      "gitBlobSha":  "c970b444254823027e76fd366c11d56b4985052f",
+                      "size":  117109684,
+                      "gitBlobSha":  "fbe3536cc35b74c182135ff1cdf43690ba88f2e7",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 4/Dong Thap/Spot_Market_Middlemen-Input_Shock_Plus30pct/season/seasonal_data_Dong Thap_Spot_Market_Middlemen-Baseline_Weather-Input_Shock_Plus30pct.csv",
-                      "size":  224843,
-                      "gitBlobSha":  "92c4dcc446a339d7d77a48e25abae0161b6c2aba",
+                      "size":  356045,
+                      "gitBlobSha":  "35ffbbe2052be77976a249dbd6e4f09fe5086a72",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 4/Dong Thap/Spot_Market_Middlemen-Standard/season/plot_yield_data_Dong Thap_Spot_Market_Middlemen-Baseline_Weather-Standard.csv",
-                      "size":  25678192,
-                      "gitBlobSha":  "50625a05fddec07f3a0b2b115bff42ad20e352aa",
+                      "size":  117225032,
+                      "gitBlobSha":  "5231284b9b1a4dd2046181a9ba0bb8dce87d05f4",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 4/Dong Thap/Spot_Market_Middlemen-Standard/season/seasonal_data_Dong Thap_Spot_Market_Middlemen-Baseline_Weather-Standard.csv",
-                      "size":  223854,
-                      "gitBlobSha":  "0b68a2f192904795c40dbc8085288cbffb9d3247",
+                      "size":  355038,
+                      "gitBlobSha":  "39755680a9b849be6c1f1ecf3e751e0b91907c7b",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 4/Vinh Long/Formal_Cooperative_Contract-Input_Shock_Plus30pct/season/plot_yield_data_Vinh Long_Formal_Cooperative_Contract-Baseline_Weather-Input_Shock_Plus30pct.csv",
-                      "size":  17044555,
-                      "gitBlobSha":  "2b2708a997fab946515fd3bd65d0578ab7a2002a",
+                      "size":  69850474,
+                      "gitBlobSha":  "1546e223ee2eec577c4ff0e244296f04c36b8fbe",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 4/Vinh Long/Formal_Cooperative_Contract-Input_Shock_Plus30pct/season/seasonal_data_Vinh Long_Formal_Cooperative_Contract-Baseline_Weather-Input_Shock_Plus30pct.csv",
-                      "size":  221852,
-                      "gitBlobSha":  "322386d0ccbc704e62fd11447d127cadad5fb53a",
+                      "size":  354411,
+                      "gitBlobSha":  "314828c662701eec2be3d3dd2aac7ff71ce73663",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 4/Vinh Long/Formal_Cooperative_Contract-Standard/season/plot_yield_data_Vinh Long_Formal_Cooperative_Contract-Baseline_Weather-Standard.csv",
-                      "size":  17056071,
-                      "gitBlobSha":  "891861cdba9f27492a1fb467f2685bc0a3d9492c",
+                      "size":  69884267,
+                      "gitBlobSha":  "854eabf24f26918ebfe5109552832bc056ed359d",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 4/Vinh Long/Formal_Cooperative_Contract-Standard/season/seasonal_data_Vinh Long_Formal_Cooperative_Contract-Baseline_Weather-Standard.csv",
-                      "size":  221057,
-                      "gitBlobSha":  "c6058b6a728efe17c41eda96b9a453612455b4c8",
+                      "size":  353739,
+                      "gitBlobSha":  "5ec855a4a8e7c45c4c6008e78f1e425744fa6338",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 4/Vinh Long/Spot_Market_Middlemen-Input_Shock_Plus30pct/season/plot_yield_data_Vinh Long_Spot_Market_Middlemen-Baseline_Weather-Input_Shock_Plus30pct.csv",
-                      "size":  14729343,
-                      "gitBlobSha":  "22837e572d18e72298503f9bd0d90c449972b45e",
+                      "size":  67508609,
+                      "gitBlobSha":  "ba80c87a55d379249b157ee3b4d9a64c2a81089c",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 4/Vinh Long/Spot_Market_Middlemen-Input_Shock_Plus30pct/season/seasonal_data_Vinh Long_Spot_Market_Middlemen-Baseline_Weather-Input_Shock_Plus30pct.csv",
-                      "size":  221916,
-                      "gitBlobSha":  "7437228007ad254d83772b4b53829022096c22ae",
+                      "size":  354679,
+                      "gitBlobSha":  "20b57e26205def15edfc237347494d6737305dd0",
                       "kind":  "seasonal-summary"
                   },
                   {
                       "path":  "scenario 4/Vinh Long/Spot_Market_Middlemen-Standard/season/plot_yield_data_Vinh Long_Spot_Market_Middlemen-Baseline_Weather-Standard.csv",
-                      "size":  14737556,
-                      "gitBlobSha":  "397f9db1e740ae8b9814c787997314042b53b6ce",
+                      "size":  67555339,
+                      "gitBlobSha":  "31ea3af0702b3ade678cfca22493cf33f26493b4",
                       "kind":  "plot-yield"
                   },
                   {
                       "path":  "scenario 4/Vinh Long/Spot_Market_Middlemen-Standard/season/seasonal_data_Vinh Long_Spot_Market_Middlemen-Baseline_Weather-Standard.csv",
-                      "size":  220481,
-                      "gitBlobSha":  "dbd2db266529f29b88f1ecb06e8961cd5cbf8b24",
+                      "size":  353249,
+                      "gitBlobSha":  "546373dafa45830f1e1b14ab1ff29339fac892dc",
                       "kind":  "seasonal-summary"
                   }
               ]

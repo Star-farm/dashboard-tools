@@ -1,18 +1,18 @@
 # STAR-FARM Dashboard
 
-The Dashboard is a static, bilingual (Vietnamese and English) React application for exploring prepared STAR-FARM rice-farming scenario results in Dong Thap, Vietnam. It presents scenario tables and charts, province KPIs, scenario maps, and a glossary. It does not run the simulation or call a live model API.
+The Dashboard is a static, bilingual (Vietnamese and English) React application for exploring prepared STAR-FARM rice-farming scenario results in An Giang, Đồng Tháp, and Vĩnh Long, Vietnam. It presents scenario tables and charts, province KPIs, scenario maps, and a glossary. It does not run the simulation or call a live model API.
 
 ## Features
 
 - Compare modeled income, cost, yield, labor, water use, and methane across farming systems and conditions.
 - Explore annual and seasonal results with filters and interactive charts.
-- View plot-level yield and income by year, harvest, and scenario.
-- Compare four scenario maps by province, year, harvest, yield, and income.
-- Browse in Vietnamese or English and search the glossary.
+- Explore 21 plot layers across four scenario maps by province, year, and harvest.
+- Inspect plot values for cropping systems, water use, soil health, and emissions.
+- Browse in Vietnamese or English and search the 50-term glossary.
 
 The Dashboard presents prepared outputs from STAR-FARM rice-farming simulations. BAU means Business As Usual. 1M_HA is the modeled one-million-hectare program scenario. Comparison pages also distinguish modeled climate and resource conditions, such as severe or mild weather and water shortage or normal supply. These labels describe model configurations. Attribute a difference to one practice only when the comparison controls for the other conditions. See [data and GIS](docs/DATA_PIPELINE.md) for periods, populations, and interpretation limits.
 
-Scenario information and comparison pages group financial, resource, and environmental indicators. Scenario maps display plot-level yield and income for the selected province, year, and harvest.
+Scenario information and comparison pages group financial, resource, and environmental indicators. See [scenario coverage](docs/DATA_PIPELINE.md#scenario-coverage) for available province and setup combinations.
 
 See [Internationalization](docs/INTERNATIONALIZATION.md) for locale dictionaries, dynamic display labels, and bilingual regression checks.
 

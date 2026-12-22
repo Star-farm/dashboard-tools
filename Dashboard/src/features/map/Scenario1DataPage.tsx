@@ -7,7 +7,7 @@ import type { ModelSeasonsAnalysisMetric, ModelSeasonsProvince, ModelSeasonsProv
 import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
 import { scenario1DataText } from './scenario1DataText'
 import { scenario1FacetsForVariant, type Scenario1WeatherId } from './scenario1ConfigurationFacets'
-import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, compareMetric, scenario1AnalysisCategories } from './scenario1Analysis'
+import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, compareMetric, comparisonTone, scenario1AnalysisCategories } from './scenario1Analysis'
 import { seasonalLabel, seasonalNumber, seasonalUnit } from '../../shared/seasonalFormatting'
 import '../../styles/economic-comparison.css'
 import '../../styles/economics.css'
@@ -148,8 +148,7 @@ export default function Scenario1DataPage({ language }: { language: Language }) 
                 const baselineVariant = referenceFor(variant)
                 const baseline = baselineVariant ? rowSeason === null ? valueFor(baselineVariant, metric) : analysisMean(analysisRecords(baselineVariant, rowSeason), metric) : null
                 const change = compareMetric(value, baseline, metric, language, unit(metric))
-                const above = value !== null && baseline !== null && value !== baseline && (value > baseline) === !['cost', 'labor', 'water', 'fertilizer', 'pesticides', 'methane', 'intensity'].includes(metric)
-                const tone = value === null || baseline === null || value === baseline ? '' : above ? 'above' : 'below'
+                const tone = comparisonTone(value, baseline, metric)
                 return <td className={`economic-numeric${tone ? ` economic-comparison-value ${tone}` : ''}`} key={metric}><span className="economic-metric-display"><span>{format(value, metric)}</span>{baselineVariant && <small className="economic-comparison-change">({change})</small>}</span></td>
               })}
             </tr>)}
@@ -172,8 +171,7 @@ export default function Scenario1DataPage({ language }: { language: Language }) 
             const current = season === null ? valueFor(variant, metric) : analysisMean(analysisRecords(variant, season), metric)
             const baseline = baselineVariant ? season === null ? valueFor(baselineVariant, metric) : analysisMean(analysisRecords(baselineVariant, season!), metric) : null
             const change = compareMetric(current, baseline, metric, language, unit(metric))
-            const above = current !== null && baseline !== null && current !== baseline && (current > baseline) === !['cost', 'labor', 'water', 'fertilizer', 'pesticides', 'methane', 'intensity'].includes(metric)
-            const tone = current === null || baseline === null || current === baseline ? '' : above ? 'above' : 'below'
+            const tone = comparisonTone(current, baseline, metric)
             return <div className={metric === 'income' ? 'economic-card-income' : undefined} key={metric}><dt>{seasonalLabel(metric, language)}</dt><dd><strong>{format(current, metric)}</strong><span>{unit(metric)}</span>{baselineVariant && facets.groupId !== 'bau' && <small className={`economic-comparison-change${tone ? ` ${tone}` : ''}`}>({change})</small>}</dd></div>
           })}</dl>
         </article>

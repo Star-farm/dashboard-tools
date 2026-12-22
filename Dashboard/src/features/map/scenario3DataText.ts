@@ -1,3 +1,4 @@
+import { isPercentageMetric } from '../../shared/modelSeasonMetrics'
 import type { Language } from '../../i18n'
 import { formatQuantity } from '../../utils/formatQuantity'
 import type { Scenario1AnalysisCategory } from './scenario1Analysis'
@@ -18,19 +19,18 @@ type Scenario3SummaryComparison = {
 
 function comparisonSummary(language: Language, category: Scenario1AnalysisCategory, comparisons: Scenario3SummaryComparison[], context: string, baselineLabel: string) {
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 1 })
-  const rateMetrics: ModelSeasonsAnalysisMetric[] = ['roi', 'margin', 'awd']
   const formatPercent = (value: number) => formatQuantity(number.format(value), '%')
   const describe = ({ label, metric, value, baseline }: Scenario3SummaryMetric) => {
     if (value === null || baseline === null) return language === 'vi' ? label + ': chưa đủ dữ liệu so sánh' : label + ': insufficient comparison data'
     const difference = value - baseline
     if (Math.abs(difference) < 0.000001) return language === 'vi'
-      ? label + ': không đổi (' + (rateMetrics.includes(metric) ? formatQuantity(number.format(0), 'điểm %') : formatPercent(0)) + ')'
-      : label + ': unchanged (' + (rateMetrics.includes(metric) ? formatQuantity(number.format(0), 'pp') : formatPercent(0)) + ')'
+      ? label + ': không đổi (' + (isPercentageMetric(metric) ? formatQuantity(number.format(0), 'điểm %') : formatPercent(0)) + ')'
+      : label + ': unchanged (' + (isPercentageMetric(metric) ? formatQuantity(number.format(0), 'pp') : formatPercent(0)) + ')'
     const direction = language === 'vi' ? difference > 0 ? 'cao hơn' : 'thấp hơn' : difference > 0 ? 'higher' : 'lower'
-    if (baseline === 0 && !rateMetrics.includes(metric)) return language === 'vi'
+    if (baseline === 0 && !isPercentageMetric(metric)) return language === 'vi'
       ? label + ': ' + direction + ' ' + number.format(Math.abs(difference)) + ' (giá trị đối chiếu bằng 0)'
       : label + ': ' + direction + ' by ' + number.format(Math.abs(difference)) + ' (reference value is zero)'
-    const amount = rateMetrics.includes(metric)
+    const amount = isPercentageMetric(metric)
       ? formatQuantity(number.format(Math.abs(difference)), language === 'vi' ? 'điểm %' : 'pp')
       : formatPercent(Math.abs(difference / Math.abs(baseline) * 100))
     return language === 'vi' ? label + ': ' + direction + ' ' + amount : label + ': ' + direction + ' by ' + amount

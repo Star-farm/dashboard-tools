@@ -1,6 +1,15 @@
 .map-page { padding-bottom: 64px; }
 .map-description { max-width: none; margin: 16px 0 0; color: var(--muted); line-height: 1.8; text-align: justify; }
-.map-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 24px 0 30px; border-top: 1px solid var(--line); }
+.map-filters {
+  display: grid;
+  grid-template-columns: .7fr 1.35fr 1fr 1.55fr;
+  align-items: end;
+  gap: 16px;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
+}
+.map-filters > div { min-width: 0; }
+.map-filters select { text-overflow: ellipsis; }
 .map-page .map-filters label {
   display: block;
   margin-bottom: 9px;
@@ -12,18 +21,11 @@
 .map-page select { width: 100%; min-width: 0; min-height: 46px; padding: 10px 32px 10px 13px; border: 1px solid #bac8b9; border-radius: 6px; color: var(--forest); background: #fffefa; font-size: var(--text-body); }
 .map-page select:focus-visible, .map-page input:focus-visible { outline: 3px solid #759b7f; outline-offset: 3px; }
 @media (min-width: 768px) {
-  .map-filters { display: flex; flex-wrap: wrap; align-items: end; }
-  .map-filters > div { max-width: 100%; }
-  .map-page select { width: max-content; max-width: 100%; }
+  .map-time-controls select { width: max-content; max-width: 100%; }
 }
 .map-workspace { border: 1px solid #d0dccb; border-radius: 10px; overflow: hidden; background: #fffefa; }
-.map-workspace-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 28px; border-bottom: 1px solid var(--line); }
-.map-workspace-heading .eyebrow { margin-bottom: 7px; font-weight: 400; }
+.map-workspace-heading { padding: 24px 28px; border-bottom: 1px solid var(--line); }
 .map-page h2 { margin: 0; font-size: var(--section-title-size); line-height: 1.4; font-weight: 600; }
-.map-layer-switch { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 7px; background: #f4f5ec; }
-.map-layer-switch button { border: 0; border-radius: 4px; min-height: 40px; padding: 9px 14px; color: var(--muted); background: transparent; font-size: var(--text-small); line-height: 1.4; }
-.map-layer-switch button:hover { background: #e6ecdf; }
-.map-layer-switch button[aria-pressed="true"] { color: #fffefa; background: var(--green); }
 .map-time-controls { display: grid; grid-template-columns: auto minmax(0, 1fr) max-content; align-items: center; gap: 28px; padding: 20px 28px; background: #f7f8f1; border-bottom: 1px solid var(--line); }
 .map-year-control label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
 .map-year-control strong { font-size: calc(21px + 1px); font-variant-numeric: tabular-nums; font-weight: 600; }
@@ -52,6 +54,9 @@
 .map-basemap-credit { position: absolute; z-index: 1; right: 12px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; padding: 3px 6px; border-radius: 3px; background: #fffefaed; font: 10px/1.2 Arial, sans-serif; }
 .map-basemap-credit a { color: #344b37; text-decoration: none; }
 .map-basemap-credit a:hover { text-decoration: underline; }
+.map-legend-items { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; font-size: var(--text-small); }
+.map-legend-items span { display: inline-flex; align-items: center; gap: 8px; }
+.map-legend-items i { width: 14px; height: 14px; border-radius: 3px; }
 .map-legend { padding: 18px 24px 0; }
 .map-legend-title { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 10px; font-size: var(--text-small); }
 .map-legend-title strong { font-weight: 600; }
@@ -72,16 +77,12 @@
 .map-error { padding: 18px 28px; background: #f9eee5; color: #7c4534; }
 .map-loading-overlay { position: absolute; inset: 0; display: grid; place-items: center; background: #eef1e6e6; color: var(--green); font-size: var(--text-small); }
 .map-canvas-skeleton { height: 460px; background: #eef1e6; }
-@media (max-width: 1080px) {
-  .map-filters { gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .map-workspace-heading { align-items: flex-start; }
-  .map-layer-switch button { padding-inline: 10px; }
+@media (max-width: 1199px) {
+  .map-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
-  .map-filters { gap: 16px; grid-template-columns: 1fr; padding-top: 20px; }
-  .map-workspace-heading { flex-direction: column; padding: 20px; gap: 16px; }
-  .map-workspace-heading .map-layer-switch { align-self: flex-start; flex: 0 0 auto; width: fit-content; max-width: 100%; }
-  .map-workspace-heading .map-layer-switch button { width: max-content; flex: 0 1 auto; padding: 9px 6px; font-size: calc(12px + 1px); }
+  .map-filters { grid-template-columns: 1fr; padding-top: 20px; }
+  .map-workspace-heading { padding: 20px; }
   .map-time-controls { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "play season" "year year"; align-items: start; padding: 20px; gap: 16px 12px; }
   .map-time-controls .map-play { grid-area: play; align-self: center; }
   .map-time-controls .map-year-control { grid-area: year; min-width: 0; }
@@ -99,10 +100,6 @@
   margin-bottom: 24px;
 }
 
-.map-filters {
-  padding: 24px 0 30px;
-  gap: 16px;
-}
 .map-filter-reset { min-height: 46px; padding: 8px 0; margin-left: auto; border: 0; color: var(--green); background: transparent; font-size: var(--text-body); white-space: nowrap; }
 .map-filter-reset:hover { text-decoration: underline; text-underline-offset: 4px; }
 .map-page h2.map-filter-title {
@@ -211,6 +208,8 @@
 .plot-map-popup dd { margin: 0; text-align: right; white-space: nowrap; font-size: calc(17px + 1px); font-variant-numeric: tabular-nums; }
 .plot-map-popup .plot-map-popup-ward { align-items: flex-start; }
 .plot-map-popup .plot-map-popup-ward-name { display: -webkit-box; flex: 0 1 68%; max-width: 68%; overflow: hidden; overflow-wrap: break-word; white-space: normal; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.plot-map-popup .plot-map-popup-value dd { white-space: normal; overflow-wrap: anywhere; }
+.plot-map-popup .plot-map-popup-value dd small { white-space: nowrap; }
 .plot-map-popup dd small { font-size: calc(11px + 1px); font-weight: 400; color: var(--muted); }
 @media (max-width: 767px) {
   .plot-map-popup { box-sizing: border-box; right: 12px; width: 216px; max-width: calc(100% - 20px); height: 112px; padding: 0 8px 2px; }

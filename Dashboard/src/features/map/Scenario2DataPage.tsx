@@ -5,7 +5,7 @@ import type { Language } from '../../i18n'
 import { modelSeasonsMapText } from './modelSeasonsMapText'
 import type { ModelSeasonsAnalysisMetric, ModelSeasonsProvinceData } from './modelSeasonsMapData'
 import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
-import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, compareMetric, preferredDirection, scenario1AnalysisCategories } from './scenario1Analysis'
+import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, compareMetric, comparisonTone, scenario1AnalysisCategories } from './scenario1Analysis'
 import { scenario2DataText } from './scenario2DataText'
 import { seasonalLabel, seasonalNumber, seasonalUnit } from '../../shared/seasonalFormatting'
 import '../../styles/economic-comparison.css'
@@ -90,9 +90,7 @@ export default function Scenario2DataPage({ language }: { language: Language }) 
                   if (isBaseline || !baseline) return <td className="economic-numeric" key={metric}>{format(value, metric)}</td>
                   const reference = valueFor(baseline, metric, season)
                   const change = compareMetric(value, reference, metric, language, unit(metric))
-                  const preferred = preferredDirection(metric)
-                  const above = value !== null && reference !== null && value !== reference && ((value > reference) === (preferred === 'higher'))
-                  const tone = value === null || reference === null || value === reference ? '' : above ? 'above' : 'below'
+                  const tone = comparisonTone(value, reference, metric)
                   return <td className={`economic-numeric${tone ? ` economic-comparison-value ${tone}` : ''}`} key={metric}><span className="economic-metric-display"><span>{format(value, metric)}</span><small className="economic-comparison-change">({change})</small></span></td>
                 })}
               </tr>)}
@@ -112,9 +110,7 @@ export default function Scenario2DataPage({ language }: { language: Language }) 
             const current = valueFor(variant, metric, season)
             const reference = baseline ? valueFor(baseline, metric, season) : null
             const change = compareMetric(current, reference, metric, language, unit(metric))
-            const preferred = preferredDirection(metric)
-            const above = current !== null && reference !== null && current !== reference && ((current > reference) === (preferred === 'higher'))
-            const tone = current === null || reference === null || current === reference ? '' : above ? 'above' : 'below'
+            const tone = comparisonTone(current, reference, metric)
             return <div className={metric === 'income' ? 'economic-card-income' : undefined} key={metric}><dt>{seasonalLabel(metric, language)}</dt><dd><strong>{format(current, metric)}</strong><span>{unit(metric)}</span>{!baseline || variant.variantId === baseline.variantId ? null : <small className={`economic-comparison-change${tone ? ` ${tone}` : ''}`}>({change})</small>}</dd></div>
           })}</dl>
         </article>

@@ -1,3 +1,4 @@
+import { comparisonSummary, summaryMetricsFor } from './comparisonSummary'
 import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import ChartInfo from '../../components/ChartInfo'
@@ -13,7 +14,7 @@ import { modelSeasonsMapText } from './modelSeasonsMapText'
 import type { ModelSeasonsAnalysisMetric, ModelSeasonsProvinceData } from './modelSeasonsMapData'
 import { modelSeasonsProvinceInfo } from './modelSeasonsMapData'
 import { mobileScenarioLabel } from '../../components/mobileScenarioLabel'
-import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, preferredDirection, scenario1AnalysisCategories, summarizeScenario1Comparisons } from './scenario1Analysis'
+import { analysisMean, analysisMeanByVariant, analysisRecords, analysisSeasons, analysisYears, scenario1AnalysisCategories } from './scenario1Analysis'
 import { scenario2DataText } from './scenario2DataText'
 import { seasonalChartTitle, seasonalChartUnit, seasonalLabel, seasonalPrecision } from '../../shared/seasonalFormatting'
 import '../../styles/economic-comparison.css'
@@ -56,17 +57,6 @@ export default function Scenario2ComparisonPage({ language }: { language: Langua
       ? analysisMean(analysisRecords(variant).filter((record) => record.season > 0), metric)
       : analysisMean(analysisRecords(variant, selectedHarvest), metric)
   const categoryLabel = (id: (typeof categories)[number]['id']) => id === 'economy' ? t.economyCategory : id === 'resources' ? t.resourcesCategory : t.environmentCategory
-  const summaryCounts = summarizeScenario1Comparisons(selectedCategory.metrics.map((metric) => ({
-    value: adaptation ? valueForSummary(adaptation, metric) : null,
-    baseline: baseline ? valueForSummary(baseline, metric) : null,
-    preferred: preferredDirection(metric),
-  })))
-  const summaryMetrics = selectedCategory.metrics.map((metric) => ({
-    label: seasonalLabel(metric, language),
-    metric,
-    adaptation: adaptation ? valueForSummary(adaptation, metric) : null,
-    baseline: baseline ? valueForSummary(baseline, metric) : null,
-  })).map((item) => ({ ...item, adaptation: item.adaptation === null ? null : item.adaptation * factor(item.metric), baseline: item.baseline === null ? null : item.baseline * factor(item.metric) }))
   const summaryContext = language === 'vi'
     ? scope === 'annual'
       ? `Trung bình giai đoạn ${years[0] ?? ''}–${years.at(-1) ?? ''} tại ${t.dongThap}, trong điều kiện ${t.baselineWeatherCondition.toLocaleLowerCase(language)}`
@@ -78,9 +68,14 @@ export default function Scenario2ComparisonPage({ language }: { language: Langua
       : seasonView === 'seasons'
         ? `Average by crop season for ${years[0] ?? ''}–${years.at(-1) ?? ''} in ${t.dongThap}, under ${t.baselineWeatherCondition.toLocaleLowerCase(language)}`
         : `${modelSeasonsMapText.cropSeason(selectedHarvest, language)}, ${years[0] ?? ''}–${years.at(-1) ?? ''} in ${t.dongThap}, under ${t.baselineWeatherCondition.toLocaleLowerCase(language)}`
-  const summary = summaryCounts.total
-    ? t.comparisonSummary(selectedCategory.id, summaryCounts, summaryMetrics, summaryContext, t.adaptationScenarioGroup, t.bauScenarioGroup)
-    : t.noComparison
+  const summary = adaptation && baseline ? comparisonSummary({
+    scenario: 2, language, category, context: summaryContext,
+    adaptation: t.adaptationScenarioGroup, baseline: t.bauScenarioGroup,
+    metrics: summaryMetricsFor(2, category).map((metric) => ({
+      metric, label: seasonalLabel(metric, language),
+      adaptation: valueForSummary(adaptation, metric), baseline: valueForSummary(baseline, metric),
+    })),
+  }) : t.noComparison
   const toPlotted = (value: number | null, metric: ModelSeasonsAnalysisMetric) => value === null ? null : value * plotFactor(metric)
 
   return <div className="economic-comparison-page page-shell scenario1-comparison-page" id="scenario-2-data-comparison">

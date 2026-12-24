@@ -1,7 +1,4 @@
-import { isPercentageMetric } from '../../shared/modelSeasonMetrics'
 import type { Language } from '../../i18n'
-import type { ModelSeasonsAnalysisMetric } from './modelSeasonsMapData'
-import type { Scenario1AnalysisCategory } from './scenario1Analysis'
 import type { Scenario4InputLevel, Scenario4MarketId } from './scenario4Configuration'
 
 const copy = {
@@ -19,17 +16,6 @@ const copy = {
     noComparison: 'Chưa đủ dữ liệu chung để so sánh trong phạm vi này.',
     marketLabel: (id: Scenario4MarketId) => ({ middlemen: 'Thương lái', cooperative: 'Hợp đồng hợp tác xã' })[id],
     inputLabel: (id: Scenario4InputLevel) => id === 'standard' ? 'Đầu vào cơ sở' : 'Đầu vào tăng 30%',
-    comparisonSummary: (category: Scenario1AnalysisCategory, rows: { label: string; metric: ModelSeasonsAnalysisMetric; value: number | null; baseline: number | null }[], context: string) => {
-      const categoryLabel = category === 'economy' ? 'kinh tế' : category === 'resources' ? 'tài nguyên' : 'môi trường'
-      const points = rows.filter((row) => row.value !== null && row.baseline !== null).map((row) => {
-        const delta = row.value! - row.baseline!
-        const direction = delta === 0 ? 'không đổi' : delta > 0 ? 'tăng' : 'giảm'
-        const rate = isPercentageMetric(row.metric)
-        const amount = rate || row.baseline === 0 ? `${Math.abs(delta).toFixed(1)}${rate ? ' điểm %' : ''}` : `${Math.abs(delta / Math.abs(row.baseline!) * 100).toFixed(1)}%`
-        return `${row.label}: ${direction}${delta === 0 ? '' : ` ${amount}`}`
-      })
-      return points.length ? `${context}. Nhóm chỉ số ${categoryLabel}; mức thay đổi so với kênh thương lái: ${points.join('; ')}.` : 'Chưa đủ dữ liệu chung để so sánh trong phạm vi này.'
-    },
   },
   en: {
     informationTitle: 'Scenario information', comparisonTitle: 'Scenario 4 comparison',
@@ -45,17 +31,6 @@ const copy = {
     noComparison: 'There is not enough shared data to compare this scope.',
     marketLabel: (id: Scenario4MarketId) => ({ middlemen: 'Middlemen', cooperative: 'Cooperative contract' })[id],
     inputLabel: (id: Scenario4InputLevel) => id === 'standard' ? 'Baseline inputs' : 'Inputs up 30%',
-    comparisonSummary: (category: Scenario1AnalysisCategory, rows: { label: string; metric: ModelSeasonsAnalysisMetric; value: number | null; baseline: number | null }[], context: string) => {
-      const categoryLabel = category
-      const points = rows.filter((row) => row.value !== null && row.baseline !== null).map((row) => {
-        const delta = row.value! - row.baseline!
-        const direction = delta === 0 ? 'unchanged' : delta > 0 ? 'increased' : 'decreased'
-        const rate = isPercentageMetric(row.metric)
-        const amount = rate || row.baseline === 0 ? `${Math.abs(delta).toFixed(1)}${rate ? ' pp' : ''}` : `${Math.abs(delta / Math.abs(row.baseline!) * 100).toFixed(1)}%`
-        return `${row.label}: ${direction}${delta === 0 ? '' : ` by ${amount}`}`
-      })
-      return points.length ? `${context}. ${categoryLabel} indicators; change compared with the middlemen channel: ${points.join('; ')}.` : 'There is not enough shared data to compare this scope.'
-    },
   },
 } as const
 

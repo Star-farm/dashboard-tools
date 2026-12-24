@@ -1,3 +1,4 @@
+import { comparisonSummary, summaryMetricsFor } from './comparisonSummary'
 import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import ChartInfo from '../../components/ChartInfo'
@@ -65,18 +66,15 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
   const summaryContext = language === 'vi'
     ? `${scope === 'annual' ? 'Trung bình năm' : seasonView === 'seasons' ? 'Trung bình theo từng vụ' : `Mùa vụ ${modelSeasonsMapText.cropSeason(selectedHarvest, language)}`} giai đoạn ${years[0] ?? ''}–${years.at(-1) ?? ''} tại ${modelSeasonsMapText.province(province, language)}, trong điều kiện ${t.weatherLabel(weather).toLocaleLowerCase(language)}`
     : `${scope === 'annual' ? 'Annual average' : seasonView === 'seasons' ? 'Average by crop season' : `${modelSeasonsMapText.cropSeason(selectedHarvest, language)} average`} for ${years[0] ?? ''}–${years.at(-1) ?? ''} in ${modelSeasonsMapText.province(province, language)}, under ${t.weatherLabel(weather).toLocaleLowerCase(language)}`
-  const summaryComparisons = systems.filter(({ id }) => id !== 'continuousRice2S').map(({ id, variant }) => {
-    const metrics = selectedCategory.metrics.map((metric) => ({
-      label: seasonalLabel(metric, language),
-      metric,
-      value: variant ? valueForSummary(variant, metric) : null,
-      baseline: baseline ? valueForSummary(baseline, metric) : null,
-    }))
-    return { label: systemChartLabel(id), metrics }
-  })
-  const summary = summaryComparisons.some(({ metrics }) => metrics.some(({ value: current, baseline: reference }) => current !== null && reference !== null))
-    ? t.comparisonSummary(selectedCategory.id, summaryComparisons, summaryContext, systemChartLabel('continuousRice2S'))
-    : t.noComparison
+  const adaptation = scenario3Variant(variants, 'adaptiveThresholdRice2S', weather)
+  const summary = adaptation && baseline ? comparisonSummary({
+    scenario: 3, language, category, context: summaryContext,
+    adaptation: systemChartLabel('adaptiveThresholdRice2S'), baseline: systemChartLabel('continuousRice2S'),
+    metrics: summaryMetricsFor(3, category).map((metric) => ({
+      metric, label: seasonalLabel(metric, language),
+      adaptation: valueForSummary(adaptation, metric), baseline: valueForSummary(baseline, metric),
+    })),
+  }) : t.noComparison
 
   return <div className="economic-comparison-page page-shell scenario1-comparison-page" id="scenario-3-data-comparison">
     <section className="intro" aria-labelledby="scenario3-comparison-title"><h1 id="scenario3-comparison-title">{t.comparisonTitle}</h1><p className="page-description">{t.description}</p></section>
@@ -99,7 +97,7 @@ export default function Scenario3ComparisonPage({ language }: { language: Langua
     </section>
     {error ? <div className="comparison-no-data" role="alert"><p>{t.error}</p><button type="button" className="primary-button" onClick={() => { data.retry(); currency.retry() }}>{t.retry}</button></div> : loading ? <p className="scenario1-loading" role="status">{t.loading}</p> : !baseline || systems.length < 2 ? <p className="comparison-no-data">{t.empty}</p> : <>
       <div id="scenario3-category-panel" role="tabpanel" aria-labelledby={`scenario3-category-tab-${selectedCategory.id}`} tabIndex={0}>
-        <aside className="comparison-summary"><h2>{t.summary}</h2><p><EmphasizedNumbers text={summary} emphasisTerms={[...summaryComparisons.map(({ label }) => label), systemChartLabel('continuousRice2S')]} /></p></aside>
+        <aside className="comparison-summary"><h2>{t.summary}</h2><p><EmphasizedNumbers text={summary} emphasisTerms={[systemChartLabel('adaptiveThresholdRice2S'), systemChartLabel('continuousRice2S')]} /></p></aside>
         <section className="scenario3-chart-section" aria-label={categoryLabel(selectedCategory.id)}>
           <div className="comparison-grid">{selectedCategory.metrics.map((metric) => {
           const number = new Intl.NumberFormat(language, { maximumFractionDigits: seasonalPrecision(metric) })

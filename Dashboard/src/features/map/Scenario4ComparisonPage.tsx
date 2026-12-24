@@ -1,3 +1,4 @@
+import { comparisonSummary, summaryMetricsFor } from './comparisonSummary'
 import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import ChartInfo from '../../components/ChartInfo'
@@ -63,16 +64,18 @@ export default function Scenario4ComparisonPage({ language }: { language: Langua
     return analysisMean(records.filter((record) => record.season === (season ?? selectedHarvest) && (year === undefined || record.year === year)), metric)
   }
   const baseline = selectedMarkets.find(({ id }) => id === 'middlemen')?.variant
-  const summaryRows = scenario4Markets.filter(({ id }) => id !== 'middlemen').flatMap(({ id }) => selectedCategory.metrics.map((metric) => ({
-    label: `${t.marketLabel(id)} · ${seasonalLabel(metric, language)}`,
-    metric,
-    value: valueFor(selectedMarkets.find((item) => item.id === id)?.variant, metric),
-    baseline: valueFor(baseline, metric),
-  })))
   const summaryContext = language === 'vi'
     ? `${scope === 'annual' ? 'Trung bình năm' : seasonView === 'seasons' ? 'Trung bình theo từng vụ' : `Vụ ${modelSeasonsMapText.cropSeason(selectedHarvest, language)}`}, ${years[0] ?? ''}–${years.at(-1) ?? ''}, ${modelSeasonsMapText.province(province, language)}, ${t.inputLabel(inputLevel).toLocaleLowerCase(language)}`
     : `${scope === 'annual' ? 'Annual average' : seasonView === 'seasons' ? 'Average by crop season' : `${modelSeasonsMapText.cropSeason(selectedHarvest, language)} average`}, ${years[0] ?? ''}–${years.at(-1) ?? ''}, ${modelSeasonsMapText.province(province, language)}, ${t.inputLabel(inputLevel).toLocaleLowerCase(language)}`
-  const summary = baseline ? t.comparisonSummary(category, summaryRows, summaryContext) : t.noComparison
+  const adaptation = selectedMarkets.find(({ id }) => id === 'cooperative')?.variant
+  const summary = adaptation && baseline ? comparisonSummary({
+    scenario: 4, language, category, context: summaryContext,
+    adaptation: t.marketLabel('cooperative'), baseline: t.marketLabel('middlemen'),
+    metrics: summaryMetricsFor(4, category).map((metric) => ({
+      metric, label: seasonalLabel(metric, language),
+      adaptation: valueFor(adaptation, metric), baseline: valueFor(baseline, metric),
+    })),
+  }) : t.noComparison
   const shortLabel = (text: string) => text.length > 22 ? `${text.slice(0, 20)}…` : text
   const shortMarketLabel = (label: string) => {
     const market = scenario4Markets.find(({ id }) => t.marketLabel(id) === label)

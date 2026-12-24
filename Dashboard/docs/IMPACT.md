@@ -69,7 +69,13 @@ flowchart TD
   formatting --> compare[Scenario1–4ComparisonPage]
   analysis --> data
   analysis --> compare
+  analysis --> summary[comparisonSummary.ts]
+  summary --> oneText[scenario1DataText.ts]
+  oneText --> compare
+  summary -->|Filtered comparisons in Vietnamese and English| compare
   analysis --> kpi[ProvinceKpiPage]
+  analysis --> provinceSummary[provinceSummary.ts]
+  provinceSummary -->|Annual income, same-condition alternative and baseline| kpi
   geo --> geometry[Province geometry]
   plots --> map[ModelSeasonsMapPage]
   plots --> check[tests/model-data.test.ts]

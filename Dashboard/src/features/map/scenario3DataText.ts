@@ -1,54 +1,5 @@
-import { isPercentageMetric } from '../../shared/modelSeasonMetrics'
 import type { Language } from '../../i18n'
-import { formatQuantity } from '../../utils/formatQuantity'
-import type { Scenario1AnalysisCategory } from './scenario1Analysis'
-import type { ModelSeasonsAnalysisMetric } from './modelSeasonsMapData'
 import type { Scenario3SystemId, Scenario3WeatherId } from './scenario3Configuration'
-
-type Scenario3SummaryMetric = {
-  label: string
-  metric: ModelSeasonsAnalysisMetric
-  value: number | null
-  baseline: number | null
-}
-
-type Scenario3SummaryComparison = {
-  label: string
-  metrics: Scenario3SummaryMetric[]
-}
-
-function comparisonSummary(language: Language, category: Scenario1AnalysisCategory, comparisons: Scenario3SummaryComparison[], context: string, baselineLabel: string) {
-  const number = new Intl.NumberFormat(language, { maximumFractionDigits: 1 })
-  const formatPercent = (value: number) => formatQuantity(number.format(value), '%')
-  const describe = ({ label, metric, value, baseline }: Scenario3SummaryMetric) => {
-    if (value === null || baseline === null) return language === 'vi' ? label + ': chưa đủ dữ liệu so sánh' : label + ': insufficient comparison data'
-    const difference = value - baseline
-    if (Math.abs(difference) < 0.000001) return language === 'vi'
-      ? label + ': không đổi (' + (isPercentageMetric(metric) ? formatQuantity(number.format(0), 'điểm %') : formatPercent(0)) + ')'
-      : label + ': unchanged (' + (isPercentageMetric(metric) ? formatQuantity(number.format(0), 'pp') : formatPercent(0)) + ')'
-    const direction = language === 'vi' ? difference > 0 ? 'cao hơn' : 'thấp hơn' : difference > 0 ? 'higher' : 'lower'
-    if (baseline === 0 && !isPercentageMetric(metric)) return language === 'vi'
-      ? label + ': ' + direction + ' ' + number.format(Math.abs(difference)) + ' (giá trị đối chiếu bằng 0)'
-      : label + ': ' + direction + ' by ' + number.format(Math.abs(difference)) + ' (reference value is zero)'
-    const amount = isPercentageMetric(metric)
-      ? formatQuantity(number.format(Math.abs(difference)), language === 'vi' ? 'điểm %' : 'pp')
-      : formatPercent(Math.abs(difference / Math.abs(baseline) * 100))
-    return language === 'vi' ? label + ': ' + direction + ' ' + amount : label + ': ' + direction + ' by ' + amount
-  }
-  const categoryLabel = language === 'vi'
-    ? category === 'economy' ? 'kinh tế' : category === 'resources' ? 'tài nguyên' : 'môi trường'
-    : category
-  const descriptions = comparisons.map(({ label, metrics }) => {
-    const detail = metrics.map(describe).join('; ')
-    return language === 'vi'
-      ? label + ' so với ' + baselineLabel + '. Chênh lệch: ' + (detail || 'chưa có chỉ số')
-      : label + ' vs ' + baselineLabel + '. Deltas: ' + (detail || 'no indicators available')
-  })
-  const opening = language === 'vi'
-    ? context + ', nhận xét nhóm chỉ số ' + categoryLabel + ' khi so sánh từng phương án với ' + baselineLabel + '.'
-    : context + ', an assessment of ' + categoryLabel + ' indicators comparing each alternative with ' + baselineLabel + '.'
-  return opening + ' ' + descriptions.join(' ')
-}
 
 const copy = {
   vi: {
@@ -67,7 +18,6 @@ const copy = {
     selectedSeason: 'Mùa vụ', comparisonLegend: 'Chú giải so sánh', changeFromReference: 'Chú giải:', referenceSetup: 'Cấu hình đối chiếu', favorable: 'Thuận lợi', unfavorable: 'Bất lợi', unchanged: 'Không đổi',
     summary: 'Nhận xét tổng hợp',
     noComparison: 'Chưa đủ dữ liệu chung để tổng hợp so sánh trong phạm vi này.',
-    comparisonSummary: (category: Scenario1AnalysisCategory, comparisons: Scenario3SummaryComparison[], context: string, baselineLabel: string) => comparisonSummary('vi', category, comparisons, context, baselineLabel),
   },
   en: {
     informationTitle: 'Scenario information', comparisonTitle: 'Scenario 3 comparison',
@@ -85,7 +35,6 @@ const copy = {
     selectedSeason: 'Crop season', comparisonLegend: 'Comparison legend', changeFromReference: 'Legend:', referenceSetup: 'Reference setup', favorable: 'Favorable', unfavorable: 'Unfavorable', unchanged: 'Unchanged',
     summary: 'Overall assessment',
     noComparison: 'There is not enough shared data to summarize this comparison scope.',
-    comparisonSummary: (category: Scenario1AnalysisCategory, comparisons: Scenario3SummaryComparison[], context: string, baselineLabel: string) => comparisonSummary('en', category, comparisons, context, baselineLabel),
   },
 } as const
 

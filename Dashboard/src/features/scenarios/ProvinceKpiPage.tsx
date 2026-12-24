@@ -7,15 +7,10 @@ import type { ModelSeasonsAnalysisMetric, ModelSeasonsProvince, ModelSeasonsProv
 import { modelSeasonsProvinceInfo } from '../map/modelSeasonsMapData'
 import { analysisMeanByVariant, scenario1AnalysisCategories } from '../map/scenario1Analysis'
 import { seasonalLabel, seasonalNumber, seasonalUnit } from '../../shared/seasonalFormatting'
+import { provinceSummary, variantFacets } from './provinceSummary'
 import '../../styles/scenarios.css'
 import '../../styles/province-kpis.css'
 
-const variantFacets = (id: string) => {
-  const parts = id.split('-')
-  const input = parts.pop() ?? ''
-  const weather = parts.pop() ?? ''
-  return { group: parts.join('-'), weather, input }
-}
 const facetLabels: Record<string, { vi: string; en: string }> = {
   Baseline_Weather: { vi: 'Thời tiết cơ sở', en: 'Baseline weather' },
   El_Nino_2027: { vi: 'El Niño 2027', en: '2027 El Niño' },
@@ -73,6 +68,9 @@ export default function ProvinceKpiPage({ language }: { language: Language }) {
   }
   const unit = (metric: ModelSeasonsAnalysisMetric) => seasonalUnit(metric, language)
   const metricLabel = (metric: ModelSeasonsAnalysisMetric) => seasonalLabel(metric, language)
+  const summary = selectedVariant && currency.data
+    ? provinceSummary(selectedScenario, selectedVariant, variants, language, currency.data.vndPerUsd)
+    : null
 
   return (
     <div className="scenario-page province-kpi-page page-shell" id="province-details">
@@ -107,12 +105,7 @@ export default function ProvinceKpiPage({ language }: { language: Language }) {
                 <h2 id="province-kpi-summary-title">{language === 'vi' ? 'Nhận xét tổng hợp' : 'Overall assessment'}</h2>
                 <p>
                   {language === 'vi' ? 'Trung bình năm' : 'Annual average'}, <strong>{selectedVariant.yearStart}–{selectedVariant.yearEnd}</strong>, {modelSeasonsMapText.province(selectedProvince, language)}, <strong>{modelSeasonsMapText.variant(selectedVariant.variantId, language)}</strong>.
-                  {sections.map((section) => {
-                    const available = section.metrics.filter((metric) => metricValue(metric) !== null)
-                    if (!available.length) return null
-                    const sectionLabel = scenarioSectionLabel(language, section.id)
-                    return <span key={section.id}> {language === 'vi' ? 'Nhóm chỉ số' : 'Indicators'} {sectionLabel.toLocaleLowerCase(language)}: {available.map((metric, index) => <span key={metric}>{index > 0 ? '; ' : ''}{metricLabel(metric)}: <strong>{formatValue(metricValue(metric), metric)} {unit(metric)}</strong></span>)}.</span>
-                  })}
+                  {summary && <> {language === 'vi' ? 'Thu nhập ròng bình quân đạt' : 'Average net income is'} <strong>{summary.income}</strong>{summary.assessment}</>}
                 </p>
               </aside>
               <div className="province-kpi-filters">

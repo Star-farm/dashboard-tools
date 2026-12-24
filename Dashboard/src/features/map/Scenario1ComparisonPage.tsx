@@ -1,3 +1,4 @@
+import { summaryMetricsFor } from './comparisonSummary'
 import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import ChartInfo from '../../components/ChartInfo'
@@ -92,26 +93,27 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
     baseline: baseline ? valueFor(baseline, metric) : null,
     preferred: preferredDirection(metric),
   })))
-  const summaryMetrics = selectedCategory.metrics.map((metric) => ({
+  const summaryMetrics = summaryMetricsFor(1, category).map((metric) => ({
     label: seasonalLabel(metric, language),
     metric,
     adaptation: adaptation ? valueFor(adaptation, metric) : null,
     baseline: baseline ? valueFor(baseline, metric) : null,
   })).map((item) => ({ ...item, adaptation: item.adaptation === null ? null : item.adaptation * factor(item.metric), baseline: item.baseline === null ? null : item.baseline * factor(item.metric) }))
   const provinceLabel = modelSeasonsMapText.province(province, language)
+  const weatherDescription = selectedWeatherId === 'elNino2027' ? t.elNinoWeatherCondition : weatherConditionLabel(selectedWeatherId).toLocaleLowerCase(language)
   const summaryContext = language === 'vi'
     ? scope === 'annual'
-      ? `Trung bình giai đoạn ${years[0] ?? ''}–${years.at(-1) ?? ''} tại ${provinceLabel}, trong điều kiện ${weatherConditionLabel(selectedWeatherId).toLocaleLowerCase(language)}`
+      ? `Trung bình giai đoạn ${years[0] ?? ''}–${years.at(-1) ?? ''} tại ${provinceLabel}, trong điều kiện ${weatherDescription}`
       : seasonView === 'seasons'
-        ? `Trung bình giai đoạn ${years[0] ?? ''}–${years.at(-1) ?? ''} theo từng vụ tại ${provinceLabel}, trong điều kiện ${weatherConditionLabel(selectedWeatherId).toLocaleLowerCase(language)}`
-        : `Mùa vụ ${modelSeasonsMapText.cropSeason(selectedHarvest, language)}, giai đoạn ${years[0] ?? ''}–${years.at(-1) ?? ''} tại ${provinceLabel}, trong điều kiện ${weatherConditionLabel(selectedWeatherId).toLocaleLowerCase(language)}`
+        ? `Trung bình giai đoạn ${years[0] ?? ''}–${years.at(-1) ?? ''} theo từng vụ tại ${provinceLabel}, trong điều kiện ${weatherDescription}`
+        : `Mùa vụ ${modelSeasonsMapText.cropSeason(selectedHarvest, language)}, giai đoạn ${years[0] ?? ''}–${years.at(-1) ?? ''} tại ${provinceLabel}, trong điều kiện ${weatherDescription}`
     : scope === 'annual'
       ? `Average for ${years[0] ?? ''}–${years.at(-1) ?? ''} in ${provinceLabel}, under ${weatherConditionLabel(selectedWeatherId)}`
       : seasonView === 'seasons'
         ? `Average by crop season for ${years[0] ?? ''}–${years.at(-1) ?? ''} in ${provinceLabel} under ${weatherConditionLabel(selectedWeatherId)}`
         : `${modelSeasonsMapText.cropSeason(selectedHarvest, language)}, ${years[0] ?? ''}–${years.at(-1) ?? ''} in ${provinceLabel} under ${weatherConditionLabel(selectedWeatherId)}`
   const summary = summaryCounts.total
-    ? t.comparisonSummary(category, summaryCounts, summaryMetrics, summaryContext, t.calendarShiftScenarioGroup, t.bauScenarioGroup)
+    ? t.comparisonSummary(category, summaryCounts, summaryMetrics, summaryContext, t.calendarShiftScenarioGroup, t.bauScenarioGroup, selectedWeatherId)
     : t.noComparison
   return <div className="economic-comparison-page page-shell" id="scenario-1-data-comparison">
     <section className="intro" aria-labelledby="scenario1-comparison-title">
@@ -167,7 +169,7 @@ export default function Scenario1ComparisonPage({ language }: { language: Langua
       {error ? <div className="comparison-no-data" role="alert"><p>{t.error}</p><button type="button" className="primary-button" onClick={retry}>{t.retry}</button></div> : loading ? <p className="scenario1-loading" role="status">{t.loading}</p> : comparisonVariants.length === 0 ? <p className="comparison-no-data">{t.empty}</p> : <div id="scenario1-category-panel" role="tabpanel" aria-labelledby={`scenario1-category-tab-${selectedCategory.id}`} tabIndex={0}>
         <aside className="comparison-summary" aria-labelledby="scenario1-comparison-summary-title">
           <h2 id="scenario1-comparison-summary-title">{t.summary}</h2>
-          <p><EmphasizedNumbers text={summary} emphasisTerms={[t.calendarShiftScenarioGroup]} /></p>
+          <p><EmphasizedNumbers text={summary} emphasisTerms={[t.calendarShiftScenarioGroup, t.bauScenarioGroup]} /></p>
         </aside>
         <div className="comparison-grid">{selectedCategory.metrics.map((metric) => {
           const plotNumber = new Intl.NumberFormat(language, { maximumFractionDigits: seasonalPrecision(metric) })
